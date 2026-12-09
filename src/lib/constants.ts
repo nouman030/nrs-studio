@@ -30,7 +30,7 @@ import Warning from '@/components/icons/warning'
 export const pricingCards = [
   {
     title: 'Starter',
-    description: 'Perfect for trying out plura',
+    description: 'Perfect for trying out NRS Studio',
     price: 'Free',
     duration: '',
     highlight: 'Key features',
@@ -38,22 +38,33 @@ export const pricingCards = [
     priceId: '',
   },
   {
-    title: 'Unlimited Saas',
-    description: 'The ultimate agency kit',
-    price: '₹199',
-    duration: 'month',
-    highlight: 'Key features',
-    features: ['Rebilling', '24/7 Support team'],
-    priceId: 'price_1OYxkqFj9oKEERu1KfJGWxgN',
-  },
-  {
     title: 'Basic',
-    description: 'For serious agency owners',
+    description: 'For growing agencies',
     price: '₹49',
     duration: 'month',
     highlight: 'Everything in Starter, plus',
-    features: ['Unlimited Sub accounts', 'Unlimited Team members'],
+    features: [
+      '5 Funnels',
+      '10 Sub accounts',
+      '10 Team members',
+      'Automated billing',
+    ],
     priceId: 'price_1OYxkqFj9oKEERu1NbKUxXxN',
+  },
+  {
+    title: 'Unlimited',
+    description: 'The ultimate agency kit',
+    price: '₹199',
+    duration: 'month',
+    highlight: 'Everything in Basic, plus',
+    features: [
+      'Unlimited sub accounts',
+      'Unlimited team members',
+      'Unlimited funnels',
+      'Rebilling',
+      '24/7 support',
+    ],
+    priceId: 'price_1OYxkqFj9oKEERu1KfJGWxgN',
   },
 ]
 

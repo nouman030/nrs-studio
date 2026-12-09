@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Roboto } from 'next/font/google';
 import "./globals.css";
 import { Play } from "next/font/google";
-// import { DM_Sans, Inter } from 'next/font/google'
-import { dark } from '@clerk/themes'
 import { ClerkProvider } from '@clerk/nextjs'
 
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -11,11 +8,15 @@ import React from 'react';
 import ModalProvider from "@/providers/modal-provider";
 import { Toaster } from "@/components/ui/toaster";
 
-const roboto = Play({ subsets: ['latin'], weight: '400' });
+const font = Play({ subsets: ['latin'], weight: '400' });
 
 export const metadata: Metadata = {
-  title: 'NRS-Studio',
-  description: 'All in one Agency Solution',
+  title: {
+    default: 'NRS Studio — All-in-one agency platform',
+    template: '%s | NRS Studio',
+  },
+  description:
+    'Run your whole agency from one workspace: client sub-accounts, funnels, sales pipelines, contacts and team permissions.',
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -28,15 +29,15 @@ export const metadata: Metadata = {
 
 
 
-export default React.memo(function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={roboto.className}>
-        <ClerkProvider appearance={{ baseTheme: dark }}>
+      <body className={font.className}>
+        <ClerkProvider>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -52,4 +53,4 @@ export default React.memo(function RootLayout({
       </body>
     </html>
   );
-});
+}

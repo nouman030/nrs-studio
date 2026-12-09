@@ -1,469 +1,428 @@
-'use client';
+import Image from 'next/image'
+import Link from 'next/link'
+import {
+  ArrowRight,
+  BarChart3,
+  Building2,
+  Check,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Workflow,
+  Zap,
+} from 'lucide-react'
+import { pricingCards } from '@/lib/constants'
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { pricingCards } from '@/lib/constants';
-import clsx from 'clsx';
-import { Check, ArrowRight, Zap, Building2, Users, BarChart, Code, Globe } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import CountUp from '@/components/num';
-import React, { useEffect } from 'react';
+const primaryAction =
+  'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
-// Note: No need to import useTheme as it wasn't being used to conditionally render styles.
-// The fix is to use theme-aware Tailwind classes instead.
-function ScrambleText({ children }: { children: string }) {
-  const DURATION = 1.5; // Total duration of the scramble animation
-  const count = useMotionValue(0);
-  // useTransform maps the progress (0 to text length) to the duration
-  const rounded = useTransform(count, (latest) => Math.round(latest));
-  const displayText = useTransform(rounded, (latest) => children.slice(0, latest));
+const secondaryAction =
+  'inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
-  useEffect(() => {
-    const controls = animate(count, children.length, {
-      type: 'tween',
-      duration: DURATION,
-      ease: 'easeInOut',
-    });
-    return controls.stop;
-  }, [children.length]);
+const features = [
+  {
+    icon: Building2,
+    title: 'Agency & sub-accounts',
+    description:
+      'Keep every client in its own sub-account with its own logo, team, funnels and pipelines.',
+  },
+  {
+    icon: Users,
+    title: 'Roles & permissions',
+    description:
+      'Invite your team and choose exactly which clients and sub-accounts each person can open.',
+  },
+  {
+    icon: Layers,
+    title: 'Funnel builder',
+    description:
+      'Build multi-step funnels with a drag-and-drop editor and publish them on your own subdomain.',
+  },
+  {
+    icon: Workflow,
+    title: 'Sales pipelines',
+    description:
+      'Move leads through custom stages, assign an owner and keep contacts and tags together.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Dashboards & reports',
+    description:
+      'See pipeline value, funnel performance and team activity in one place instead of five spreadsheets.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Secure by default',
+    description:
+      'Private dashboard routes, signed payment webhooks and strict security headers on every response.',
+  },
+]
 
-  const [text, setText] = React.useState('');
+const steps = [
+  {
+    title: 'Create your agency',
+    description:
+      'Sign up, add your agency details and you land on a dashboard that is already set up.',
+  },
+  {
+    title: 'Add clients & teammates',
+    description:
+      'Create a sub-account per client, invite teammates and grant access only where it is needed.',
+  },
+  {
+    title: 'Build and ship',
+    description:
+      'Launch funnels, track leads in pipelines and watch results come in from the same workspace.',
+  },
+]
 
-  useEffect(() => {
-    const unsubscribe = displayText.on('change', (v) => setText(v));
-    return unsubscribe;
-  }, [displayText]);
+const priceValue = (price: string) => Number(price.replace(/[^0-9]/g, '') || 0)
 
-  return <span className="">{text}</span>;
-}
-
-
-export default function Home() {
-  
-  const { ref: featuresRef, inView: featuresInView } = useInView({ triggerOnce: true, threshold: 0.4 });
-  const { ref: aboutRef, inView: aboutInView } = useInView({ triggerOnce: true, threshold: 0.4 });
-
-   const { ref: heroRef, inView: heroInView } = useInView({ triggerOnce: true, threshold: 0.2 });
-
-  // Animation variants for the container to orchestrate the children's animations
-
-
-  // Animation variants for the text elements to slide up from a mask
-  const textVariants = {
-    hidden: { y: '110%', opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 15,
-        duration: 0.8,
-      },
-    },
-  };
-
-  // Animation variants for the buttons to fade in
-  const buttonVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
-  };
-
-  // This check is good practice, but this variable is not used in the JSX below.
-  const planId = process.env.RAZORPAY_PLAN_199 || 'plan_PwNt8gRjS5XuhW';
-  if (!planId) {
-    return <div>Plan ID is not defined.</div>;
-  }
-
-  const features = [
-    {
-      icon: Building2,
-      title: 'Agency Management',
-      description: 'Manage multiple agencies and clients from a single dashboard',
-    },
-    {
-      icon: Users,
-      title: 'Team Collaboration',
-      description: 'Seamless collaboration with role-based access control',
-    },
-    {
-      icon: Globe,
-      title: 'Website & Funnel Builder',
-      description: 'Create stunning websites and high-converting funnels with our drag-and-drop builder',
-    },
-    {
-      icon: BarChart,
-      title: 'Performance Metrics',
-      description: 'Track funnel performance and agency metrics with detailed graphs and charts',
-    },
-  ];
-
-  const stats = [
-    { number: 500, label: 'Agencies Powered' },
-    { number: 50000, label: 'Websites Built' },
-    { number: 99.9, label: 'Uptime' },
-    { number: 247, label: 'Support', text: '24/7' }, // Fixed 24/7 display issue
-  ];
-   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 12 } },
-  };
-  // Animation variants for the main container to orchestrate the children
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.2 } },
-  };
+const Home = () => {
+  const plans = [...pricingCards].sort(
+    (a, b) => priceValue(a.price) - priceValue(b.price)
+  )
+  const popularPlan = plans[plans.length - 1]?.title
 
   return (
-    <div className="relative">
-      {/* Floating Navigation Commented Out */}
-
-      {/* Hero Section - Enhanced & Theme-Fixed */}
-      <section className="min-h-screen w-full relative flex items-center justify-center flex-col bg-background overflow-hidden">
-        {/* Cyberpunk-style grid background - Corrected for Light/Dark Mode */}
-        <div className="absolute inset-0">
-          {/* Light mode grid with dark lines */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:2rem_2rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-          {/* Dark mode grid with lighter lines (overrides light mode) */}
-          <div className="absolute inset-0 dark:bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] dark:bg-[size:2rem_2rem] dark:[mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-transparent dark:from-primary/10 dark:via-transparent dark:to-secondary/10" />
-          <div className="absolute inset-0 backdrop-blur-3xl opacity-10 dark:opacity-30" />
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0.1, 0.3, 0.1] }}
-            transition={{ duration: 5, repeat: Infinity }}
-            className="absolute inset-0 bg-[url('/assets/circuit-pattern.svg')] bg-repeat opacity-5"
-          />
-        </div>
-
-        {/* Main content */}
-          <motion.div
-      ref={heroRef}
-      variants={containerVariants}
-      initial="hidden"
-      animate={heroInView ? 'visible' : 'hidden'}
-      className="relative z-10 pt-[80px] flex flex-col items-center space-y-8"
-    >
-      {/* Item 1: The Badge */}
-      <motion.div variants={itemVariants}>
-        <span className="px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium backdrop-blur-xl shadow-[0_0_20px_hsl(var(--primary)/0.5)]">
-          Next Generation Website Builder
-        </span>
-      </motion.div>
-
-      {/* Item 2: The Interactive 3D Logo */}
-      <motion.div variants={itemVariants} className="relative">
-         <div className="bg-gradient-to-r from-primary to-secondary-foreground text-transparent bg-clip-text relative">
-           <h1 className="text-7xl md:text-[150px] font-bold text-center tracking-tighter">NRS</h1>
-         </div>
-      </motion.div>
-      
-      {/* Item 3: The Decoder Headline */}
-      <motion.h2
-        variants={itemVariants}
-        className="text-3xl md:text-5xl font-bold tracking-tighter text-center max-w-3xl"
-      >
-        <ScrambleText>Build Websites That Feel Alive.</ScrambleText>
-      </motion.h2>
-
-      {/* Item 4: The Paragraph */}
-      <motion.p 
-        variants={itemVariants} 
-        className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-center"
-      >
-        Our AI-powered platform helps you build extraordinary, performant, and beautiful digital experiences with ease.
-      </motion.p>
-      
-      {/* Item 5: The Buttons */}
-      <motion.div
-        variants={itemVariants}
-        className="flex items-center justify-center flex-col sm:flex-row gap-6 pt-6"
-      >
-        {/* Futuristic Primary Button */}
-        <Link
-          href="/agency"
-          className="group relative inline-flex items-center justify-center px-6 py-3 rounded-full 
-                     font-semibold text-primary-foreground text-lg
-                     bg-primary shadow-lg shadow-primary/40
-                     transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-        >
-          <div className="absolute inset-0 bg-black opacity-0 transition-opacity duration-300 group-hover:opacity-20"></div>
-          Start Your Project
-        </Link>
-        
-        {/* Futuristic Secondary Button */}
-        <Link
-          href="#features"
-          className="group relative inline-flex items-center justify-center px-6 py-3 rounded-full 
-                     font-medium text-foreground"
-        >
-          <div className="absolute -inset-0.5 z-0 rounded-full bg-gradient-to-r from-primary to-secondary opacity-0 transition-opacity duration-300 group-hover:opacity-75 blur"></div>
-          <span className="relative z-10 flex items-center">
-            <span>Learn More</span>
-            <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </span>
-        </Link>
-      </motion.div>
-    </motion.div>
-
-
-        {/* Tech decoration elements */}
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-1/4 left-0 w-64 h-64 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-full blur-[100px]"
+    <div className="bg-background">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:56px_56px] opacity-40 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,#000_55%,transparent_100%)]"
         />
-        <motion.div
-          animate={{ scale: [1.2, 1, 1.2], rotate: [360, 180, 0] }}
-          transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-          className="absolute bottom-1/4 right-0 w-96 h-96 bg-gradient-to-l from-primary/10 to-secondary/10 rounded-full blur-[120px]"
-        />
-      </section>
-
-      {/* Stats Section - Enhanced */}
-      <section className="py-16 bg-gradient-to-b from-muted/50 to-background relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-        <div className="container mx-auto px-4 relative">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative group"
-              >
-                <div className="text-center p-6 rounded-xl bg-card/50 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
-                  <div className="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
-                    {stat.text ? stat.text : <CountUp from={0} to={stat.number} />}
-                  </div>
-                  <p className="text-sm text-muted-foreground group-hover:text-primary transition-colors">{stat.label}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section - Enhanced */}
-      <section id="features" ref={featuresRef} className="py-24 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/5 to-background" />
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: featuresInView ? 1 : 0, y: featuresInView ? 0 : 20 }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl font-bold tracking-tight mb-4">Everything You Need</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Powerful features to help you manage and grow your agency
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: featuresInView ? 1 : 0, y: featuresInView ? 0 : 20 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative p-6 rounded-xl bg-card border hover:shadow-lg hover:shadow-primary/10 transition-shadow"
-              >
-                <feature.icon className="h-10 w-10 text-primary mb-4" />
-                <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-      
-     
-      {/* About Section */}
-      <section ref={aboutRef} className="py-24 bg-muted/50">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: aboutInView ? 1 : 0, y: aboutInView ? 0 : 20 }}
-            transition={{ duration: 0.5 }}
-            className="grid md:grid-cols-2 gap-12 items-center"
-          >
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-16 sm:px-6 md:pb-24 md:pt-24">
+          <div className="grid items-center gap-14 lg:grid-cols-2">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Why Choose NRS Studio?</h2>
-              <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Code className="h-5 w-5 text-primary" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
+                <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                All-in-one agency platform
+              </span>
+
+              <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                Run your whole agency from one&nbsp;workspace.
+              </h1>
+
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                NRS Studio brings client sub-accounts, funnels, sales pipelines,
+                contacts and team permissions into a single dashboard — so you
+                stop juggling tools and spend the time on the work.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/agency/sign-up" className={primaryAction}>
+                  Start free
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a href="#pricing" className={secondaryAction}>
+                  See pricing
+                </a>
+              </div>
+
+              <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-8 sm:grid-cols-3">
+                {[
+                  { term: 'Free', detail: 'starter plan' },
+                  { term: 'Unlimited', detail: 'pipelines' },
+                  { term: 'Role-based', detail: 'access control' },
+                ].map((item) => (
+                  <div key={item.term}>
+                    <dt className="text-lg font-semibold">{item.term}</dt>
+                    <dd className="text-sm text-muted-foreground">
+                      {item.detail}
+                    </dd>
                   </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">Built for Agencies</h3>
-                    <p className="text-muted-foreground">
-                      Specifically designed for digital agencies and their unique needs
-                    </p>
-                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-3xl bg-primary/5 blur-2xl"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+                <div className="flex items-center gap-1.5 border-b border-border bg-muted/50 px-4 py-3">
+                  <span className="h-2.5 w-2.5 rounded-full bg-destructive/60" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
+                  <span className="ml-3 text-xs text-muted-foreground">
+                    app.nrs-studio.com
+                  </span>
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Zap className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">Lightning Fast</h3>
-                    <p className="text-muted-foreground">
-                      Optimized for performance with next-gen technology
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Users className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">Team Collaboration</h3>
-                    <p className="text-muted-foreground">
-                      Work seamlessly with your team and clients
-                    </p>
-                  </div>
-                </div>
+                <Image
+                  src="/assets/preview.png"
+                  alt="NRS Studio agency dashboard"
+                  width={1728}
+                  height={988}
+                  priority
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="h-auto w-full"
+                />
               </div>
             </div>
-            <div className="relative">
-              <Image
-                src="/assets/preview.png"
-                alt="About NRS Studio"
-                width={600}
-                height={400}
-                className="rounded-xl shadow-lg"
-              />
-            </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">Simple, Transparent Pricing</h2>
-            <p className="text-muted-foreground">
-              Choose the perfect plan for your agency's needs
+      {/* Features */}
+      <section
+        id="features"
+        className="scroll-mt-24 border-t border-border bg-muted/30 py-20 md:py-24"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Everything your client work needs
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              One login for the tools an agency actually uses every day — no
+              switching between five disconnected apps.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {pricingCards.map((card, index) => (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature) => (
+              <li
+                key={feature.title}
+                className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
               >
-                <Card className={clsx('relative', {
-                  'border-2 border-primary': card.title === 'Unlimited Saas',
-                })}>
-                  {card.title === 'Unlimited Saas' && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-sm rounded-full">
-                      Most Popular
-                    </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle>{card.title}</CardTitle>
-                    <CardDescription>{card.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="mb-4">
-                      <span className="text-4xl font-bold">{card.price}</span>
-                      <span className="text-muted-foreground">/month</span>
-                    </div>
-                    <div className="space-y-2">
-                      {card.features.map((feature) => (
-                        <div key={feature} className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-primary" />
-                          <span className="text-sm">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                  <CardFooter>
-                    <Link
-                      href="/agency"
-                      className={clsx(
-                        'w-full text-center py-2 rounded-lg transition-colors',
-                        {
-                          'bg-primary text-primary-foreground hover:bg-primary/90':
-                            card.title === 'Unlimited Saas',
-                          'bg-secondary text-secondary-foreground hover:bg-secondary/90':
-                            card.title !== 'Unlimited Saas',
-                        }
-                      )}
-                    >
-                      Get Started
-                    </Link>
-                  </CardFooter>
-                </Card>
-              </motion.div>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <feature.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-base font-semibold">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {feature.description}
+                </p>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="scroll-mt-24 py-20 md:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Set up in three steps
+              </h2>
+              <p className="mt-4 text-muted-foreground">
+                Most agencies get their first client sub-account live in an
+                afternoon. No migration project, no onboarding call required.
+              </p>
+              <Link href="/agency/sign-up" className={`${primaryAction} mt-8`}>
+                Create your agency
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <ol className="space-y-4">
+              {steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="flex gap-4 rounded-xl border border-border bg-card p-5"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-base font-semibold">{step.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
+      {/* Pricing */}
+      <section
+        id="pricing"
+        className="scroll-mt-24 border-t border-border bg-muted/30 py-20 md:py-24"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Simple, transparent pricing
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Start free. Upgrade when your client list grows — cancel any time
+              from the billing page.
+            </p>
+          </div>
 
+          <ul className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
+            {plans.map((plan) => {
+              const isPopular = plan.title === popularPlan
+              const isFree = priceValue(plan.price) === 0
+
+              return (
+                <li
+                  key={plan.title}
+                  className={`relative flex flex-col rounded-2xl border bg-card p-6 ${
+                    isPopular
+                      ? 'border-primary shadow-lg'
+                      : 'border-border shadow-sm'
+                  }`}
+                >
+                  {isPopular && (
+                    <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                      Most popular
+                    </span>
+                  )}
+
+                  <h3 className="text-base font-semibold">{plan.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {plan.description}
+                  </p>
+
+                  <p className="mt-6 flex items-baseline gap-1">
+                    <span className="text-4xl font-semibold tracking-tight">
+                      {isFree ? 'Free' : plan.price}
+                    </span>
+                    {!isFree && (
+                      <span className="text-sm text-muted-foreground">
+                        /{plan.duration || 'month'}
+                      </span>
+                    )}
+                  </p>
+
+                  <ul className="mt-6 flex-1 space-y-3">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span className="text-sm text-muted-foreground">
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href="/agency/sign-up"
+                    className={`${isPopular ? primaryAction : secondaryAction} mt-8 w-full`}
+                  >
+                    {isFree ? 'Start free' : 'Get started'}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Prices in INR, billed monthly. Existing subscriptions are managed
+            from the billing page inside your dashboard.
+          </p>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 md:py-24">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+          <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-12">
+            <Zap className="mx-auto h-8 w-8 text-primary" aria-hidden="true" />
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Bring your client work into one place
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+              Create an agency, add your first sub-account and build a funnel
+              today.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link href="/agency/sign-up" className={primaryAction}>
+                Get started free
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/agency/sign-in" className={secondaryAction}>
+                Sign in
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="py-12 bg-muted/50">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+      <footer className="border-t border-border py-12">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-2">
+                <Image
+                  src="/assets/nrs.svg"
+                  width={32}
+                  height={32}
+                  alt=""
+                  className="h-8 w-8"
+                />
+                <span className="font-semibold">NRS Studio</span>
+              </div>
+              <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+                The all-in-one workspace for agencies: sub-accounts, funnels,
+                pipelines and teams.
+              </p>
+            </div>
+
             <div>
-              <h3 className="font-bold mb-4">Product</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Features</li>
-                <li>Pricing</li>
-                <li>Integrations</li>
-                <li>Updates</li>
+              <h3 className="text-sm font-semibold">Product</h3>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <a href="#features" className="hover:text-foreground">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="hover:text-foreground">
+                    How it works
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="hover:text-foreground">
+                    Pricing
+                  </a>
+                </li>
               </ul>
             </div>
+
             <div>
-              <h3 className="font-bold mb-4">Company</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>About</li>
-                <li>Blog</li>
-                <li>Careers</li>
-                <li>Contact</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">Resources</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Documentation</li>
-                <li>Help Center</li>
-                <li>API Reference</li>
-                <li>Status</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">Legal</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Privacy</li>
-                <li>Terms</li>
-                <li>Security</li>
-                <li>Cookies</li>
+              <h3 className="text-sm font-semibold">Account</h3>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <Link href="/agency/sign-in" className="hover:text-foreground">
+                    Sign in
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/agency/sign-up" className="hover:text-foreground">
+                    Create an account
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/agency" className="hover:text-foreground">
+                    Dashboard
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} NRS Studio. All rights reserved.</p>
-          </div>
+
+          <p className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} NRS Studio. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>
-  );
+  )
 }
+
+export default Home

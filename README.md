@@ -34,20 +34,3 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-the preview:
-https://nrs-studio.vercel.app/
-
-
-here for the subscription:
-card number use :4718 6091 0820 4366
-or
-Test Card for Subscriptions
-Type	Card Network	Card Type	Card Number	CVV	Expiry Date
-Domestic	Visa	Credit Card	4718 6091 0820 4366	Random CVV	Any future date
-International	Mastercard	Credit Card	5104 0155 5555 5558	Random CVV	Any future date
-International	Mastercard	Debit Card	5104 0600 0000 0008	Random CVV	Any future 
-
-
-

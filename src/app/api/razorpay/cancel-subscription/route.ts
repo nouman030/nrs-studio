@@ -1,56 +1,67 @@
-import { NextResponse } from "next/server"
-import { db } from "@/lib/db"
-import Razorpay from "razorpay"
-
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-})
+import { NextResponse } from 'next/server'
+import { db } from '@/lib/db'
+import { getCurrentUserAgency } from '@/lib/auth-user'
+import { getRazorpay } from '@/lib/razorpay/client'
 
 export async function POST(request: Request) {
   try {
     const { subscriptionId } = await request.json()
 
     if (!subscriptionId) {
-      return NextResponse.json({ error: "Subscription ID is required" }, { status: 400 })
+      return NextResponse.json(
+        { error: 'Subscription ID is required' },
+        { status: 400 }
+      )
     }
 
-    // Get subscription details from database
-    const subscription = await db.subscription.findUnique({
-      where: { id: subscriptionId },
+    const userData = await getCurrentUserAgency()
+
+    if (!userData) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    if (!userData.agencyId) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
+    // Only the owning agency may cancel this subscription.
+    const subscription = await db.subscription.findFirst({
+      where: { id: subscriptionId, agencyId: userData.agencyId },
     })
 
     if (!subscription) {
-      return NextResponse.json({ error: "Subscription not found" }, { status: 404 })
+      return NextResponse.json(
+        { error: 'Subscription not found' },
+        { status: 404 }
+      )
     }
 
-    // Cancel subscription in Razorpay
     if (subscription.subscritiptionId) {
       try {
-        await razorpay.subscriptions.cancel(subscription.subscritiptionId)
-      } catch (error: any) {
-        console.error("Razorpay cancellation error:", error)
-        // Continue with local cancellation even if Razorpay fails
+        await getRazorpay().subscriptions.cancel(
+          subscription.subscritiptionId
+        )
+      } catch (error) {
+        // The local record is still removed so the agency is not billed again
+        // in this app; Razorpay cancellation can be retried from the dashboard.
+        console.error('Razorpay cancellation error:', error)
       }
     }
 
-    // Update subscription status in database using the enum values as strings
     const deletedSubscription = await db.subscription.delete({
-      where: { id: subscriptionId },
+      where: { id: subscription.id },
     })
 
     return NextResponse.json({
       success: true,
-      message: "Subscription cancelled successfully",
+      message: 'Subscription cancelled successfully',
       subscription: deletedSubscription,
     })
-  } catch (error: any) {
-    console.error("Subscription cancellation error:", error)
+  } catch (error) {
+    console.error('Subscription cancellation error:', error)
     return NextResponse.json(
-      {
-        error: error.message || "Failed to cancel subscription",
-      },
+      { error: 'Failed to cancel subscription' },
       { status: 500 }
     )
   }
-} 
+}

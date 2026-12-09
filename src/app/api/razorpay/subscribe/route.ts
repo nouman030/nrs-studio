@@ -1,87 +1,104 @@
-import { currentUser } from "@clerk/nextjs/server"
-import { NextResponse } from "next/server"
-import Razorpay from "razorpay"
-import { db } from "@/lib/db"
+import { NextResponse } from 'next/server'
+import { db } from '@/lib/db'
+import { getCurrentUserAgency } from '@/lib/auth-user'
+import { getRazorpay } from '@/lib/razorpay/client'
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-})
+// Only plans configured on the server can be subscribed to.
+const allowedPlanIds = [
+  process.env.RAZORPAY_PLAN_199,
+  process.env.RAZORPAY_PLAN_49,
+].filter(Boolean) as string[]
 
 export async function POST(request: Request) {
   try {
     const { plan_id, agencyId, customerId } = await request.json()
 
     if (!plan_id || !agencyId || !customerId) {
-      return NextResponse.json({ error: "Missing required parameters" }, { status: 400 })
+      return NextResponse.json(
+        { error: 'Missing required parameters' },
+        { status: 400 }
+      )
     }
 
-    // Verify user authentication
-    const user = await currentUser()
-    if (!user || !user.emailAddresses || user.emailAddresses.length === 0) {
-      return NextResponse.json({ error: "User not authenticated or email not found" }, { status: 401 })
+    const userData = await getCurrentUserAgency()
+
+    if (!userData) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Check for existing active subscription
+    // A user may only subscribe their own agency.
+    if (!userData.agencyId || userData.agencyId !== agencyId) {
+      return NextResponse.json(
+        { error: 'You do not have access to this agency' },
+        { status: 403 }
+      )
+    }
+
+    if (!allowedPlanIds.includes(plan_id)) {
+      return NextResponse.json({ error: 'Unknown plan' }, { status: 400 })
+    }
+
+    if (!process.env.RAZORPAY_KEY_ID) {
+      console.error('RAZORPAY_KEY_ID is not configured')
+      return NextResponse.json(
+        { error: 'Payment provider is not configured' },
+        { status: 500 }
+      )
+    }
+
     const existingSubscription = await db.subscription.findFirst({
       where: {
         OR: [
           { customerId, active: true },
           { agencyId, active: true },
-          { 
+          {
             customerId,
             active: false,
-            createdAt: { gt: new Date(Date.now() - 15 * 60 * 1000) } // Within last 15 minutes
+            createdAt: { gt: new Date(Date.now() - 15 * 60 * 1000) },
           },
           {
             agencyId,
             active: false,
-            createdAt: { gt: new Date(Date.now() - 15 * 60 * 1000) } // Within last 15 minutes
-          }
-        ]
+            createdAt: { gt: new Date(Date.now() - 15 * 60 * 1000) },
+          },
+        ],
       },
     })
 
     if (existingSubscription?.active) {
-      return NextResponse.json({ error: "Active subscription already exists" }, { status: 400 })
+      return NextResponse.json(
+        { error: 'Active subscription already exists' },
+        { status: 400 }
+      )
     }
 
-    // Delete any pending subscriptions
     if (existingSubscription && !existingSubscription.active) {
-      await db.subscription.delete({
-        where: {
-          id: existingSubscription.id
-        }
-      })
+      await db.subscription.delete({ where: { id: existingSubscription.id } })
     }
 
-    try {
-      // Create Subscription in Razorpay
-      const subscription = await razorpay.subscriptions.create({
-        plan_id,
-        customer_notify: 1,
-        total_count: 12, // 12-month subscription
-      })
+    const razorpay = getRazorpay()
 
-      // Get plan details to save price
-      const plan = await razorpay.plans.fetch(plan_id)
-      const price = typeof plan.item.amount === 'number' ? (plan.item.amount / 100).toString() : null
+    const subscription = await razorpay.subscriptions.create({
+      plan_id,
+      customer_notify: 1,
+      total_count: 12,
+    })
 
-      // Calculate current period end date (1 month from now)
-      const currentPeriodEndDate = new Date()
-      currentPeriodEndDate.setMonth(currentPeriodEndDate.getMonth() + 1)
+    const plan = await razorpay.plans.fetch(plan_id)
+    const price =
+      typeof plan.item.amount === 'number'
+        ? (plan.item.amount / 100).toString()
+        : null
 
-      // Create subscription record in database
-      let dbSubscription;
-      
-      // Check if agency already has a subscription
-      const existingAgencySubscription = await db.subscription.findUnique({
-        where: { agencyId }
-      });
-      
-      if (existingAgencySubscription) {
-        // Update existing subscription instead of creating new one
-        dbSubscription = await db.subscription.update({
+    const currentPeriodEndDate = new Date()
+    currentPeriodEndDate.setMonth(currentPeriodEndDate.getMonth() + 1)
+
+    const existingAgencySubscription = await db.subscription.findUnique({
+      where: { agencyId },
+    })
+
+    const dbSubscription = existingAgencySubscription
+      ? await db.subscription.update({
           where: { id: existingAgencySubscription.id },
           data: {
             price,
@@ -90,15 +107,13 @@ export async function POST(request: Request) {
             customerId,
             subscritiptionId: subscription.id,
             currentPeriodEndDate,
-            status: "PENDING",
-            lastPaymentStatus: "PENDING",
+            status: 'PENDING',
+            lastPaymentStatus: 'PENDING',
             lastPaymentDate: new Date(),
-            updatedAt: new Date()
-          }
-        });
-      } else {
-        // Create new subscription
-        dbSubscription = await db.subscription.create({
+            updatedAt: new Date(),
+          },
+        })
+      : await db.subscription.create({
           data: {
             price,
             active: false,
@@ -107,59 +122,54 @@ export async function POST(request: Request) {
             subscritiptionId: subscription.id,
             currentPeriodEndDate,
             agencyId,
-            status: "PENDING",
-            lastPaymentStatus: "PENDING",
+            status: 'PENDING',
+            lastPaymentStatus: 'PENDING',
             createdAt: new Date(),
           },
-        });
-      }
+        })
 
-      // Return complete response with all required fields
-      return NextResponse.json({
-        subscription_id: subscription.id,
-        razorpay_key: process.env.RAZORPAY_KEY_ID || "rzp_test_Fzmh1XKTh4eaXs",
-        dbSubscriptionId: dbSubscription.id,
-      })
-    } catch (razorpayError: any) {
-      console.error("Razorpay API error:", razorpayError ? razorpayError.message || razorpayError : "Unknown error")
-      return NextResponse.json({ 
-        error: razorpayError && razorpayError.message ? razorpayError.message : "Failed to create subscription with payment provider" 
-      }, { status: 500 })
-    }
-  } catch (error: any) {
-    console.error("Subscription creation error:", error ? error.message || String(error) : "Unknown error")
-    const errorMessage = error && error.message ? error.message : "Subscription creation failed"
-    return NextResponse.json({ error: errorMessage }, { status: 500 })
+    return NextResponse.json({
+      subscription_id: subscription.id,
+      razorpay_key: process.env.RAZORPAY_KEY_ID,
+      dbSubscriptionId: dbSubscription.id,
+    })
+  } catch (error) {
+    console.error('Subscription creation error:', error)
+    return NextResponse.json(
+      { error: 'Subscription creation failed' },
+      { status: 500 }
+    )
   }
 }
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(request.url)
-    const customerId = searchParams.get("customerId")
+    const userData = await getCurrentUserAgency()
 
-    if (!customerId) {
-      return NextResponse.json({ error: "Customer ID is required" }, { status: 400 })
+    if (!userData) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Check for existing active subscription
+    if (!userData.agencyId) {
+      return NextResponse.json({
+        hasActiveSubscription: false,
+        subscription: null,
+      })
+    }
+
     const existingSubscription = await db.subscription.findFirst({
-      where: {
-        customerId,
-        active: true,
-      },
+      where: { agencyId: userData.agencyId, active: true },
     })
 
     return NextResponse.json({
       hasActiveSubscription: !!existingSubscription,
       subscription: existingSubscription,
     })
-  } catch (error: any) {
-    console.error("Subscription check error:", error ? error.message || String(error) : "Unknown error")
+  } catch (error) {
+    console.error('Subscription check error:', error)
     return NextResponse.json(
-      { error: error && error.message ? error.message : "Failed to check subscription status" },
+      { error: 'Failed to check subscription status' },
       { status: 500 }
     )
   }
 }
-

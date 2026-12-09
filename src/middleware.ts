@@ -2,21 +2,34 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const publicRoutes = createRouteMatcher(['/site', '/api/uploadthing']);
+// Dashboard routes require a signed-in user. Sign-in / sign-up / unauthorized
+// pages have to stay reachable for signed-out visitors.
+const isProtectedRoute = createRouteMatcher(['/agency(.*)', '/subaccount(.*)']);
+const isAuthRoute = createRouteMatcher([
+  '/agency/sign-in(.*)',
+  '/agency/sign-up(.*)',
+  '/agency/unauthorized',
+]);
 
-export default clerkMiddleware((auth, req: NextRequest) => {
+export default clerkMiddleware(async (auth, req: NextRequest) => {
   const url = req.nextUrl;
   const searchParams = url.searchParams.toString();
-  const hostname = req.headers.get('host') || '';
-
   const pathWithSearchParams = `${url.pathname}${
     searchParams.length > 0 ? `?${searchParams}` : ''
   }`;
 
-  // Check for custom subdomain
-  const customSubDomain = hostname
-    .split(`${process.env.NEXT_PUBLIC_DOMAIN}`)
-    .filter(Boolean)[0];
+  // Resolve custom funnel subdomains (e.g. client.example.com) safely. Only
+  // strip a domain when NEXT_PUBLIC_DOMAIN is configured and the host actually
+  // ends with it, so localhost and preview hosts are never rewritten.
+  const rootDomain = process.env.NEXT_PUBLIC_DOMAIN?.trim().toLowerCase();
+  const hostname = (req.headers.get('host') || '').split(':')[0].toLowerCase();
+  const isRootHost =
+    !!rootDomain &&
+    (hostname === rootDomain || hostname === `www.${rootDomain}`);
+  const customSubDomain =
+    rootDomain && !isRootHost && hostname.endsWith(`.${rootDomain}`)
+      ? hostname.slice(0, -(rootDomain.length + 1))
+      : null;
 
   if (customSubDomain) {
     return NextResponse.rewrite(
@@ -24,36 +37,23 @@ export default clerkMiddleware((auth, req: NextRequest) => {
     );
   }
 
-  if (url.pathname === '/sign-in' ) {
+  if (url.pathname === '/sign-in') {
     return NextResponse.redirect(new URL(`/agency/sign-in`, req.url));
   }
   if (url.pathname === '/sign-up') {
     return NextResponse.redirect(new URL(`/agency/sign-up`, req.url));
   }
 
-  if (
-    url.pathname === '/' ||
-    (url.pathname === '/site' && url.host === process.env.NEXT_PUBLIC_DOMAIN)
-  ) {
+  if (url.pathname === '/' || (url.pathname === '/site' && isRootHost)) {
     return NextResponse.rewrite(new URL('/site', req.url));
   }
 
-  if (
-    url.pathname.startsWith('/agency') ||
-    url.pathname.startsWith('/subaccount')
-  ) {
-    return NextResponse.rewrite(new URL(`${pathWithSearchParams}`, req.url));
+  if (isProtectedRoute(req) && !isAuthRoute(req)) {
+    const { userId } = await auth();
+    if (!userId) {
+      return NextResponse.redirect(new URL('/agency/sign-in', req.url));
+    }
   }
-
-  // Check if the route is public
-  if (publicRoutes(req)) {
-    return NextResponse.next();
-  }
-
-  // // If the user is not signed in and the route is not public, redirect to sign-in
-  // if (!auth.userId && !publicRoutes(req)) {
-  //   return NextResponse.redirect(new URL('/sign-in', req.url));
-  // }
 
   return NextResponse.next();
 });
@@ -61,4 +61,3 @@ export default clerkMiddleware((auth, req: NextRequest) => {
 export const config = {
   matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
 };
-

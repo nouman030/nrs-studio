@@ -1,4 +1,19 @@
 /** @type {import('next').NextConfig} */
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(self)',
+  },
+  {
+    key: 'Strict-Transport-Security',
+    value: 'max-age=63072000; includeSubDomains; preload',
+  },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+]
+
 const nextConfig = {
   images: {
     remotePatterns: [
@@ -16,10 +31,6 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'subdomain',
-      },
-      {
-        protocol: 'https',
         hostname: 'files.stripe.com',
       },
     ],
@@ -34,15 +45,24 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)', // Apply to all routes
+        // Security headers on every response.
+        source: '/(.*)',
+        headers: securityHeaders,
+      },
+      {
+        // Signed-in dashboard pages must never be stored by shared caches.
+        source: '/(agency|subaccount)(.*)',
         headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=3600', // Adjust as needed
-          },
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
-    ];
+      {
+        // API responses carry user data and must not be cached either.
+        source: '/api/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0' }],
+      },
+    ]
   },
 }
 
