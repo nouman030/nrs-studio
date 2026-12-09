@@ -30,7 +30,11 @@ type Props = {
 
 const ContactForm = ({ apiCall, subTitle, title }: Props) => {
   const form = useForm<z.infer<typeof ContactUserFormSchema>>({
+<<<<<<< HEAD
+    mode: 'onBlur',
+=======
     mode: 'onChange',
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     resolver: zodResolver(ContactUserFormSchema),
     defaultValues: {
       name: '',
@@ -39,6 +43,16 @@ const ContactForm = ({ apiCall, subTitle, title }: Props) => {
   })
 
   const isSubmitting = form.formState.isSubmitting
+<<<<<<< HEAD
+
+  return (
+    <Card className="w-full max-w-[500px]">
+      <CardHeader className="border-b border-border pb-4">
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{subTitle}</CardDescription>
+      </CardHeader>
+      <CardContent className="pt-5">
+=======
   
   return (
     <Card className="max-w-[500px] w-[500px]">
@@ -47,6 +61,7 @@ const ContactForm = ({ apiCall, subTitle, title }: Props) => {
         <CardDescription>{subTitle}</CardDescription>
       </CardHeader>
       <CardContent>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(apiCall)}
@@ -59,10 +74,14 @@ const ContactForm = ({ apiCall, subTitle, title }: Props) => {
                 <FormItem>
                   <FormLabel>Name</FormLabel>
                   <FormControl>
+<<<<<<< HEAD
+                    <Input placeholder="Full name" autoComplete="name" {...field} />
+=======
                     <Input
                       placeholder="Name"
                       {...field}
                     />
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -77,7 +96,12 @@ const ContactForm = ({ apiCall, subTitle, title }: Props) => {
                   <FormControl>
                     <Input
                       type="email"
+<<<<<<< HEAD
+                      placeholder="you@company.example"
+                      autoComplete="email"
+=======
                       placeholder="Email"
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       {...field}
                     />
                   </FormControl>
@@ -85,12 +109,24 @@ const ContactForm = ({ apiCall, subTitle, title }: Props) => {
                 </FormItem>
               )}
             />
+<<<<<<< HEAD
+            <Button className="mt-2 w-full sm:w-fit" disabled={isSubmitting} type="submit">
+              {isSubmitting ? (
+                <>
+                  <Loading />
+                  Sending...
+                </>
+              ) : (
+                'Send inquiry'
+              )}
+=======
             <Button
               className="mt-4"
               disabled={isSubmitting}
               type="submit"
             >
               {isSubmitting ? <Loading /> : 'Get a free quote!'}
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </Button>
           </form>
         </Form>

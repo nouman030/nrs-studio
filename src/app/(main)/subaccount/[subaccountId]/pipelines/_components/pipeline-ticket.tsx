@@ -109,7 +109,11 @@ const PipelineTicket = ({
     } catch (error) {
       toast({
         variant: 'destructive',
+<<<<<<< HEAD
+        title: 'Could not delete ticket',
+=======
         title: 'Oppse!',
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         description: 'Could not delete the ticket.',
       })
       console.log(error)
@@ -142,6 +146,30 @@ const PipelineTicket = ({
           >
             <AlertDialog>
               <DropdownMenu>
+<<<<<<< HEAD
+                <Card className="border-border bg-background shadow-none transition-colors hover:border-primary/40">
+                  <CardHeader className="space-y-2 p-3">
+                    <CardTitle className="flex items-start justify-between gap-2">
+                      <span className="text-sm font-semibold leading-snug text-foreground">
+                        {ticket.name}
+                      </span>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          type="button"
+                          aria-label={`Ticket actions for ${ticket.name}`}
+                          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                        >
+                          <MoreHorizontalIcon className="h-4 w-4" />
+                        </button>
+                      </DropdownMenuTrigger>
+                    </CardTitle>
+                    <span className="font-mono text-xs tabular-data text-muted-foreground">
+                      {new Date(ticket.createdAt).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+=======
                 <Card className="my-4 dark:bg-slate-900 bg-white shadow-none transition-all">
                   <CardHeader className="p-[12px]">
                     <CardTitle className="flex items-center justify-between">
@@ -152,6 +180,7 @@ const PipelineTicket = ({
                     </CardTitle>
                     <span className="text-muted-foreground text-xs">
                       {new Date().toLocaleDateString()}
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                     </span>
                     <div className="flex items-center flex-wrap gap-2">
                       {ticket.Tags.map((tag) => (
@@ -227,6 +256,22 @@ const PipelineTicket = ({
                         )}
                       </div>
                     </div>
+<<<<<<< HEAD
+                    <span className="font-mono text-xs font-semibold tabular-data text-foreground">
+                      {!!ticket.value &&
+                        new Intl.NumberFormat('en-IN', {
+                          style: 'currency',
+                          currency: 'INR',
+                          maximumFractionDigits: 0,
+                        }).format(+ticket.value)}
+                    </span>
+                  </CardFooter>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>Ticket Options</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <AlertDialogTrigger asChild>
+                      <DropdownMenuItem className="flex items-center gap-2 text-destructive focus:text-destructive">
+=======
                     <span className="text-sm font-bold">
                       {!!ticket.value &&
                         new Intl.NumberFormat(undefined, {
@@ -240,6 +285,7 @@ const PipelineTicket = ({
                     <DropdownMenuSeparator />
                     <AlertDialogTrigger>
                       <DropdownMenuItem className="flex items-center gap-2">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                         <Trash size={15} />
                         Delete Ticket
                       </DropdownMenuItem>

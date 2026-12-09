@@ -41,7 +41,18 @@ const SettingsPage = async ({ params }: PageProps) => {
   }
 
   return (
+<<<<<<< HEAD
+    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8">
+      <div className="border-b border-border pb-5">
+        <h1 className="heading-2 text-foreground">Agency settings</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Update agency details, white label options, and your member profile.
+        </p>
+      </div>
+      <div className="flex lg:!flex-row flex-col gap-6">
+=======
     <div className="flex lg:!flex-row flex-col gap-4">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       <AgencyDetails data={agencyDetails} />
       
       <UserDetails
@@ -50,6 +61,10 @@ const SettingsPage = async ({ params }: PageProps) => {
         subAccounts={agencyDetails.SubAccount}
         userData={userDetails}
       />
+<<<<<<< HEAD
+      </div>
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </div>
   )
 }

@@ -20,10 +20,18 @@ const MediaBucketTab = (props: Props) => {
   }, [props.subaccountId])
 
   return (
+<<<<<<< HEAD
+    <div className="h-[calc(100dvh-7rem)] overflow-auto p-4">
+      <MediaComponent
+        data={data}
+        subaccountId={props.subaccountId}
+        compact
+=======
     <div className="h-[900px] overflow-auto p-4">
       <MediaComponent
         data={data}
         subaccountId={props.subaccountId}
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       />
     </div>
   )

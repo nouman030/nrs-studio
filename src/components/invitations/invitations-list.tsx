@@ -100,13 +100,99 @@ const InvitationsList: React.FC<InvitationsListProps> = ({ agencyId }) => {
   }
 
   const formatDate = (dateString: string) => {
+<<<<<<< HEAD
+    return new Date(dateString).toLocaleDateString("en-IN", {
+=======
     return new Date(dateString).toLocaleDateString("en-US", {
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       year: "numeric",
       month: "short",
       day: "numeric",
     })
   }
 
+<<<<<<< HEAD
+  const getStatusVariant = (status: string): "brass" | "success" | "secondary" | "destructive" => {
+    switch (status) {
+      case "PENDING":
+        return "brass"
+      case "ACCEPTED":
+        return "success"
+      case "REVOKED":
+        return "destructive"
+      default:
+        return "secondary"
+    }
+  }
+
+  const pendingInvitations = invitations.filter((inv) => inv.status === "PENDING")
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <CardTitle>Pending Invitations</CardTitle>
+          <CardDescription>Review open invitations or revoke unused links</CardDescription>
+        </div>
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={fetchInvitations}
+          disabled={loading}
+          aria-label="Refresh invitations"
+        >
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+        </Button>
+      </CardHeader>
+      <CardContent className="pt-6">
+        {loading ? (
+          <div className="flex justify-center py-8">
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          </div>
+        ) : pendingInvitations.length === 0 ? (
+          <div className="rounded-md border border-dashed border-border py-8 text-center text-sm text-muted-foreground">
+            No pending invitations right now.
+          </div>
+        ) : (
+          <div className="divide-y divide-border rounded-md border border-border">
+            {pendingInvitations.map((invitation) => (
+              <div
+                key={invitation.id}
+                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0 space-y-1">
+                  <div className="truncate text-sm font-medium text-foreground">{invitation.email}</div>
+                  <div className="text-xs text-muted-foreground">
+                    {formatRole(invitation.role)} · Sent{" "}
+                    <span className="font-mono tabular-data">{formatDate(invitation.createdAt)}</span>
+                    {invitation.expiresAt ? (
+                      <>
+                        {" "}
+                        · Expires{" "}
+                        <span className="font-mono tabular-data">{formatDate(invitation.expiresAt)}</span>
+                      </>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Badge variant={getStatusVariant(invitation.status)}>{invitation.status}</Badge>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleRevokeInvitation(invitation.id)}
+                    disabled={revoking === invitation.id}
+                    aria-label={`Revoke invitation for ${invitation.email}`}
+                  >
+                    {revoking === invitation.id ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    )}
+                  </Button>
+                </div>
+              </div>
+            ))}
+=======
   const getStatusColor = (status: string) => {
     switch (status) {
       case "PENDING":
@@ -174,6 +260,7 @@ const InvitationsList: React.FC<InvitationsListProps> = ({ agencyId }) => {
                   </div>
                 </div>
               ))}
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           </div>
         )}
       </CardContent>

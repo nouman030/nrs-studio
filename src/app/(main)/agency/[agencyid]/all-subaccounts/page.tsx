@@ -22,6 +22,128 @@ import { getAuthUserDetails } from '@/lib/queries'
 import { SubAccount } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
+<<<<<<< HEAD
+import React from 'react'
+import DeleteButton from './_components/delete-button'
+import CreateSubaccountButton from './_components/create-subaccount-btn'
+import { Building2, Trash2 } from 'lucide-react'
+
+type Props = {
+  params: Promise<{ agencyid: string }>
+}
+
+const AllSubaccountsPage = async ({ params }: Props) => {
+  const { agencyid } = await params
+  const user = await getAuthUserDetails()
+  if (!user) return null
+
+  const subaccounts = user.Agency?.SubAccount || []
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Client subaccounts
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Manage isolated client workspaces, switch dashboards, or remove unused accounts.
+          </p>
+        </div>
+        <CreateSubaccountButton
+          user={user}
+          id={agencyid}
+          className="w-full sm:w-auto"
+        />
+      </div>
+
+      <div className="rounded-lg border border-border bg-card shadow-sheet">
+        <Command className="bg-transparent">
+          <div className="border-b border-border px-2 py-1">
+            <CommandInput placeholder="Search client subaccounts..." />
+          </div>
+          <CommandList className="max-h-none p-4">
+            <CommandEmpty className="py-10 text-center text-sm text-muted-foreground">
+              No matching subaccounts found.
+            </CommandEmpty>
+            <CommandGroup>
+              {subaccounts.length > 0 ? (
+                <div className="space-y-3">
+                  {subaccounts.map((subaccount: SubAccount) => (
+                    <CommandItem
+                      key={subaccount.id}
+                      value={`${subaccount.name} ${subaccount.address}`}
+                      className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-background/60 p-4 aria-selected:bg-secondary/50 sm:flex-row sm:items-center"
+                    >
+                      <Link
+                        href={`/subaccount/${subaccount.id}`}
+                        className="flex min-w-0 flex-1 items-center gap-4"
+                      >
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-card">
+                          <Image
+                            src={subaccount.subAccountLogo || '/assets/nrs.svg'}
+                            alt={subaccount.name}
+                            fill
+                            className="object-contain p-1.5"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-base font-semibold text-foreground">
+                            {subaccount.name}
+                          </p>
+                          <p className="truncate text-sm text-muted-foreground">
+                            {subaccount.address}
+                          </p>
+                        </div>
+                      </Link>
+
+                      <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
+                        <Button variant="outline" size="sm" asChild>
+                          <Link href={`/subaccount/${subaccount.id}`}>
+                            Open workspace
+                          </Link>
+                        </Button>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="border-destructive/30 text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                            >
+                              <Trash2 className="h-4 w-4" aria-hidden="true" />
+                              Delete
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>
+                                Delete {subaccount.name}?
+                              </AlertDialogTitle>
+                              <AlertDescription>
+                                This action cannot be undone. All funnels, pipelines, contacts,
+                                and media inside this subaccount will be permanently deleted.
+                              </AlertDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction asChild>
+                                <DeleteButton subaccountId={subaccount.id} />
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </div>
+                    </CommandItem>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border py-14 text-center">
+                  <Building2 className="mb-3 h-10 w-10 text-muted-foreground" aria-hidden="true" />
+                  <h2 className="text-base font-semibold">No subaccounts yet</h2>
+                  <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+                    Create your first client subaccount to separate funnels, leads, and permissions.
+                  </p>
+=======
 
 import React from 'react'
 import DeleteButton from './_components/delete-button'
@@ -109,14 +231,22 @@ const AllSubaccountsPage = async ({ params }: Props) => {
               ) : (
                 <div className="text-muted-foreground text-center p-4">
                   No Sub accounts
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 </div>
               )}
             </CommandGroup>
           </CommandList>
         </Command>
       </div>
+<<<<<<< HEAD
+    </div>
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   )
 }
 
 export default AllSubaccountsPage
+<<<<<<< HEAD
+=======
 
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150

@@ -28,7 +28,11 @@ const FunnelSettings: React.FC<FunnelSettingsProps> = async ({
  
 
   return (
+<<<<<<< HEAD
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+=======
     <div className="flex gap-4 flex-col xl:!flex-col">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       <FunnelForm
         subAccountId={subaccountId}
         defaultData={defaultData}

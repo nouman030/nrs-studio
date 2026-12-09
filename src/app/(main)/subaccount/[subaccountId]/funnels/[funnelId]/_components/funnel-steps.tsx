@@ -111,7 +111,11 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
   return (
     <AlertDialog>
       <div className="flex border-[1px] lg:!flex-row flex-col ">
+<<<<<<< HEAD
+        <aside className="flex flex-[0.3] flex-col justify-between border-b border-border bg-card p-5 lg:border-b-0 lg:border-r">
+=======
         <aside className="flex-[0.3] bg-background p-6  flex flex-col justify-between ">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           <ScrollArea className="h-full ">
             <div className="flex gap-4 items-center">
               <Check />
@@ -167,7 +171,11 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
             Create New Steps
           </Button>
         </aside>
+<<<<<<< HEAD
+        <aside className="flex-[0.7] bg-background p-4 sm:p-6">
+=======
         <aside className="flex-[0.7] bg-muted p-4 ">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           {!!pages.length ? (
             <Card className="h-full flex justify-between flex-col">
               <CardHeader>
@@ -183,8 +191,13 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
                         <FunnelPagePlaceholder />
                       </div>
                       <LucideEdit
+<<<<<<< HEAD
+                        size={42}
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+=======
                         size={50}
                         className="!text-muted-foreground absolute top-1/2 left-1/2 opacity-0 transofrm -translate-x-1/2 -translate-y-1/2 group-hover:opacity-100 transition-all duration-100"
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       />
                     </Link>
 

@@ -1,4 +1,8 @@
 'use client'
+<<<<<<< HEAD
+
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 import React from 'react'
 import { z } from 'zod'
 import { useToast } from '@/hooks/use-toast'
@@ -24,19 +28,34 @@ import { createMedia, seveActivityLogsNotification } from '@/lib/queries'
 import { Input } from '../ui/input'
 import FileUpload from '../global/file-upload'
 import { Button } from '../ui/button'
+<<<<<<< HEAD
+import { useModal } from '@/providers/modal-provider'
+import Loading from '../global/loading'
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
 type Props = {
   subaccountId: string
 }
 
 const formSchema = z.object({
+<<<<<<< HEAD
+  link: z.string().min(1, { message: 'Media file is required.' }),
+  name: z.string().min(1, { message: 'File name is required.' }),
+=======
   link: z.string().min(1, { message: 'Media File is required' }),
   name: z.string().min(1, { message: 'Name is required' }),
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 })
 
 const UploadMediaForm = ({ subaccountId }: Props) => {
   const { toast } = useToast()
   const router = useRouter()
+<<<<<<< HEAD
+  const { setClose } = useModal()
+
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     mode: 'onSubmit',
@@ -55,6 +74,19 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
         subaccountId,
       })
 
+<<<<<<< HEAD
+      toast({
+        title: 'Media uploaded',
+        description: `${response.name} is now available in your media bucket.`,
+      })
+      setClose()
+      router.refresh()
+    } catch {
+      toast({
+        variant: 'destructive',
+        title: 'Upload failed',
+        description: 'Could not upload media file. Please try again.',
+=======
       toast({ title: 'Succes', description: 'Uploaded media' })
       router.refresh()
     } catch (error) {
@@ -63,12 +95,24 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
         variant: 'destructive',
         title: 'Failed',
         description: 'Could not uploaded media',
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       })
     }
   }
 
   return (
     <Card className="w-full">
+<<<<<<< HEAD
+      <CardHeader className="border-b border-border pb-4">
+        <CardTitle>Upload media asset</CardTitle>
+        <CardDescription>
+          Add images or PDFs for use across funnels and client pages.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="pt-5">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+=======
       <CardHeader>
         <CardTitle>Media Information</CardTitle>
         <CardDescription>
@@ -78,10 +122,17 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
+<<<<<<< HEAD
+                <FormItem>
+                  <FormLabel>Asset name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Hero banner photo" {...field} />
+=======
                 <FormItem className="flex-1">
                   <FormLabel>File Name</FormLabel>
                   <FormControl>
@@ -89,6 +140,7 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
                       placeholder="Your agency name"
                       {...field}
                     />
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -100,7 +152,11 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
               name="link"
               render={({ field }) => (
                 <FormItem>
+<<<<<<< HEAD
+                  <FormLabel>Media file</FormLabel>
+=======
                   <FormLabel>Media File</FormLabel>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   <FormControl>
                     <FileUpload
                       apiEndpoint="subaccountLogo"
@@ -112,11 +168,28 @@ const UploadMediaForm = ({ subaccountId }: Props) => {
                 </FormItem>
               )}
             />
+<<<<<<< HEAD
+
+            <Button
+              type="submit"
+              disabled={form.formState.isSubmitting}
+              className="mt-2"
+            >
+              {form.formState.isSubmitting ? (
+                <>
+                  <Loading />
+                  Uploading...
+                </>
+              ) : (
+                'Save media asset'
+              )}
+=======
             <Button
               type="submit"
               className="mt-4"
             >
               Upload Media
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </Button>
           </form>
         </Form>

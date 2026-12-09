@@ -124,12 +124,22 @@ const FunnelEditorNavigation = memo(({ funnelId, funnelPageDetails, subaccountId
 
     const DeviceButton = memo(({ value, icon: Icon }: { value: string, icon: any }) => (
         <Tooltip>
+<<<<<<< HEAD
+            <TooltipTrigger asChild>
+                <TabsTrigger
+                    value={value}
+                    aria-label={value}
+                    className="h-9 w-9 p-0 data-[state=active]:bg-muted"
+                >
+                    <Icon className="h-4 w-4" />
+=======
             <TooltipTrigger>
                 <TabsTrigger
                     value={value}
                     className={`w-10 h-10 p-0 ${value === 'Desktop' ? 'data-[state=active]:bg-muted' : 'data-[state=active]:bg-muted'}`}
                 >
                     <Icon />
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 </TabsTrigger>
             </TooltipTrigger>
             <TooltipContent>
@@ -141,8 +151,13 @@ const FunnelEditorNavigation = memo(({ funnelId, funnelPageDetails, subaccountId
     return (
         <TooltipProvider>
             <nav className={clsx(
+<<<<<<< HEAD
+                'min-h-[97px] border-b border-border flex flex-wrap items-center justify-between px-4 sm:px-6 py-4 gap-3 transition-all bg-card',
+                { '!h-0 !min-h-0 !p-0 !border-0 !overflow-hidden': state.editor.previewMode }
+=======
                 'border-b border-border/50 flex items-center justify-between p-6 gap-2 transition-all bg-background/95 backdrop-blur-sm shadow-sm',
                 { '!h-0 !p-0 !overflow-hidden': state.editor.previewMode }
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             )}>
                 <aside className="flex items-center gap-4 max-w-[260px] w-[300px]">
                     <Link href={`/subaccount/${subaccountId}/funnels/${funnelId}`} className="hover:opacity-80 transition-opacity">
@@ -167,7 +182,11 @@ const FunnelEditorNavigation = memo(({ funnelId, funnelPageDetails, subaccountId
                         value={state.editor.device}
                         onValueChange={handleDeviceChange}
                     >
+<<<<<<< HEAD
+                        <TabsList className="grid w-full grid-cols-3 bg-background border border-border h-fit rounded-lg p-1">
+=======
                         <TabsList className="grid w-full grid-cols-3 bg-background/95 backdrop-blur-sm border border-border/50 h-fit rounded-lg p-1">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                             <DeviceButton value="Desktop" icon={Laptop} />
                             <DeviceButton value="Tablet" icon={Tablet} />
                             <DeviceButton value="Mobile" icon={Smartphone} />
@@ -179,7 +198,11 @@ const FunnelEditorNavigation = memo(({ funnelId, funnelPageDetails, subaccountId
                     <Button
                         variant="ghost"
                         size="icon"
+<<<<<<< HEAD
+                        className="hover:bg-muted text-muted-foreground hover:text-foreground"
+=======
                         className="hover:bg-slate-800"
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                         onClick={handlePreviewClick}
                     >
                         <EyeIcon />
@@ -189,7 +212,11 @@ const FunnelEditorNavigation = memo(({ funnelId, funnelPageDetails, subaccountId
                         onClick={handleUndo}
                         variant="ghost"
                         size="icon"
+<<<<<<< HEAD
+                        className="hover:bg-muted text-muted-foreground hover:text-foreground"
+=======
                         className="hover:bg-slate-800"
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                     >
                         <Undo2 />
                     </Button>
@@ -198,7 +225,11 @@ const FunnelEditorNavigation = memo(({ funnelId, funnelPageDetails, subaccountId
                         onClick={handleRedo}
                         variant="ghost"
                         size="icon"
+<<<<<<< HEAD
+                        className="hover:bg-muted text-muted-foreground hover:text-foreground mr-4"
+=======
                         className="hover:bg-slate-800 mr-4"
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                     >
                         <Redo2 />
                     </Button>

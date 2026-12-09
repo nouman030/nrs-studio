@@ -35,6 +35,37 @@ const MediaCard = ({ file }: Props) => {
   return (
     <AlertDialog>
       <DropdownMenu>
+<<<<<<< HEAD
+        <article className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/40">
+          <div className="relative h-44 w-full border-b border-border bg-background">
+            <Image
+              src={file.link}
+              alt={file.name}
+              fill
+              className="object-contain p-3"
+            />
+          </div>
+          <div className="flex items-start justify-between gap-2 p-4">
+            <div className="min-w-0 space-y-1">
+              <p className="truncate text-sm font-medium text-foreground">{file.name}</p>
+              <p className="font-mono text-xs tabular-data text-muted-foreground">
+                {file.createdAt.toLocaleDateString('en-IN', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </p>
+            </div>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Actions for ${file.name}`}
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <MoreHorizontal className="h-4 w-4" />
+              </button>
+            </DropdownMenuTrigger>
+=======
         <article className="border w-full rounded-lg dark:bg-slate-900 bg-gray-950">
           <div className="relative w-full h-40">
             <Image
@@ -55,6 +86,7 @@ const MediaCard = ({ file }: Props) => {
                 <MoreHorizontal />
               </DropdownMenuTrigger>
             </div>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           </div>
 
           <DropdownMenuContent>

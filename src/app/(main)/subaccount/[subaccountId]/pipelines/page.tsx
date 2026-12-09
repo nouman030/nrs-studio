@@ -3,9 +3,15 @@ import { redirect } from 'next/navigation'
 import React from 'react'
 
 type Props = {
+<<<<<<< HEAD
+    params: Promise<{
+        subaccountId: string
+    }>
+=======
     params : {
         subaccountId: string
     }
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 const Pipelines = async ({params}: Props) => {

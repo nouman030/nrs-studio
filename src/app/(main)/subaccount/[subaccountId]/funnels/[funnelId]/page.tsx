@@ -8,7 +8,11 @@ import FunnelSteps from './_components/funnel-steps'
 import FunnelSettings from './_components/funnel-settings'
 
 type Props = {
+<<<<<<< HEAD
+  params: Promise<{ funnelId: string; subaccountId: string }>
+=======
   params: { funnelId: string; subaccountId: string }
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 const FunnelPage = async ({ params }: Props) => {
@@ -19,12 +23,22 @@ const FunnelPage = async ({ params }: Props) => {
 
   return (
     <BlurPage>
+<<<<<<< HEAD
+      <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
+        <Link
+          href={`/subaccount/${pr.subaccountId}/funnels`}
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Back to funnels
+        </Link>
+=======
       <Link
         href={`/subaccount/${pr.subaccountId}/funnels`}
         className="flex justify-between gap-4 mb-4 text-muted-foreground"
       >
         Back
       </Link>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       <h1 className="text-3xl mb-8">{funnelPages.name}</h1>
       <Tabs
         defaultValue="steps"
@@ -49,6 +63,10 @@ const FunnelPage = async ({ params }: Props) => {
           />
         </TabsContent>
       </Tabs>
+<<<<<<< HEAD
+      </div>
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </BlurPage>
   )
 }

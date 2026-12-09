@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T06:48:00Z",
+  "title": "Design System: NRS Studio",
+  "extensions": {
+    "colorMeta": {
+      "tailored-indigo": {
+        "role": "primary",
+        "displayName": "Tailored Indigo",
+        "canonical": "hsl(224 64% 33%)",
+        "tonalRamp": ["#0B173D", "#122461", "#1B347C", "#1E3A8A", "#2D5BE0", "#5E83EC", "#9BB3F5", "#DCE5FC"]
+      },
+      "burnished-brass": {
+        "role": "secondary",
+        "displayName": "Burnished Brass",
+        "canonical": "hsl(32 91% 37%)",
+        "tonalRamp": ["#3B1A03", "#642E05", "#8D4107", "#B45309", "#D97706", "#F59E0B", "#FCD34D", "#FEF3C7"]
+      },
+      "chalk-linen": {
+        "role": "neutral",
+        "displayName": "Chalk Linen",
+        "canonical": "hsl(40 33% 95%)",
+        "tonalRamp": ["#191614", "#36312C", "#5C544C", "#9C9386", "#C8C0B0", "#DDD6C7", "#EFEAE0", "#F6F4EE"]
+      },
+      "obsidian-desk": {
+        "role": "neutral",
+        "displayName": "Obsidian Desk",
+        "canonical": "hsl(30 8% 7%)",
+        "tonalRamp": ["#0D0C0B", "#131210", "#1A1816", "#282522", "#36322D", "#625B53", "#B5ADA1", "#F2EFE8"]
+      },
+      "espresso-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "hsl(24 11% 9%)",
+        "tonalRamp": ["#191614", "#292524", "#44403C", "#5C544C", "#78716C", "#A8A29E", "#D6D3D1", "#F6F4EE"]
+      },
+      "forest-success": {
+        "role": "semantic",
+        "displayName": "Forest Success",
+        "canonical": "hsl(142 72% 29%)",
+        "tonalRamp": ["#052E16", "#14532D", "#15803D", "#16A34A", "#22C55E", "#4ADE80", "#BBF7D0", "#F0FDF4"]
+      },
+      "crimson-alert": {
+        "role": "semantic",
+        "displayName": "Crimson Alert",
+        "canonical": "hsl(0 72% 45%)",
+        "tonalRamp": ["#450A0A", "#7F1D1D", "#991B1B", "#C52020", "#DC2626", "#F87171", "#FECACA", "#FEF2F2"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Hero",
+        "purpose": "Landing page hero headline with tight -0.025em tracking and balanced line wrap."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Section introductions and primary authenticated console page headers."
+      },
+      "title": {
+        "displayName": "Card Title",
+        "purpose": "Workspace cards, workflow step headers, dialogs, and modal headings."
+      },
+      "body": {
+        "displayName": "Body Prose",
+        "purpose": "Constrained product copy (60-75ch) and multi-column descriptive text."
+      },
+      "label": {
+        "displayName": "Monospace Ledger Data",
+        "purpose": "Step indices, subdomains, tabular INR currencies, member counts, and timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgb(26 23 21 / 0.05), 0 12px 28px -12px rgb(26 23 21 / 0.1)",
+        "purpose": "Subtle warm elevation for resting cards, ledgers, and modal surfaces."
+      },
+      {
+        "name": "sheet-lg",
+        "value": "0 24px 48px -16px rgb(26 23 21 / 0.16)",
+        "purpose": "Reserved for the hero interactive workspace preview dossier console."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-atelier",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Crisp exponential deceleration for button feedback, reveals, and width transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1360px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action CTA used across public hero, auth submit, and workspace saves.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Start free</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid transparent; background: #1E3A8A; color: #F8F6F0; font-family: Geist, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: #1B347C; } .ds-btn-primary:active { transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid #1E3A8A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action button resting on crisp paper with 1px linen seam border.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Compare INR plans</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid #DDD6C7; background: #FFFFFF; color: #191614; font-family: Geist, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-outline:hover { background: #EFEAE0; } .ds-btn-outline:active { transform: scale(0.985); } .ds-btn-outline:focus-visible { outline: 2px solid #1E3A8A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Mobile-safe 44px height form control with high-contrast stroke and indigo focus ring.",
+      "html": "<input type=\"email\" class=\"ds-input\" placeholder=\"studio@agency.in\" />",
+      "css": ".ds-input { width: 100%; height: 44px; padding: 8px 12px; border-radius: 6px; border: 1px solid #968D83; background: #FFFFFF; color: #191614; font-family: Geist, system-ui, sans-serif; font-size: 14px; caret-color: #1E3A8A; transition: border-color 200ms, box-shadow 200ms; } .ds-input::placeholder { color: #5C544C; } .ds-input:focus-visible { outline: 2px solid #1E3A8A; outline-offset: 2px; } .ds-input:user-invalid { border-color: #C52020; }"
+    },
+    {
+      "name": "Atelier Card Sheet",
+      "kind": "card",
+      "refersTo": "card-sheet",
+      "description": "Primary surface container using 1px linen seam border and subtle sheet shadow.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Northwind Retail</div><div class=\"ds-card-meta\">northwind.nrs.studio</div></div>",
+      "css": ".ds-card { border-radius: 8px; border: 1px solid #DDD6C7; background: #FFFFFF; color: #191614; padding: 24px; box-shadow: 0 1px 2px rgb(26 23 21 / 0.05), 0 12px 28px -12px rgb(26 23 21 / 0.1); } .ds-card-title { font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #191614; } .ds-card-meta { margin-top: 4px; font-family: Geist Mono, ui-monospace, monospace; font-size: 12px; color: #5C544C; }"
+    },
+    {
+      "name": "Brass Status Chip",
+      "kind": "chip",
+      "refersTo": "badge-brass",
+      "description": "Indexed marker badge for white-label status, recommended tiers, and pending invites.",
+      "html": "<span class=\"ds-badge-brass\">Recommended</span>",
+      "css": ".ds-badge-brass { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 6px; border: 1px solid rgba(180, 83, 9, 0.3); background: rgba(180, 83, 9, 0.14); color: #B45309; font-family: Geist Mono, ui-monospace, monospace; font-size: 12px; font-weight: 500; white-space: nowrap; }"
+    },
+    {
+      "name": "Dossier Tab Switcher",
+      "kind": "nav",
+      "description": "Three-segment ledger tab bar anchored inside the Client Dossier Console.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab ds-tab-active\" role=\"tab\" aria-selected=\"true\"><span>01</span> Subaccounts</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><span>02</span> Funnels</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\"><span>03</span> Pipelines</button></div>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #DDD6C7; border-bottom-width: 1px; background: #EFEAE0; } .ds-tab { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: none; border-right: 1px solid #DDD6C7; background: transparent; color: #5C544C; font-family: Geist, system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-tab:last-child { border-right: none; } .ds-tab-active { background: #191614; color: #F6F4EE; } .ds-tab span { font-family: Geist Mono, ui-monospace, monospace; font-size: 11px; opacity: 0.75; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Atelier Client Book & Ledger",
+    "overview": "NRS Studio treats every agency account and client subaccount like an organized studio dossier laid out on quiet paper rather than a neon SaaS console. Light mode opens on warm chalk linen (#F6F4EE) bounded by crisp 1px parchment seams (#DDD6C7), while dark mode shifts deliberately into an obsidian drafting surface (#131210) with warm parchment ink (#F2EFE8). Primary actions are reserved for Tailored Indigo (#1E3A8A), paired with restrained Burnished Brass (#B45309) markers for indexed steps, tier recommendations, and client capacity indicators.\n\nAcross public onboarding pages, agency portfolio views, Kanban pipelines, CRM tables, and the full-viewport funnel editor, information earns hierarchy through weight, spacing, hairline rules, and tabular-nums alignment rather than gradients or stacked drop shadows. Controls favor generous touch clearance (minimum 44px on form inputs and primary navigation triggers), zero invented claims, and clear active workspace framing between the parent agency and each isolated client subaccount.",
+    "keyCharacteristics": [
+      "Warm chalk linen ground (#F6F4EE) in light mode paired with obsidian dark mode (#131210) and espresso/parchment ink contrast",
+      "Structural 1px borders (#DDD6C7) conveying depth alongside faint ambient sheet shadows rather than blur-glass or decorative halos",
+      "Self-hosted Geist sans display and body copy paired with Geist Mono tabular numerals for INR pricing (₹), metrics, IDs, and timestamps",
+      "Restrained Tailored Indigo (#1E3A8A) reserved for primary actions and active navigation states, with Burnished Brass (#B45309) scoped to indexed markers and recommendations",
+      "Accessible defaults throughout: visible :focus-visible outlines, forced-colors fallbacks, prefers-reduced-motion safeguards, and explicit 44px minimum mobile hit targets"
+    ],
+    "rules": [
+      {
+        "name": "The Restrained Indigo Rule",
+        "section": "colors",
+        "body": "Reserve saturated Tailored Indigo (#1E3A8A) for primary CTAs, active tabs, and selection states so primary actions remain immediately scannable within dense operational views."
+      },
+      {
+        "name": "The No Left-Stripe Rule",
+        "section": "colors",
+        "body": "Never mark KPI cards or callouts with colored thick left or right borders (border-l-4); differentiate hierarchy through grid placement, typographic weight contrast, and hairline perimeter frames."
+      },
+      {
+        "name": "The Plain Heading Rule",
+        "section": "typography",
+        "body": "Headings speak directly without eyebrow labels or decorative kickers sitting above <h1> elements."
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "section": "typography",
+        "body": "Numeric INR balances, contact counts, team seat counts, and timestamps always enable tabular-nums (via .tabular-data) so stacked ledger values align vertically."
+      },
+      {
+        "name": "The Hairline Seam Rule",
+        "section": "elevation",
+        "body": "Separate sections, workspace rails, headers, and table rows with crisp 1px borders (#DDD6C7 light / #2C2824 dark) rather than blurry shadows or thick divider stripes."
+      }
+    ],
+    "dos": [
+      "Do use native 1px borders (#DDD6C7 / #2C2824) and warm paper surface shifts (#F6F4EE -> #FFFFFF) to delineate workspace hierarchy.",
+      "Do apply font-mono with tabular-nums (.tabular-data) on INR figures (₹), member counts, timestamps, and step indices.",
+      "Do maintain at least 44px interactive height on form inputs, navigation links, and mobile toggle controls.",
+      "Do declare color-scheme and :focus-visible outlines alongside @media (forced-colors: active) and prefers-reduced-motion rules."
+    ],
+    "donts": [
+      "Don't add gradient backgrounds, neon box-shadow glows, gradient clip text, or colored left accent stripes (border-l-4) to cards.",
+      "Don't place decorative uppercase eyebrow pills above headings (<h1>, <h2>) — let headings stand cleanly on their own weight.",
+      "Don't ship placeholder third-party customer logos, invented metrics, Stripe references in Razorpay-powered billing flows, or hard-coded dark-only text classes (e.g., !text-white, hover:bg-slate-800) on shared light/dark surfaces."
+    ]
+  }
+}

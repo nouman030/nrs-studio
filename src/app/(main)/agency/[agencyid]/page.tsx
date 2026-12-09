@@ -5,7 +5,11 @@ import AgencyDashboard from './_components/agency-dashboard'
 import ProAgencyDashboard from './_components/AdvanceAgancy-Dashbord'
 
 type AgencyProps = {
+<<<<<<< HEAD
+  params: Promise<{ agencyid: string }>
+=======
   params: { agencyid: string }
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 export default async function AgencyPage({ params }: AgencyProps) {

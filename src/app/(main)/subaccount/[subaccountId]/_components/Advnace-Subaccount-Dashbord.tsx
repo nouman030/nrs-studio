@@ -91,7 +91,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+<<<<<<< HEAD
+        <Card className="overflow-hidden bg-card border-border">
+=======
         <Card className="overflow-hidden border-l-4 border-l-primary">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-sm font-medium">Funnels</CardTitle>
             <Layers className="h-4 w-4 text-primary" />
@@ -115,7 +119,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
           </CardContent>
         </Card>
 
+<<<<<<< HEAD
+        <Card className="overflow-hidden bg-card border-border">
+=======
         <Card className="overflow-hidden border-l-4 border-l-blue-500">
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-sm font-medium">Contacts</CardTitle>
             <Contact2 className="h-4 w-4 text-blue-500" />
@@ -134,6 +142,19 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
           </CardContent>
         </Card>
 
+<<<<<<< HEAD
+        <Card className="overflow-hidden bg-card border-border">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+            <CardTitle className="text-sm font-medium text-muted-foreground">Pipeline Value</CardTitle>
+            <BarChart3 className="h-4 w-4 text-primary" />
+          </CardHeader>
+          <CardContent>
+            <div className="font-mono text-3xl font-semibold tabular-data text-foreground">
+              ₹{totalPipelineValue.toLocaleString("en-IN")}
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              Across <span className="font-mono tabular-data">{totalTickets}</span> {totalTickets === 1 ? "ticket" : "tickets"}
+=======
         <Card className="overflow-hidden border-l-4 border-l-green-500">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-sm font-medium">Pipeline Value</CardTitle>
@@ -143,10 +164,22 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
             <div className="text-3xl font-bold">₹{totalPipelineValue.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground mt-1">
               Across {totalTickets} {totalTickets === 1 ? "ticket" : "tickets"}
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </p>
           </CardContent>
         </Card>
 
+<<<<<<< HEAD
+        <Card className="overflow-hidden bg-card border-border">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+            <CardTitle className="text-sm font-medium text-muted-foreground">Funnel Visits</CardTitle>
+            <FileText className="h-4 w-4 text-accent" />
+          </CardHeader>
+          <CardContent>
+            <div className="font-mono text-3xl font-semibold tabular-data text-foreground">
+              {totalFunnelVisits.toLocaleString("en-IN")}
+            </div>
+=======
         <Card className="overflow-hidden border-l-4 border-l-amber-500">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-sm font-medium">Funnel Visits</CardTitle>
@@ -154,6 +187,7 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">{totalFunnelVisits.toLocaleString()}</div>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             <p className="text-xs text-muted-foreground mt-1">Total page visits</p>
           </CardContent>
         </Card>
@@ -176,7 +210,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                 </div>
                 {subaccountDetails.Funnels.length > 0 && (
                   <Button asChild size="sm">
+<<<<<<< HEAD
+                    <Link href={`/subaccount/${subaccountDetails.id}/funnels`}>
+=======
                     <Link href={`/subaccount/${subaccountDetails.id}/funnels/create`}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Plus className="mr-2 h-4 w-4" />
                       Create Funnel
                     </Link>
@@ -223,7 +261,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                       Create your first funnel to start collecting leads and driving conversions
                     </p>
                     <Button className="mt-6" asChild>
+<<<<<<< HEAD
+                      <Link href={`/subaccount/${subaccountDetails.id}/funnels`}>
+=======
                       <Link href={`/subaccount/${subaccountDetails.id}/funnels/create`}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                         <Plus className="mr-2 h-4 w-4" />
                         Create Funnel
                       </Link>
@@ -245,7 +287,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                 </div>
                 {subaccountDetails.Contact.length > 0 && (
                   <Button asChild size="sm">
+<<<<<<< HEAD
+                    <Link href={`/subaccount/${subaccountDetails.id}/contacts`}>
+=======
                     <Link href={`/subaccount/${subaccountDetails.id}/contacts/create`}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Plus className="mr-2 h-4 w-4" />
                       Add Contact
                     </Link>
@@ -273,7 +319,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                           <TableCell>{formatDate(contact.createdAt)}</TableCell>
                           <TableCell className="text-right">
                             <Button variant="ghost" size="sm" asChild>
+<<<<<<< HEAD
+                              <Link href={`/subaccount/${subaccountDetails.id}/contacts`}>View</Link>
+=======
                               <Link href={`/subaccount/${subaccountDetails.id}/contacts/${contact.id}`}>View</Link>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -291,7 +341,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                     Add your first contact to start building your customer database
                   </p>
                   <Button className="mt-6" asChild>
+<<<<<<< HEAD
+                    <Link href={`/subaccount/${subaccountDetails.id}/contacts`}>
+=======
                     <Link href={`/subaccount/${subaccountDetails.id}/contacts/create`}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Plus className="mr-2 h-4 w-4" />
                       Add Contact
                     </Link>
@@ -312,7 +366,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                 </div>
                 {subaccountDetails.Pipeline.length > 0 && (
                   <Button asChild size="sm">
+<<<<<<< HEAD
+                    <Link href={`/subaccount/${subaccountDetails.id}/pipelines`}>
+=======
                     <Link href={`/subaccount/${subaccountDetails.id}/pipelines/create`}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Plus className="mr-2 h-4 w-4" />
                       Create Pipeline
                     </Link>
@@ -402,7 +460,11 @@ export default function ProSubaccountDashboard({ subaccountDetails }: Subaccount
                     Create your first pipeline to track sales and manage your deals
                   </p>
                   <Button className="mt-6" asChild>
+<<<<<<< HEAD
+                    <Link href={`/subaccount/${subaccountDetails.id}/pipelines`}>
+=======
                     <Link href={`/subaccount/${subaccountDetails.id}/pipelines/create`}>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Plus className="mr-2 h-4 w-4" />
                       Create Pipeline
                     </Link>

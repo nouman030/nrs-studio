@@ -7,14 +7,21 @@ import {
   verifyAndAcceptInvitation,
 } from '@/lib/queries'
 import { currentUser } from '@clerk/nextjs/server'
+<<<<<<< HEAD
+=======
 
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 import { Role } from '@prisma/client'
 import { redirect } from 'next/navigation'
 import React from 'react'
 
 type Props = {
   children: React.ReactNode
+<<<<<<< HEAD
+  params: Promise<{ subaccountId: string }>
+=======
   params: { subaccountId: string }
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 const SubaccountLayout = async ({ children, params }: Props) => {
@@ -27,6 +34,10 @@ const SubaccountLayout = async ({ children, params }: Props) => {
   }
 
   let notifications: any = []
+<<<<<<< HEAD
+  let subaccountName = 'Client workspace'
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
   if (!user.privateMetadata.role) {
     return <Unauthorized />
@@ -40,6 +51,16 @@ const SubaccountLayout = async ({ children, params }: Props) => {
       return <Unauthorized />
     }
 
+<<<<<<< HEAD
+    const activeSubaccount = allPermissions?.Agency?.SubAccount.find(
+      (s) => s.id === Pr.subaccountId
+    )
+    if (activeSubaccount?.name) {
+      subaccountName = activeSubaccount.name
+    }
+
+=======
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     const allNotifications = await getNotificationAndUser(agencyId)
 
     if (
@@ -56,6 +77,17 @@ const SubaccountLayout = async ({ children, params }: Props) => {
   }
 
   return (
+<<<<<<< HEAD
+    <div className="min-h-screen overflow-hidden bg-background text-foreground">
+      <Sidebar id={Pr.subaccountId} type="subaccount" />
+
+      <div className="md:pl-[280px]">
+        <InfoBar
+          notifications={notifications}
+          role={user.privateMetadata.role as Role}
+          subAccountId={Pr.subaccountId}
+          workspaceLabel={`Subaccount · ${subaccountName}`}
+=======
     <div className="h-screen overflow-hidden">
       <Sidebar
         id={Pr.subaccountId}
@@ -67,11 +99,16 @@ const SubaccountLayout = async ({ children, params }: Props) => {
           notifications={notifications}
           role={user.privateMetadata.role as Role}
           subAccountId={Pr.subaccountId as string}
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         />
         <div className="relative">{children}</div>
       </div>
     </div>
   )
+<<<<<<< HEAD
+}
+=======
 } 
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
 export default SubaccountLayout

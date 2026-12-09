@@ -1,12 +1,190 @@
+<<<<<<< HEAD
+=======
 /* globals.css */
 
 /*================================================================
  * TAILWIND DIRECTIVES
  *================================================================*/
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+<<<<<<< HEAD
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 40 33% 95%;
+    --foreground: 24 11% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 11% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 11% 9%;
+    --primary: 224 64% 33%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 40 27% 91%;
+    --secondary-foreground: 24 11% 9%;
+    --muted: 40 23% 89%;
+    --muted-foreground: 28 9% 33%;
+    --accent: 40 25% 88%;
+    --accent-foreground: 24 11% 9%;
+    --brass: 32 91% 37%;
+    --brass-foreground: 40 33% 98%;
+    --success: 142 72% 29%;
+    --success-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 20% 82%;
+    --input: 35 10% 56%;
+    --ring: 224 64% 33%;
+    --radius: 0.5rem;
+    --scrollbar-track: #EFEAE0;
+    --scrollbar-thumb: #9C9386;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 30 8% 7%;
+    --foreground: 40 29% 93%;
+    --card: 30 8% 10%;
+    --card-foreground: 40 29% 93%;
+    --popover: 30 8% 12%;
+    --popover-foreground: 40 29% 93%;
+    --primary: 224 72% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 8% 15%;
+    --secondary-foreground: 40 29% 93%;
+    --muted: 30 7% 17%;
+    --muted-foreground: 36 12% 68%;
+    --accent: 30 8% 19%;
+    --accent-foreground: 40 29% 93%;
+    --brass: 38 92% 52%;
+    --brass-foreground: 24 11% 9%;
+    --success: 142 69% 42%;
+    --success-foreground: 24 11% 9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 8% 20%;
+    --input: 30 8% 38%;
+    --ring: 224 85% 65%;
+    --scrollbar-track: #1A1816;
+    --scrollbar-thumb: #625B53;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    accent-color: hsl(var(--primary));
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  body {
+    min-block-size: 100svh;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    caret-color: hsl(var(--primary));
+    font-kerning: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-style: normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+    font-style: normal;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input:user-invalid,
+  textarea:user-invalid,
+  select:user-invalid {
+    border-color: hsl(var(--destructive));
+  }
+
+  :where(a, button, summary, [role='button'], input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Typography & surface helpers */
+@layer components {
+  .heading-1 {
+    @apply text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl;
+    line-height: 1.05;
+  }
+
+  .heading-2 {
+    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+    line-height: 1.12;
+  }
+
+  .heading-3 {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+    line-height: 1.18;
+  }
+
+  .tabular-data {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .atelier-sheet {
+    @apply rounded-lg border border-border bg-card text-card-foreground shadow-sheet;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: -4rem;
+    inset-inline-start: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: inset-block-start 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: 1rem;
+  }
+}
+
+@layer utilities {
+  .dotPattern {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+
+  .use-automation-zoom-in {
+    animation: automation-zoom-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+=======
 /*================================================================
  * BASE & RESET STYLES
  * @layer base is used to avoid specificity issues with Tailwind's base styles.
@@ -161,12 +339,55 @@
   }
   to {
     opacity: 1;
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   }
 }
 
 @keyframes automation-zoom-in {
   from {
     opacity: 0;
+<<<<<<< HEAD
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+::selection {
+  background: hsl(var(--brass) / 0.24);
+  color: hsl(var(--foreground));
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .atelier-sheet {
+    border: 1px solid CanvasText;
+  }
+=======
     transform: scale(0.98);
   }
   to {
@@ -204,6 +425,7 @@
  *================================================================*/
 ::selection {
   background: hsl(var(--primary) / 0.25);
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -211,12 +433,22 @@
     scroll-behavior: auto;
   }
 
+<<<<<<< HEAD
+  .use-automation-zoom-in {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+=======
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     scroll-behavior: auto !important;
   }
 }

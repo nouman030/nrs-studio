@@ -161,6 +161,19 @@ const PipelineView = ({
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
+<<<<<<< HEAD
+      <div className="mx-auto max-w-[1600px] space-y-6 p-4 sm:p-6 lg:p-8 use-automation-zoom-in">
+        <div className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="heading-2 text-foreground">{pipelineDetails?.name}</h1>
+          </div>
+          <Button className="gap-2 self-start sm:self-auto" onClick={handleAddLane}>
+            <Plus className="h-4 w-4" />
+            Create Lane
+          </Button>
+        </div>
+
+=======
       <div className="bg-white/60 dark:bg-background/60 rounded-xl p-4 use-automation-zoom-in">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl">{pipelineDetails?.name}</h1>
@@ -172,6 +185,7 @@ const PipelineView = ({
             Create Lane
           </Button>
         </div>
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         <Droppable
           droppableId="lanes"
           type="lane"
@@ -179,7 +193,11 @@ const PipelineView = ({
         >
           {(provided) => (
             <div
+<<<<<<< HEAD
+              className="flex items-start gap-4 overflow-x-auto pb-4"
+=======
               className="flex items-center  overflow-auto mt-4"
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
               {...provided.droppableProps}
               ref={provided.innerRef}
             >
@@ -199,6 +217,19 @@ const PipelineView = ({
             </div>
           )}
         </Droppable>
+<<<<<<< HEAD
+
+        {allLanes.length === 0 && (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border bg-card py-16 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
+              <Flag className="h-5 w-5" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm font-medium text-foreground">No pipeline lanes yet</p>
+              <p className="text-xs text-muted-foreground">
+                Create stages like New Lead, Discovery, and Closed to track active client deals.
+              </p>
+=======
         {allLanes.length == 0 && (
           <div className="flex items-center justify-center w-full flex-col">
             <div className="opacity-100">
@@ -207,6 +238,7 @@ const PipelineView = ({
                 height="100%"
                 className="text-muted-foreground"
               />
+>>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </div>
           </div>
         )}
