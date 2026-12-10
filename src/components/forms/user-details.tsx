@@ -101,6 +101,8 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
     },
   })
 
+  const { reset } = form
+
   useEffect(() => {
     if (!subAccounts || subAccounts.length === 0) return
     const targetUserId = data.user?.id || userData?.id
@@ -114,14 +116,14 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
 
   useEffect(() => {
     if (data.user) {
-      form.reset({
+      reset({
         name: data.user.name,
         email: data.user.email,
         avatarUrl: data.user.avatarUrl,
         role: data.user.role,
       })
     } else if (userData) {
-      form.reset({
+      reset({
         name: userData.name || '',
         email: userData.email || '',
         avatarUrl: userData.avatarUrl || '',
@@ -139,7 +141,7 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
     data?.user?.email,
     data?.user?.avatarUrl,
     data?.user?.role,
-    form,
+    reset,
   ])
 
   const onChangePermission = async (

@@ -99,11 +99,12 @@ const AgencyDetails = ({ data }: Props) => {
     },
   })
 
+  const { reset } = form
   const isLoading = form.formState.isSubmitting
 
   useEffect(() => {
     if (data) {
-      form.reset({
+      reset({
         name: data.name || '',
         companyEmail: data.companyEmail || '',
         companyPhone: data.companyPhone || '',
@@ -117,7 +118,7 @@ const AgencyDetails = ({ data }: Props) => {
       })
       if (data.goal) setGoalInput(String(data.goal))
     }
-  }, [data, form])
+  }, [data, reset])
 
   const handleSubmit = async (values: z.infer<typeof FormSchema>) => {
     try {
