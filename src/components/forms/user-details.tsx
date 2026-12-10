@@ -18,7 +18,7 @@ import {
 } from '@/lib/queries'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { zodResolver } from '@/lib/zod-resolver'
 import {
   Card,
   CardContent,
@@ -128,7 +128,19 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
         role: userData.role || 'SUBACCOUNT_USER',
       })
     }
-  }, [userData?.id, data?.user?.id, form])
+  }, [
+    userData?.id,
+    userData?.name,
+    userData?.email,
+    userData?.avatarUrl,
+    userData?.role,
+    data?.user?.id,
+    data?.user?.name,
+    data?.user?.email,
+    data?.user?.avatarUrl,
+    data?.user?.role,
+    form,
+  ])
 
   const onChangePermission = async (
     subAccountId: string,
@@ -146,11 +158,15 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
     )
     if (type === 'agency') {
       const subName = subAccounts?.find((s) => s.id === subAccountId)?.name
-      await seveActivityLogsNotification({
-        agencyId: authUserData?.Agency?.id,
-        description: `Updated ${userData?.name || data.user?.name || targetEmail} access to | ${subName || 'subaccount'}`,
-        subaccountId: subAccountId,
-      })
+      try {
+        await seveActivityLogsNotification({
+          agencyId: authUserData?.Agency?.id || (id ?? undefined),
+          description: `Updated ${userData?.name || data.user?.name || targetEmail} access to | ${subName || 'subaccount'}`,
+          subaccountId: subAccountId,
+        })
+      } catch {
+        // Non-blocking audit log notification
+      }
     }
 
     if (response) {
@@ -178,7 +194,11 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
     if (!id) return
     if (userData || data?.user) {
       try {
-        const updatedUser = await updateUser(values)
+        const targetId = userData?.id || data?.user?.id
+        const updatedUser = await updateUser({
+          ...values,
+          ...(targetId ? { id: targetId } : {}),
+        })
         const authorizedSubaccounts =
           authUserData?.Agency?.SubAccount.filter((subacc) =>
             authUserData.Permissions.find(
@@ -186,12 +206,20 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
             )
           ) || []
 
-        for (const subaccount of authorizedSubaccounts) {
-          await seveActivityLogsNotification({
-            agencyId: undefined,
-            description: `Updated ${values.name} profile`,
-            subaccountId: subaccount.id,
-          })
+        if (authorizedSubaccounts.length > 0) {
+          try {
+            await Promise.all(
+              authorizedSubaccounts.map((subaccount) =>
+                seveActivityLogsNotification({
+                  agencyId: authUserData?.Agency?.id || (type === 'agency' ? id : undefined),
+                  description: `Updated ${values.name} profile`,
+                  subaccountId: subaccount.id,
+                })
+              )
+            )
+          } catch {
+            // Non-blocking audit log notification
+          }
         }
 
         if (updatedUser) {
@@ -277,7 +305,7 @@ const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => 
                     <Input
                       type="email"
                       readOnly={
-                        userData?.role === 'AGENCY_OWNER' ||
+                        Boolean(userData?.id || data?.user?.id) ||
                         form.formState.isSubmitting
                       }
                       placeholder="Email"

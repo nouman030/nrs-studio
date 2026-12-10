@@ -49,9 +49,15 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
   }
 
   if (isProtectedRoute(req) && !isAuthRoute(req)) {
-    const { userId } = await auth();
+    const { userId, redirectToSignIn } = await auth();
     if (!userId) {
-      return NextResponse.redirect(new URL('/agency/sign-in', req.url));
+      const isServerAction =
+        Boolean(req.headers.get('next-action')) ||
+        (req.method === 'POST' && Boolean(req.headers.get('next-router-state-tree')));
+      if (isServerAction) {
+        return new NextResponse('Unauthorized', { status: 401 });
+      }
+      return redirectToSignIn({ returnBackUrl: req.url });
     }
   }
 

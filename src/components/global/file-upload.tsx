@@ -11,17 +11,19 @@ type Props = {
 }
 
 const FileUpload = ({ apiEndpoint, onchange, value }: Props) => {
-  const type = value?.split('.').pop()?.toLowerCase()
+  const cleanValue = value?.trim()
+  const type = cleanValue?.split('?')[0]?.split('.').pop()?.toLowerCase()
 
-  if (value) {
+  if (cleanValue) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-lg border border-border bg-secondary/40 p-4">
         {type !== 'pdf' ? (
           <div className="relative h-32 w-32 overflow-hidden rounded-md border border-border bg-card">
             <Image
-              src={value}
+              src={cleanValue}
               alt="Uploaded asset preview"
               fill
+              unoptimized
               className="object-contain p-2"
             />
           </div>
@@ -29,7 +31,7 @@ const FileUpload = ({ apiEndpoint, onchange, value }: Props) => {
           <div className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2">
             <FileIcon className="h-4 w-4 text-primary" aria-hidden="true" />
             <a
-              href={value}
+              href={cleanValue}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-primary hover:underline"
@@ -56,7 +58,10 @@ const FileUpload = ({ apiEndpoint, onchange, value }: Props) => {
       <UploadDropzone
         endpoint={apiEndpoint}
         onClientUploadComplete={(res) => {
-          onchange(res[0]?.url)
+          const uploaded = res?.[0] as
+            | { ufsUrl?: string; url?: string }
+            | undefined
+          onchange(uploaded?.ufsUrl || uploaded?.url || '')
         }}
       />
     </div>

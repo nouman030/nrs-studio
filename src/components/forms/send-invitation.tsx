@@ -18,7 +18,7 @@ import {
   FormMessage,
 } from '../ui/form'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { zodResolver } from '@/lib/zod-resolver'
 import { Input } from '../ui/input'
 import {
   Select,

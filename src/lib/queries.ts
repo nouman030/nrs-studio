@@ -1,6 +1,6 @@
 "use server"
 
-import { clerkClient, currentUser } from "@clerk/nextjs/server"
+import { auth, clerkClient, currentUser } from "@clerk/nextjs/server"
 import { db, withDbRetry } from "./db"
 import { redirect } from "next/navigation"
 import {
@@ -55,13 +55,37 @@ function getActiveSubscriptionLimits(
 }
 
 async function requireAuthenticatedUser() {
+  const { userId } = await auth()
+  if (!userId) {
+    throw new Error("Unauthorized")
+  }
+
+  let dbUser = await withDbRetry(() =>
+    db.user.findUnique({
+      where: { id: userId },
+      include: {
+        Permissions: true,
+        Agency: {
+          include: {
+            Subscription: true,
+            SubAccount: true,
+          },
+        },
+      },
+    })
+  )
+
+  if (dbUser) {
+    return { email: dbUser.email, dbUser }
+  }
+
   const clerkUser = await currentUser()
   const email = clerkUser?.emailAddresses?.[0]?.emailAddress
   if (!clerkUser || !email) {
     throw new Error("Unauthorized")
   }
 
-  const dbUser = await withDbRetry(() =>
+  dbUser = await withDbRetry(() =>
     db.user.findUnique({
       where: { email },
       include: {
@@ -76,7 +100,7 @@ async function requireAuthenticatedUser() {
     })
   )
 
-  return { clerkUser, email, dbUser }
+  return { email, dbUser }
 }
 
 async function requireAgencyAccess(
@@ -84,7 +108,7 @@ async function requireAgencyAccess(
   allowedRoles: Role[] = ADMIN_ROLES
 ) {
   if (!agencyId) throw new Error("Agency ID is required")
-  const { clerkUser, email, dbUser } = await requireAuthenticatedUser()
+  const { email, dbUser } = await requireAuthenticatedUser()
 
   if (!dbUser || dbUser.agencyId !== agencyId) {
     throw new Error("Forbidden")
@@ -93,12 +117,12 @@ async function requireAgencyAccess(
     throw new Error("Forbidden")
   }
 
-  return { clerkUser, email, dbUser }
+  return { email, dbUser }
 }
 
 async function requireSubaccountAccess(subaccountId: string) {
   if (!subaccountId) throw new Error("Subaccount ID is required")
-  const { clerkUser, email, dbUser } = await requireAuthenticatedUser()
+  const { email, dbUser } = await requireAuthenticatedUser()
   if (!dbUser || !dbUser.agencyId) {
     throw new Error("Forbidden")
   }
@@ -126,7 +150,7 @@ async function requireSubaccountAccess(subaccountId: string) {
     }
   }
 
-  return { clerkUser, email, dbUser, subaccount, isAdmin }
+  return { email, dbUser, subaccount, isAdmin }
 }
 
 export const getAuthUserDetails = async () => {
@@ -353,6 +377,7 @@ export const updateAgencyDetails = async (
   }
 
   revalidatePath(`/agency/${agencyId}`)
+  revalidatePath(`/agency/${agencyId}/launchpad`)
   revalidatePath(`/agency/${agencyId}/settings`)
   return response
 }
@@ -377,7 +402,7 @@ export const initUser = async (newUser: Partial<User>) => {
 
   if (existing) {
     const safeUpdate: Prisma.UserUpdateInput = {
-      avatarUrl: newUser.avatarUrl || clerkUser.imageUrl,
+      avatarUrl: newUser.avatarUrl ?? (existing.avatarUrl || clerkUser.imageUrl),
     }
     if (newUser.name?.trim()) {
       safeUpdate.name = newUser.name.trim()

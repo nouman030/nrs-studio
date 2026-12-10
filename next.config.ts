@@ -31,6 +31,10 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: '**.ufs.sh',
+      },
+      {
+        protocol: 'https',
         hostname: 'img.clerk.com',
       },
       {

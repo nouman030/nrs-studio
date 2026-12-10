@@ -1,6 +1,6 @@
 'use client'
 
-import { zodResolver } from '@hookform/resolvers/zod'
+import { zodResolver } from '@/lib/zod-resolver'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 import { v4 } from 'uuid'

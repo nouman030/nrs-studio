@@ -16,7 +16,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../ui/alert-dialog'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { zodResolver } from '@/lib/zod-resolver'
 import {
   Card,
   CardContent,
@@ -78,7 +78,8 @@ const AgencyDetails = ({ data }: Props) => {
   const { toast } = useToast()
   const router = useRouter()
   const [deletingAgency, setDeletingAgency] = useState(false)
-  const [goalValue, setGoalValue] = useState<number>(data?.goal || 5)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [goalInput, setGoalInput] = useState<string>(String(data?.goal || 5))
   const [savingGoal, setSavingGoal] = useState(false)
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -114,19 +115,46 @@ const AgencyDetails = ({ data }: Props) => {
         country: data.country || '',
         agencyLogo: data.agencyLogo || '',
       })
-      if (data.goal) setGoalValue(data.goal)
+      if (data.goal) setGoalInput(String(data.goal))
     }
   }, [data, form])
 
   const handleSubmit = async (values: z.infer<typeof FormSchema>) => {
     try {
+      const normalizedLogo = values.agencyLogo?.trim() || '/assets/nrs.svg'
+
+      if (data?.id) {
+        const updatedAgency = await updateAgencyDetails(data.id, {
+          name: values.name,
+          companyEmail: values.companyEmail,
+          companyPhone: values.companyPhone,
+          whiteLabel: values.whiteLabel,
+          address: values.address,
+          city: values.city,
+          zipCode: values.zipCode,
+          state: values.state,
+          country: values.country,
+          agencyLogo: normalizedLogo,
+        })
+        if (!updatedAgency) {
+          throw new Error('Could not save agency details.')
+        }
+
+        toast({
+          title: 'Agency updated',
+          description: 'Your agency settings have been saved.',
+        })
+        router.refresh()
+        return
+      }
+
       await initUser({ role: 'AGENCY_OWNER' })
 
       const agencyData = {
-        id: data?.id ? data.id : v4(),
+        id: v4(),
         customerId: data?.customerId ? data.customerId : v4(),
         address: values.address,
-        agencyLogo: values.agencyLogo?.trim() || '/assets/nrs.svg',
+        agencyLogo: normalizedLogo,
         city: values.city,
         companyPhone: values.companyPhone,
         country: values.country,
@@ -147,15 +175,11 @@ const AgencyDetails = ({ data }: Props) => {
       }
 
       toast({
-        title: data?.id ? 'Agency updated' : 'Agency created',
-        description: data?.id
-          ? 'Your agency settings have been saved.'
-          : 'Your agency workspace is ready.',
+        title: 'Agency created',
+        description: 'Your agency workspace is ready.',
       })
 
-      if (!data?.id) {
-        router.push(`/agency/${savedAgency.id}`)
-      }
+      router.push(`/agency/${savedAgency.id}`)
       router.refresh()
     } catch {
       toast({
@@ -167,13 +191,23 @@ const AgencyDetails = ({ data }: Props) => {
   }
 
   const handleSaveGoal = async () => {
-    if (!data?.id || goalValue < 1) return
+    if (!data?.id) return
+    const parsedGoal = Math.floor(Number(goalInput))
+    if (!goalInput.trim() || !Number.isFinite(parsedGoal) || parsedGoal < 1) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid goal',
+        description: 'Enter a target of at least 1 client subaccount.',
+      })
+      return
+    }
+    setGoalInput(String(parsedGoal))
     setSavingGoal(true)
     try {
-      await updateAgencyDetails(data.id, { goal: goalValue })
+      await updateAgencyDetails(data.id, { goal: parsedGoal })
       toast({
         title: 'Goal updated',
-        description: `Target set to ${goalValue} client subaccounts.`,
+        description: `Target set to ${parsedGoal} client subaccounts.`,
       })
       router.refresh()
     } catch {
@@ -192,10 +226,12 @@ const AgencyDetails = ({ data }: Props) => {
     setDeletingAgency(true)
     try {
       await deleteAgency(data.id)
+      setDeleteDialogOpen(false)
       toast({
         title: 'Agency deleted',
         description: 'Your agency and all associated subaccounts were removed.',
       })
+      router.push('/agency')
       router.refresh()
     } catch {
       toast({
@@ -209,7 +245,7 @@ const AgencyDetails = ({ data }: Props) => {
   }
 
   return (
-    <AlertDialog>
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
       <Card className="w-full">
         <CardHeader className="border-b border-border pb-5">
           <CardTitle>Agency information</CardTitle>
@@ -436,8 +472,14 @@ const AgencyDetails = ({ data }: Props) => {
                   id="agency-goal-input"
                   type="number"
                   min={1}
-                  value={goalValue}
-                  onChange={(e) => setGoalValue(Number(e.target.value) || 1)}
+                  value={goalInput}
+                  onChange={(e) => setGoalInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      handleSaveGoal()
+                    }
+                  }}
                   className="max-w-[180px] tabular-data"
                 />
                 <Button

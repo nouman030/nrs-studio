@@ -1,3 +1,4 @@
+import { SignedInRedirect } from '@/components/auth/signed-in-redirect'
 import { SignIn } from '@clerk/nextjs'
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
@@ -16,7 +17,12 @@ const page = async () => {
     redirect('/agency')
   }
 
-  return <SignIn fallbackRedirectUrl="/agency" />
+  return (
+    <>
+      <SignedInRedirect to="/agency" />
+      <SignIn fallbackRedirectUrl="/agency" />
+    </>
+  )
 }
 
 export default page
