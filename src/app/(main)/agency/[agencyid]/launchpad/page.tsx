@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { db } from '@/lib/db'
+import { getRequestAgencyLaunchpad } from '@/lib/server-data'
 import { Building2, CheckCircle2, CreditCard, Layers, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -17,16 +17,7 @@ type Props = {
 
 const LaunchpadPage = async ({ params }: Props) => {
   const { agencyid } = await params
-  const agencyDetails = await db.agency.findUnique({
-    where: {
-      id: agencyid,
-    },
-    include: {
-      SubAccount: true,
-      users: true,
-      Subscription: true,
-    },
-  })
+  const agencyDetails = await getRequestAgencyLaunchpad(agencyid)
 
   if (!agencyDetails) {
     return (
@@ -48,8 +39,8 @@ const LaunchpadPage = async ({ params }: Props) => {
       agencyDetails.zipCode
   )
 
-  const hasSubaccount = agencyDetails.SubAccount.length > 0
-  const hasInvitedTeam = agencyDetails.users.length > 1
+  const hasSubaccount = agencyDetails._count.SubAccount > 0
+  const hasInvitedTeam = agencyDetails._count.users > 1
   const hasActivePlan = Boolean(agencyDetails.Subscription?.active)
 
   const checklist = [
@@ -161,6 +152,7 @@ const LaunchpadPage = async ({ params }: Props) => {
                 ) : (
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {item.actionLabel}

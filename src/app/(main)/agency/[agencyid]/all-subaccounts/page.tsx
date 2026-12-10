@@ -7,7 +7,7 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command'
-import { getAuthUserDetails } from '@/lib/queries'
+import { getRequestAuthUser } from '@/lib/server-data'
 import { SubAccount } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -21,8 +21,7 @@ type Props = {
 }
 
 const AllSubaccountsPage = async ({ params }: Props) => {
-  const { agencyid } = await params
-  const user = await getAuthUserDetails()
+  const [{ agencyid }, user] = await Promise.all([params, getRequestAuthUser()])
   if (!user) return null
 
   const subaccounts = user.Agency?.SubAccount || []
@@ -68,6 +67,7 @@ const AllSubaccountsPage = async ({ params }: Props) => {
                     >
                       <Link
                         href={`/subaccount/${subaccount.id}`}
+                        prefetch={false}
                         className="flex min-w-0 flex-1 items-center gap-4"
                       >
                         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md border border-border bg-card">
@@ -90,7 +90,7 @@ const AllSubaccountsPage = async ({ params }: Props) => {
 
                       <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
                         <Button variant="outline" size="sm" asChild>
-                          <Link href={`/subaccount/${subaccount.id}`}>
+                          <Link href={`/subaccount/${subaccount.id}`} prefetch={false}>
                             Open workspace
                           </Link>
                         </Button>

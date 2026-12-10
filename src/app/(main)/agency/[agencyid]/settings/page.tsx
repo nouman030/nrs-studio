@@ -1,7 +1,6 @@
 import AgencyDetails from '@/components/forms/agency-details'
 import UserDetails from '@/components/forms/user-details'
-import { db } from '@/lib/db'
-import { currentUser } from '@clerk/nextjs/server'
+import { getRequestAuthUser, getRequestClerkUser } from '@/lib/server-data'
 import { redirect } from 'next/navigation'
 
 interface PageProps {
@@ -9,33 +8,20 @@ interface PageProps {
 }
 
 const SettingsPage = async ({ params }: PageProps) => {
-  // Await the params object
-  const { agencyid } = await params
+  const [{ agencyid }, clerkUser, userDetails] = await Promise.all([
+    params,
+    getRequestClerkUser(),
+    getRequestAuthUser(),
+  ])
 
-  const authUser = await currentUser()
-  if (!authUser) return redirect('/agency/sign-in')
-
-  const userDetails = await db.user.findUnique({
-    where: {
-      email: authUser.emailAddresses[0].emailAddress,
-    },
-  })
-
+  if (!clerkUser) return redirect('/agency/sign-in')
   if (!userDetails) return redirect('/agency/sign-in')
 
   if (!agencyid || typeof agencyid !== 'string' || userDetails.agencyId !== agencyid) {
     return redirect('/agency')
   }
 
-  const agencyDetails = await db.agency.findUnique({
-    where: {
-      id: agencyid,
-    },
-    include: {
-      SubAccount: true,
-    },
-  })
-
+  const agencyDetails = userDetails.Agency
   if (!agencyDetails) {
     return redirect('/agency')
   }
@@ -48,19 +34,19 @@ const SettingsPage = async ({ params }: PageProps) => {
           Update agency details, white label options, and your member profile.
         </p>
       </div>
-      <div className="flex lg:!flex-row flex-col gap-6">
-      <AgencyDetails data={agencyDetails} />
-      
-      <UserDetails
-        type="agency"
-        id={agencyid}
-        subAccounts={agencyDetails.SubAccount}
-        userData={userDetails}
-      />
+      <div className="flex flex-col gap-6 lg:!flex-row">
+        <AgencyDetails data={agencyDetails} />
+
+        <UserDetails
+          type="agency"
+          id={agencyid}
+          subAccounts={agencyDetails.SubAccount}
+          userData={userDetails}
+          viewerRole={userDetails.role}
+        />
       </div>
     </div>
   )
 }
 
 export default SettingsPage
-

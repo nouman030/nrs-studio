@@ -4,7 +4,14 @@ import { redirect } from 'next/navigation'
 import React from 'react'
 
 const page = async () => {
-  const { userId } = await auth()
+  let userId: string | null = null
+  try {
+    const authRes = await auth()
+    userId = authRes.userId
+  } catch {
+    userId = null
+  }
+
   if (userId) {
     redirect('/agency')
   }

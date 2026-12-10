@@ -1,7 +1,7 @@
 "use server"
 
 import { clerkClient, currentUser } from "@clerk/nextjs/server"
-import { db } from "./db"
+import { db, withDbRetry } from "./db"
 import { redirect } from "next/navigation"
 import {
   Agency,
@@ -61,18 +61,20 @@ async function requireAuthenticatedUser() {
     throw new Error("Unauthorized")
   }
 
-  const dbUser = await db.user.findUnique({
-    where: { email },
-    include: {
-      Permissions: true,
-      Agency: {
-        include: {
-          Subscription: true,
-          SubAccount: true,
+  const dbUser = await withDbRetry(() =>
+    db.user.findUnique({
+      where: { email },
+      include: {
+        Permissions: true,
+        Agency: {
+          include: {
+            Subscription: true,
+            SubAccount: true,
+          },
         },
       },
-    },
-  })
+    })
+  )
 
   return { clerkUser, email, dbUser }
 }
@@ -134,25 +136,27 @@ export const getAuthUserDetails = async () => {
     return
   }
 
-  const userData = await db.user.findUnique({
-    where: {
-      email,
-    },
-    include: {
-      Agency: {
-        include: {
-          SidebarOption: true,
-          Subscription: true,
-          SubAccount: {
-            include: {
-              SidebarOption: true,
+  const userData = await withDbRetry(() =>
+    db.user.findUnique({
+      where: {
+        email,
+      },
+      include: {
+        Agency: {
+          include: {
+            SidebarOption: true,
+            Subscription: true,
+            SubAccount: {
+              include: {
+                SidebarOption: true,
+              },
             },
           },
         },
+        Permissions: true,
       },
-      Permissions: true,
-    },
-  })
+    })
+  )
 
   return userData
 }
@@ -235,19 +239,23 @@ export const verifyAndAcceptInvitation = async () => {
   const email = user.emailAddresses?.[0]?.emailAddress
   if (!email) return redirect("/agency/sign-in")
 
-  const existingUser = await db.user.findUnique({
-    where: { email },
-  })
+  const existingUser = await withDbRetry(() =>
+    db.user.findUnique({
+      where: { email },
+    })
+  )
   if (existingUser?.agencyId) {
     return existingUser.agencyId
   }
 
-  const invitationExists = await db.invitation.findUnique({
-    where: {
-      email,
-      status: "PENDING",
-    },
-  })
+  const invitationExists = await withDbRetry(() =>
+    db.invitation.findUnique({
+      where: {
+        email,
+        status: "PENDING",
+      },
+    })
+  )
 
   if (invitationExists && invitationExists.role !== "AGENCY_OWNER") {
     const fallbackName =
@@ -309,7 +317,7 @@ export const updateAgencyDetails = async (
   agencyId: string,
   agencyDetails: Partial<Agency>
 ) => {
-  await requireAgencyAccess(agencyId, ADMIN_ROLES)
+  const { dbUser } = await requireAgencyAccess(agencyId, ADMIN_ROLES)
 
   const allowedUpdate: Prisma.AgencyUpdateInput = {}
   if (typeof agencyDetails.name === "string") allowedUpdate.name = agencyDetails.name
@@ -334,6 +342,18 @@ export const updateAgencyDetails = async (
     where: { id: agencyId },
     data: allowedUpdate,
   })
+
+  if (typeof allowedUpdate.goal === "number") {
+    await writeActivityNotification({
+      agencyId,
+      description: `Updated the agency goal to | ${allowedUpdate.goal} subaccounts`,
+      actorUserId: dbUser.id,
+      actorName: dbUser.name,
+    })
+  }
+
+  revalidatePath(`/agency/${agencyId}`)
+  revalidatePath(`/agency/${agencyId}/settings`)
   return response
 }
 
@@ -414,7 +434,7 @@ export const upsertAgency = async (agency: Agency, _price?: Plan) => {
       throw new Error("Forbidden")
     }
 
-    return db.agency.update({
+    const updated = await db.agency.update({
       where: { id: existing.id },
       data: {
         name: agency.name,
@@ -430,6 +450,9 @@ export const upsertAgency = async (agency: Agency, _price?: Plan) => {
         goal: typeof agency.goal === "number" && agency.goal >= 1 ? agency.goal : existing.goal,
       },
     })
+    revalidatePath(`/agency/${updated.id}`)
+    revalidatePath(`/agency/${updated.id}/settings`)
+    return updated
   }
 
   if (dbUser?.agencyId) {
@@ -494,6 +517,8 @@ export const upsertAgency = async (agency: Agency, _price?: Plan) => {
     },
   })
 
+  revalidatePath("/agency")
+  revalidatePath(`/agency/${created.id}`)
   return created
 }
 
@@ -516,6 +541,7 @@ export const getNotificationAndUser = async (agencyId: string) => {
     orderBy: {
       createdAt: "desc",
     },
+    take: 25,
   })
 }
 
@@ -765,6 +791,10 @@ export const updateUser = async (user: Partial<User>) => {
     })
   }
 
+  if (response.agencyId) {
+    revalidatePath(`/agency/${response.agencyId}/team`)
+    revalidatePath(`/agency/${response.agencyId}/settings`)
+  }
   return response
 }
 
@@ -872,7 +902,10 @@ export const deleteUser = async (userId: string) => {
     },
   })
 
-  return db.user.delete({ where: { id: userId } })
+  const deleted = await db.user.delete({ where: { id: userId } })
+  revalidatePath(`/agency/${dbUser.agencyId}/team`)
+  revalidatePath(`/agency/${dbUser.agencyId}`)
+  return deleted
 }
 
 export const getUser = async (id: string) => {
@@ -897,27 +930,27 @@ export const getUser = async (id: string) => {
 }
 
 export const sendInvitation = async (role: Role, email: string, agencyId: string) => {
-  await requireAgencyAccess(agencyId, ADMIN_ROLES)
+  const { dbUser } = await requireAgencyAccess(agencyId, ADMIN_ROLES)
   if (role === "AGENCY_OWNER") {
     throw new Error("Cannot invite as agency owner")
   }
 
   const normalizedEmail = email.trim().toLowerCase()
-  const existingMember = await db.user.findUnique({
-    where: { email: normalizedEmail },
-  })
+  const [existingMember, agency, memberCount, pendingInvitesCount, existingInvite] =
+    await Promise.all([
+      db.user.findUnique({ where: { email: normalizedEmail } }),
+      db.agency.findUnique({
+        where: { id: agencyId },
+        include: { Subscription: true },
+      }),
+      db.user.count({ where: { agencyId } }),
+      db.invitation.count({ where: { agencyId, status: "PENDING" } }),
+      db.invitation.findUnique({ where: { email: normalizedEmail } }),
+    ])
+
   if (existingMember?.agencyId === agencyId) {
     throw new Error("This email already belongs to a member in your agency.")
   }
-
-  const [agency, memberCount, pendingInvitesCount] = await Promise.all([
-    db.agency.findUnique({
-      where: { id: agencyId },
-      include: { Subscription: true },
-    }),
-    db.user.count({ where: { agencyId } }),
-    db.invitation.count({ where: { agencyId, status: "PENDING" } }),
-  ])
 
   const limits = getActiveSubscriptionLimits(agency?.Subscription)
   if (memberCount + pendingInvitesCount >= limits.teamSeatLimit) {
@@ -926,19 +959,9 @@ export const sendInvitation = async (role: Role, email: string, agencyId: string
     )
   }
 
-  const existingInvite = await db.invitation.findUnique({
-    where: { email: normalizedEmail },
-  })
-
   if (existingInvite && existingInvite.status === "PENDING") {
     throw new Error("A pending invitation already exists for this email.")
   }
-
-  const invitationRecord = await db.invitation.upsert({
-    where: { email: normalizedEmail },
-    update: { agencyId, role, status: "PENDING" },
-    create: { email: normalizedEmail, agencyId, role, status: "PENDING" },
-  })
 
   const clerk = await clerkClient()
   const baseRedirect = process.env.NEXT_PUBLIC_URL?.trim()
@@ -951,6 +974,20 @@ export const sendInvitation = async (role: Role, email: string, agencyId: string
     },
   })
 
+  const invitationRecord = await db.invitation.upsert({
+    where: { email: normalizedEmail },
+    update: { agencyId, role, status: "PENDING" },
+    create: { email: normalizedEmail, agencyId, role, status: "PENDING" },
+  })
+
+  await writeActivityNotification({
+    agencyId,
+    description: `Invited ${invitationRecord.email}`,
+    actorUserId: dbUser.id,
+    actorName: dbUser.name,
+  })
+
+  revalidatePath(`/agency/${agencyId}/team`)
   return invitationRecord
 }
 

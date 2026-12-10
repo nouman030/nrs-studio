@@ -32,6 +32,7 @@ import { DialogTitle } from '../ui/dialog'
 
 type Props = {
   defaultOpen?: boolean
+  renderResponsive?: boolean
   subAccounts: SubAccount[]
   sidebarOpt: AgencySidebarOption[] | SubAccountSidebarOption[]
   sidebarLogo: string
@@ -47,6 +48,7 @@ const MenuOptions = ({
   subAccounts,
   user,
   defaultOpen,
+  renderResponsive,
 }: Props) => {
   const { setOpen } = useModal()
   const pathname = usePathname()
@@ -61,8 +63,6 @@ const MenuOptions = ({
   useEffect(() => {
     setMobileOpen(false)
   }, [pathname])
-
-  if (!isMounted) return null
 
   const canCreateSubaccount =
     user?.role === 'AGENCY_OWNER' || user?.role === 'AGENCY_ADMIN'
@@ -143,6 +143,7 @@ const MenuOptions = ({
                     <CommandItem className="p-0">
                       <Link
                         href={`/agency/${user.Agency.id}`}
+                        prefetch={false}
                         onClick={() => setSwitcherOpen(false)}
                         className="flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-sm hover:bg-secondary"
                       >
@@ -171,6 +172,7 @@ const MenuOptions = ({
                       <CommandItem key={subaccount.id} className="p-0">
                         <Link
                           href={`/subaccount/${subaccount.id}`}
+                          prefetch={false}
                           onClick={() => setSwitcherOpen(false)}
                           className="flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-sm hover:bg-secondary"
                         >
@@ -248,6 +250,7 @@ const MenuOptions = ({
                         >
                           <Link
                             href={option.link}
+                            prefetch={false}
                             aria-current={isActive ? 'page' : undefined}
                             className={cn(
                               'flex min-h-[40px] w-full items-center gap-2.5 rounded-md border px-3 py-2 text-sm font-medium transition-colors duration-150',
@@ -292,6 +295,39 @@ const MenuOptions = ({
       </div>
     </div>
   )
+
+  if (renderResponsive) {
+    return (
+      <>
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[280px] border-r border-border bg-secondary/50 p-5 md:block">
+          {sidebarContent}
+        </aside>
+        {isMounted && (
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Open workspace navigation"
+                className="fixed left-4 top-3 z-40 h-10 w-10 bg-card md:hidden"
+              >
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              className="w-[280px] border-r border-border bg-secondary/95 p-5 backdrop-blur-md md:hidden"
+            >
+              <VisuallyHidden>
+                <DialogTitle>Workspace navigation</DialogTitle>
+              </VisuallyHidden>
+              {sidebarContent}
+            </SheetContent>
+          </Sheet>
+        )}
+      </>
+    )
+  }
 
   if (defaultOpen) {
     return (

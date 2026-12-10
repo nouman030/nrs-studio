@@ -1,65 +1,65 @@
-import { getAuthUserDetails } from '@/lib/queries'
 import React from 'react'
+import { getRequestAuthUser } from '@/lib/server-data'
+import { AuthUserWithAgencySigebarOptionsSubAccounts } from '@/lib/types'
 import MenuOptions from './menu-option'
 
 type Props = {
-    id: string
-    type: "agency" | "subaccount" 
+  id: string
+  type: 'agency' | 'subaccount'
+  prefetchedUser?: AuthUserWithAgencySigebarOptionsSubAccounts | null
 }
 
-const Sidebar = async ({id, type}: Props) => {
-    const user = await getAuthUserDetails()
-    if(!user) return null
+const Sidebar = async ({ id, type, prefetchedUser }: Props) => {
+  const user =
+    prefetchedUser !== undefined ? prefetchedUser : await getRequestAuthUser()
+  if (!user) return null
+  if (!user.Agency) return null
 
- if(!user.Agency) return 
-    const details = type === "agency" 
-    ? user?.Agency
-    : user?.Agency.SubAccount.find((subaccount) => subaccount.id === id)
-    
-    const isWhiteLabeledAgency = user?.Agency.whiteLabel
-    if(!details) return 
-    
-    let sideBarLogo = user.Agency.agencyLogo || "/assets/nrs.svg";
+  const details =
+    type === 'agency'
+      ? user.Agency
+      : user.Agency.SubAccount.find((subaccount) => subaccount.id === id)
 
-    if(!isWhiteLabeledAgency){
-        if(type === "subaccount"){
-            sideBarLogo = user?.Agency.SubAccount.find((subaccount) => subaccount.id === id)?.subAccountLogo || user.Agency.agencyLogo
+  if (!details) return null
 
-        }
-    }
+  const isWhiteLabeledAgency = user.Agency.whiteLabel
+  let sideBarLogo = user.Agency.agencyLogo || '/assets/nrs.svg'
 
-    const sidebarOpt = 
-     type === "agency"
-     ?user.Agency.SidebarOption || [] 
-     : user.Agency.SubAccount.find((subaccount) => subaccount.id === id)
-     ?.SidebarOption || []
-   
-   const isAdmin = user.role === 'AGENCY_OWNER' || user.role === 'AGENCY_ADMIN'
-   const subaccounts = isAdmin
-     ? user.Agency.SubAccount
-     : user.Agency.SubAccount.filter((subaccount) =>
-         user.Permissions.find(
-           (permission) =>
-             permission.subAccountId === subaccount.id && permission.access
-         )
-       )
-    return (
-    <>
-  <MenuOptions  defaultOpen={true} 
-  subAccounts={subaccounts} 
-  sidebarOpt={sidebarOpt} 
-  sidebarLogo={sideBarLogo} 
-  details={details}
-   user={user} 
-   id={id}/>
-  <MenuOptions  defaultOpen={false} 
-  subAccounts={subaccounts} 
-  sidebarOpt={sidebarOpt} 
-  sidebarLogo={sideBarLogo} 
-  details={details}
-   user={user} 
-   id={id}/>
-    </>
+  if (!isWhiteLabeledAgency && type === 'subaccount') {
+    sideBarLogo =
+      user.Agency.SubAccount.find((subaccount) => subaccount.id === id)
+        ?.subAccountLogo ||
+      user.Agency.agencyLogo ||
+      '/assets/nrs.svg'
+  }
+
+  const sidebarOpt =
+    type === 'agency'
+      ? user.Agency.SidebarOption || []
+      : user.Agency.SubAccount.find((subaccount) => subaccount.id === id)
+          ?.SidebarOption || []
+
+  const isAdmin =
+    user.role === 'AGENCY_OWNER' || user.role === 'AGENCY_ADMIN'
+  const subaccounts = isAdmin
+    ? user.Agency.SubAccount
+    : user.Agency.SubAccount.filter((subaccount) =>
+        user.Permissions.some(
+          (permission) =>
+            permission.subAccountId === subaccount.id && permission.access
+        )
+      )
+
+  return (
+    <MenuOptions
+      renderResponsive
+      subAccounts={subaccounts}
+      sidebarOpt={sidebarOpt}
+      sidebarLogo={sideBarLogo}
+      details={details}
+      user={user}
+      id={id}
+    />
   )
 }
 

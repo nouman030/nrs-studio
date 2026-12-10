@@ -81,7 +81,9 @@ export default function ProAgencyDashboard({
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="outline" asChild>
-            <Link href={`/agency/${agencyDetails.id}/billing`}>Manage billing</Link>
+            <Link href={`/agency/${agencyDetails.id}/billing`} prefetch={false}>
+              Manage billing
+            </Link>
           </Button>
           <CreateSubaccountButton
             user={user}
@@ -185,7 +187,7 @@ export default function ProAgencyDashboard({
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm" asChild>
-                  <Link href={`/agency/${agencyDetails.id}/all-subaccounts`}>
+                  <Link href={`/agency/${agencyDetails.id}/all-subaccounts`} prefetch={false}>
                     All subaccounts
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
@@ -222,7 +224,7 @@ export default function ProAgencyDashboard({
                         </div>
                       </div>
                       <Button variant="outline" size="sm" asChild>
-                        <Link href={`/subaccount/${subaccount.id}`}>
+                        <Link href={`/subaccount/${subaccount.id}`} prefetch={false}>
                           Open workspace
                         </Link>
                       </Button>
@@ -259,7 +261,7 @@ export default function ProAgencyDashboard({
                 </CardDescription>
               </div>
               <Button variant="outline" size="sm" asChild>
-                <Link href={`/agency/${agencyDetails.id}/team`}>
+                <Link href={`/agency/${agencyDetails.id}/team`} prefetch={false}>
                   Manage team &amp; invites
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -274,7 +276,7 @@ export default function ProAgencyDashboard({
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar className="h-10 w-10 border border-border">
-                        <AvatarImage src={member.avatarUrl} alt={member.name} />
+                        <AvatarImage src={member.avatarUrl || undefined} alt={member.name} />
                         <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
                           {member.name
                             .split(' ')
@@ -302,6 +304,7 @@ export default function ProAgencyDashboard({
                       agencyId={agencyDetails.id}
                       subAccounts={agencyDetails.SubAccount}
                       member={member}
+                      viewerRole={user.role}
                     />
                   </div>
                 ))}

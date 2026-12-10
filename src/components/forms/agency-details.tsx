@@ -41,7 +41,6 @@ import { Switch } from '../ui/switch'
 import {
   deleteAgency,
   initUser,
-  seveActivityLogsNotification,
   updateAgencyDetails,
   upsertAgency,
 } from '@/lib/queries'
@@ -172,11 +171,6 @@ const AgencyDetails = ({ data }: Props) => {
     setSavingGoal(true)
     try {
       await updateAgencyDetails(data.id, { goal: goalValue })
-      await seveActivityLogsNotification({
-        agencyId: data.id,
-        description: `Updated the agency goal to | ${goalValue} subaccounts`,
-        subaccountId: undefined,
-      })
       toast({
         title: 'Goal updated',
         description: `Target set to ${goalValue} client subaccounts.`,

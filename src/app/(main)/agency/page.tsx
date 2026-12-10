@@ -1,7 +1,7 @@
 import AgencyDetails from '@/components/forms/agency-details'
 import { ModeToggle } from '@/components/global/mode-toggle'
-import { getAuthUserDetails, verifyAndAcceptInvitation } from '@/lib/queries'
-import { currentUser } from '@clerk/nextjs/server'
+import { verifyAndAcceptInvitation } from '@/lib/queries'
+import { getRequestAuthUser, getRequestClerkUser } from '@/lib/server-data'
 import { Plan } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -13,9 +13,22 @@ const Page = async ({
 }: {
   searchParams: Promise<{ plan?: Plan; state?: string; code?: string }>
 }) => {
-  const agencyId = await verifyAndAcceptInvitation()
-  const pr = await searchParams
-  const user = await getAuthUserDetails()
+  const [pr, initialUser, authUser] = await Promise.all([
+    searchParams,
+    getRequestAuthUser(),
+    getRequestClerkUser(),
+  ])
+
+  let user = initialUser
+  let agencyId = user?.agencyId || null
+
+  // Only run invitation acceptance when the signed-in user is not yet bound to an agency.
+  if (!agencyId) {
+    agencyId = await verifyAndAcceptInvitation()
+    if (agencyId && !user) {
+      user = await getRequestAuthUser()
+    }
+  }
 
   if (agencyId) {
     if (user?.role === 'SUBACCOUNT_GUEST' || user?.role === 'SUBACCOUNT_USER') {
@@ -25,20 +38,16 @@ const Page = async ({
         return redirect(`/agency/${agencyId}/billing?plan=${pr.plan}`)
       }
       if (pr.state) {
-        const statePath = pr.state.split('___')[0]
-        const stateAgencyId = pr.state.split('___')[1]
-        if (!stateAgencyId) return <div>Not authorized</div>
+        const [statePath, stateAgencyId] = pr.state.split('___')
+        if (!stateAgencyId) return <div className="p-6">Not authorized</div>
         return redirect(
           `/agency/${stateAgencyId}/${statePath}?code=${pr.code || ''}`
         )
       }
       return redirect(`/agency/${agencyId}`)
-    } else {
-      return <div>Not authorized</div>
     }
+    return <div className="p-6">Not authorized</div>
   }
-
-  const authUser = await currentUser()
 
   return (
     <div className="min-h-screen bg-background text-foreground">

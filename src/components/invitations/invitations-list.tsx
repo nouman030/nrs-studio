@@ -19,13 +19,26 @@ interface Invitation {
 
 interface InvitationsListProps {
   agencyId: string
+  initialInvitations?: Invitation[]
 }
 
-const InvitationsList: React.FC<InvitationsListProps> = ({ agencyId }) => {
-  const [invitations, setInvitations] = useState<Invitation[]>([])
-  const [loading, setLoading] = useState(true)
+const InvitationsList: React.FC<InvitationsListProps> = ({
+  agencyId,
+  initialInvitations,
+}) => {
+  const [invitations, setInvitations] = useState<Invitation[]>(
+    initialInvitations ?? []
+  )
+  const [loading, setLoading] = useState(initialInvitations === undefined)
   const [revoking, setRevoking] = useState<string | null>(null)
   const { toast } = useToast()
+
+  useEffect(() => {
+    if (initialInvitations !== undefined) {
+      setInvitations(initialInvitations)
+      setLoading(false)
+    }
+  }, [initialInvitations])
 
   const fetchInvitations = useCallback(async () => {
     try {
@@ -51,8 +64,10 @@ const InvitationsList: React.FC<InvitationsListProps> = ({ agencyId }) => {
   }, [agencyId, toast])
 
   useEffect(() => {
-    fetchInvitations()
-  }, [fetchInvitations])
+    if (initialInvitations === undefined) {
+      fetchInvitations()
+    }
+  }, [fetchInvitations, initialInvitations])
 
   const handleRevokeInvitation = async (id: string) => {
     try {

@@ -2,12 +2,12 @@ import BlurPage from '@/components/global/blur-page'
 import InfoBar from '@/components/global/infobar'
 import Sidebar from '@/components/sidebar'
 import Unauthorized from '@/components/unauthorized'
+import { getAuthUserDetails, verifyAndAcceptInvitation } from '@/lib/queries'
 import {
-  getAuthUserDetails,
-  getNotificationAndUser,
-  verifyAndAcceptInvitation,
-} from '@/lib/queries'
-import { currentUser } from '@clerk/nextjs/server'
+  getRequestAgencyNotifications,
+  getRequestAuthUser,
+  getRequestClerkUser,
+} from '@/lib/server-data'
 import { redirect } from 'next/navigation'
 import React from 'react'
 
@@ -17,20 +17,26 @@ type Props = {
 }
 
 const layout = async ({ children, params }: Props) => {
-  const user = await currentUser()
-  const pr = await params
+  const [pr, clerkUser, initialAuthUser] = await Promise.all([
+    params,
+    getRequestClerkUser(),
+    getRequestAuthUser(),
+  ])
 
-  if (!user) {
+  if (!clerkUser) {
     return redirect('/agency/sign-in')
   }
 
-  const agencyId = await verifyAndAcceptInvitation()
-  if (!agencyId) {
-    return redirect('/agency')
+  let authUser = initialAuthUser
+  if (!authUser?.agencyId) {
+    const joinedAgencyId = await verifyAndAcceptInvitation()
+    if (!joinedAgencyId) {
+      return redirect('/agency')
+    }
+    authUser = (await getAuthUserDetails()) ?? null
   }
 
-  const authUser = await getAuthUserDetails()
-  if (!authUser) {
+  if (!authUser || !authUser.agencyId) {
     return redirect('/agency')
   }
 
@@ -41,20 +47,25 @@ const layout = async ({ children, params }: Props) => {
     return <Unauthorized />
   }
 
-  if (agencyId !== pr.agencyid) {
-    return redirect(`/agency/${agencyId}`)
+  if (authUser.agencyId !== pr.agencyid) {
+    return redirect(`/agency/${authUser.agencyId}`)
   }
 
-  let allNoti: any = []
-  const notifications = await getNotificationAndUser(agencyId)
-  if (notifications) allNoti = notifications
+  const allowedSubaccountIds = authUser.Permissions.filter((p) => p.access).map(
+    (p) => p.subAccountId
+  )
+  const notifications = await getRequestAgencyNotifications(
+    authUser.agencyId,
+    authUser.role,
+    allowedSubaccountIds
+  )
 
   return (
     <div className="min-h-screen overflow-hidden bg-background text-foreground">
-      <Sidebar id={pr.agencyid} type="agency" />
+      <Sidebar id={pr.agencyid} type="agency" prefetchedUser={authUser} />
       <div className="md:pl-[280px]">
         <InfoBar
-          notifications={allNoti}
+          notifications={notifications || []}
           role={authUser.role}
           workspaceLabel="Agency console"
         />

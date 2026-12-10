@@ -77,7 +77,9 @@ export default function AgencyDashboard({
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="outline" asChild>
-            <Link href={`/agency/${agencyDetails.id}/billing`}>Billing</Link>
+            <Link href={`/agency/${agencyDetails.id}/billing`} prefetch={false}>
+              Billing
+            </Link>
           </Button>
           <CreateSubaccountButton
             user={user}
@@ -172,7 +174,7 @@ export default function AgencyDashboard({
               <CardDescription>Open or manage isolated client workspaces</CardDescription>
             </div>
             <Button variant="ghost" size="sm" asChild>
-              <Link href={`/agency/${agencyDetails.id}/all-subaccounts`}>
+              <Link href={`/agency/${agencyDetails.id}/all-subaccounts`} prefetch={false}>
                 View all
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
@@ -203,7 +205,9 @@ export default function AgencyDashboard({
                       </div>
                     </div>
                     <Button variant="outline" size="sm" asChild>
-                      <Link href={`/subaccount/${subaccount.id}`}>Open workspace</Link>
+                      <Link href={`/subaccount/${subaccount.id}`} prefetch={false}>
+                        Open workspace
+                      </Link>
                     </Button>
                   </div>
                 ))}
@@ -234,7 +238,7 @@ export default function AgencyDashboard({
               <CardDescription>Roles and subaccount permissions</CardDescription>
             </div>
             <Button variant="ghost" size="sm" asChild>
-              <Link href={`/agency/${agencyDetails.id}/team`}>
+              <Link href={`/agency/${agencyDetails.id}/team`} prefetch={false}>
                 Team directory
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
@@ -249,7 +253,7 @@ export default function AgencyDashboard({
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Avatar className="h-10 w-10 border border-border">
-                      <AvatarImage src={member.avatarUrl} alt={member.name} />
+                      <AvatarImage src={member.avatarUrl || undefined} alt={member.name} />
                       <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
                         {member.name
                           .split(' ')
@@ -277,6 +281,7 @@ export default function AgencyDashboard({
                     agencyId={agencyDetails.id}
                     subAccounts={agencyDetails.SubAccount}
                     member={member}
+                    viewerRole={user.role}
                   />
                 </div>
               ))}

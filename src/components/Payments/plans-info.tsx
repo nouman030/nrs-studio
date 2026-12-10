@@ -19,29 +19,32 @@ declare global {
 interface Props {
     agencyId: string
     customerId: string
+    initialPlans?: Plan[] | null
 }
 
 interface Plan {
     id: string
     item: {
         name: string
-        amount: number
+        amount: number | string
     }
     period: string
     interval: number
 }
 
-export default function RazorpaySubscription({ agencyId, customerId }: Props) {
-    const [plans, setPlans] = useState<Plan[]>([])
+export default function RazorpaySubscription({ agencyId, customerId, initialPlans }: Props) {
+    const [plans, setPlans] = useState<Plan[]>(initialPlans ?? [])
     const [message, setMessage] = useState("")
     const [isRazorpayLoaded, setIsRazorpayLoaded] = useState(false)
     const [loading, setLoading] = useState<string | null>(null)
-    const [isLoadingPlans, setIsLoadingPlans] = useState(true)
+    const [isLoadingPlans, setIsLoadingPlans] = useState(initialPlans === undefined)
     const [isProcessing, setIsProcessing] = useState(false)
 
     useEffect(() => {
-        fetchPlans()
-    }, [])
+        if (!initialPlans || initialPlans.length === 0) {
+            fetchPlans()
+        }
+    }, [initialPlans])
 
     const fetchPlans = async () => {
         setIsLoadingPlans(true)
@@ -348,7 +351,7 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                                     <div>
                                         <div className="flex items-baseline gap-1">
                                             <span className="font-mono text-3xl font-semibold tabular-data text-foreground">
-                                                ₹{plan.item.amount / 100}
+                                                ₹{Number(plan.item.amount) / 100}
                                             </span>
                                             <span className="text-xs text-muted-foreground">/ {plan.period}</span>
                                         </div>
@@ -394,6 +397,17 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                     )
                 })}
             </div>
+
+            {plans.length === 0 && (
+                <div className="mx-auto max-w-md rounded-md border border-dashed border-border p-6 text-center space-y-3">
+                    <p className="text-sm text-muted-foreground">
+                        Paid plans could not be loaded from Razorpay right now.
+                    </p>
+                    <Button type="button" variant="outline" size="sm" onClick={fetchPlans}>
+                        Retry loading plans
+                    </Button>
+                </div>
+            )}
 
             {message && (
                 <div className="mx-auto max-w-xl rounded-md border border-border bg-background p-3 text-center text-sm text-foreground">

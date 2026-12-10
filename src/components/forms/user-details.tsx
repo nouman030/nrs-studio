@@ -5,7 +5,7 @@ import {
   UserWithPermissionsAndSubAccounts,
 } from '@/lib/types'
 import { useModal } from '@/providers/modal-provider'
-import { SubAccount, User } from '@prisma/client'
+import { Role, SubAccount, User } from '@prisma/client'
 import React, { useEffect, useState } from 'react'
 import { useToast } from '@/hooks/use-toast'
 import { useRouter } from 'next/navigation'
@@ -55,9 +55,10 @@ type Props = {
   type: 'agency' | 'subaccount'
   userData?: Partial<User>
   subAccounts?: SubAccount[]
+  viewerRole?: Role
 }
 
-const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
+const UserDetails = ({ id, type, subAccounts, userData, viewerRole }: Props) => {
   const [subAccountPermissions, setSubAccountsPermissions] =
     useState<UserWithPermissionsAndSubAccounts | null>(null)
   const { data, setClose } = useModal()
@@ -69,12 +70,13 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
   const router = useRouter()
 
   useEffect(() => {
+    if (viewerRole || !subAccounts || subAccounts.length === 0) return
     const fetchDetails = async () => {
       const response = await getAuthUserDetails()
       if (response) setAuthUserData(response)
     }
     fetchDetails()
-  }, [data?.user?.id])
+  }, [data?.user?.id, viewerRole, subAccounts])
 
   const userDataSchema = z.object({
     name: z.string().min(1, { message: 'Full name is required.' }),
@@ -100,6 +102,7 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
   })
 
   useEffect(() => {
+    if (!subAccounts || subAccounts.length === 0) return
     const targetUserId = data.user?.id || userData?.id
     if (!targetUserId) return
     const loadPermissions = async () => {
@@ -107,7 +110,7 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
       setSubAccountsPermissions(permission)
     }
     loadPermissions()
-  }, [data, userData?.id])
+  }, [data, userData?.id, subAccounts])
 
   useEffect(() => {
     if (data.user) {
@@ -344,7 +347,9 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
               )}
             </Button>
 
-            {authUserData?.role === 'AGENCY_OWNER' && subAccounts && subAccounts.length > 0 && (
+            {(viewerRole || authUserData?.role) === 'AGENCY_OWNER' &&
+              subAccounts &&
+              subAccounts.length > 0 && (
               <div className="pt-2">
                 <Separator className="my-5" />
                 <FormLabel className="text-sm font-semibold">

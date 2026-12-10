@@ -38,7 +38,7 @@ import { Copy, Edit, MoreHorizontal, Trash } from 'lucide-react'
 import { useModal } from '@/providers/modal-provider'
 import UserDetails from '@/components/forms/user-details'
 
-import { deleteUser, getUser } from '@/lib/queries'
+import { deleteUser } from '@/lib/queries'
 import { useToast } from '@/hooks/use-toast'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -58,18 +58,23 @@ export const columns: ColumnDef<UsersWithAgencySubAccountPermissionsSidebarOptio
       accessorKey: 'name',
       header: 'Name',
       cell: ({ row }) => {
-        const avatarUrl = row.getValue('avatarUrl') as string
+        const avatarUrl = row.getValue('avatarUrl') as string | undefined
+        const name = (row.getValue('name') as string) || 'Member'
         return (
           <div className="flex items-center gap-4">
-            <div className="h-11 w-11 relative flex-none">
-              <Image
-                src={avatarUrl}
-                fill
-                className="rounded-full object-cover"
-                alt="avatar image"
-              />
+            <div className="relative flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-full border border-border bg-primary/10 text-xs font-semibold text-primary">
+              {avatarUrl ? (
+                <Image
+                  src={avatarUrl}
+                  fill
+                  className="rounded-full object-cover"
+                  alt={name}
+                />
+              ) : (
+                name.slice(0, 2).toUpperCase()
+              )}
             </div>
-            <span>{row.getValue('name')}</span>
+            <span>{name}</span>
           </div>
         )
       },
@@ -158,7 +163,7 @@ interface CellActionsProps {
 }
 
 const CellActions: React.FC<CellActionsProps> = ({ rowData }) => {
-  const { data, setOpen } = useModal()
+  const { setOpen } = useModal()
   const { toast } = useToast()
   const [loading, setLoading] = useState(false)
   const router = useRouter()
@@ -204,11 +209,9 @@ const CellActions: React.FC<CellActionsProps> = ({ rowData }) => {
                     type="agency"
                     id={rowData?.Agency?.id || null}
                     subAccounts={rowData?.Agency?.SubAccount}
+                    userData={rowData}
                   />
-                </CustomModal>,
-                async () => {
-                  return { user: await getUser(rowData?.id) }
-                }
+                </CustomModal>
               )
             }}
           >
@@ -244,14 +247,24 @@ const CellActions: React.FC<CellActionsProps> = ({ rowData }) => {
             className="bg-destructive hover:bg-destructive"
             onClick={async () => {
               setLoading(true)
-              await deleteUser(rowData.id)
-              toast({
-                title: 'Deleted User',
-                description:
-                  'The user has been deleted from this agency they no longer have access to the agency',
-              })
-              setLoading(false)
-              router.refresh()
+              try {
+                await deleteUser(rowData.id)
+                toast({
+                  title: 'Deleted User',
+                  description:
+                    'The user has been removed from this agency and no longer has workspace access.',
+                })
+                router.refresh()
+              } catch (error) {
+                toast({
+                  variant: 'destructive',
+                  title: 'Could not remove user',
+                  description:
+                    error instanceof Error ? error.message : 'Please try again.',
+                })
+              } finally {
+                setLoading(false)
+              }
             }}
           >
             Delete

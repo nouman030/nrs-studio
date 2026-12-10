@@ -29,7 +29,7 @@ import {
 } from '../ui/select'
 import { Button } from '../ui/button'
 import Loading from '../global/loading'
-import { seveActivityLogsNotification, sendInvitation } from '@/lib/queries'
+import { sendInvitation } from '@/lib/queries'
 import { useToast } from '@/hooks/use-toast'
 import { useModal } from '@/providers/modal-provider'
 import { useRouter } from 'next/navigation'
@@ -68,11 +68,6 @@ const SendInvitation: React.FC<SendInvitationProps> = ({
   const onSubmit = async (values: z.infer<typeof userDataSchema>) => {
     try {
       const res = await sendInvitation(values.role, values.email, agencyId)
-      await seveActivityLogsNotification({
-        agencyId,
-        description: `Invited ${res.email}`,
-        subaccountId: undefined,
-      })
       toast({
         title: 'Invitation sent',
         description: `Sent workspace invitation to ${res.email}.`,
