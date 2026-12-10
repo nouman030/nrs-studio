@@ -34,7 +34,15 @@ const Sidebar = async ({id, type}: Props) => {
      : user.Agency.SubAccount.find((subaccount) => subaccount.id === id)
      ?.SidebarOption || []
    
-   const subaccounts = user.Agency.SubAccount.filter((subaccount) => user.Permissions.find(permission => permission.subAccountId === subaccount.id && permission.access))
+   const isAdmin = user.role === 'AGENCY_OWNER' || user.role === 'AGENCY_ADMIN'
+   const subaccounts = isAdmin
+     ? user.Agency.SubAccount
+     : user.Agency.SubAccount.filter((subaccount) =>
+         user.Permissions.find(
+           (permission) =>
+             permission.subAccountId === subaccount.id && permission.access
+         )
+       )
     return (
     <>
   <MenuOptions  defaultOpen={true} 

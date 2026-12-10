@@ -49,9 +49,12 @@ export default async function SubaccountPage({ params }: SubaccountProps) {
     },
   })
 
+  const hasPaidSubscription =
+    Boolean(subscription?.active) && Number(subscription?.price || 0) > 0
+
   return (
     <BlurPage>
-      {Number(subscription?.price || 0) > 0 ? (
+      {hasPaidSubscription ? (
         <ProSubaccountDashboard subaccountDetails={subaccountDetails} />
       ) : (
         <SubaccountDashboard subaccountDetails={subaccountDetails} />

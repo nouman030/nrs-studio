@@ -8,7 +8,9 @@ export async function GET() {
     const razorpay = getRazorpay()
     const plan1 = await razorpay.plans.fetch(plan_199);
     const plan2 = await razorpay.plans.fetch(plan_49);
-    const plans = [plan1, plan2];
+    const plans = [plan1, plan2].sort(
+      (a, b) => Number(a?.item?.amount || 0) - Number(b?.item?.amount || 0)
+    );
     return NextResponse.json(plans);
   } catch (error: any) {
     console.error("Failed to fetch plans:", error?.message || error)

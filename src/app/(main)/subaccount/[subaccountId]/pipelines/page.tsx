@@ -18,22 +18,32 @@ const Pipelines = async ({params}: Props) => {
         },
     })
 
-    if(piplineExists){
-        return redirect(`/subaccount/${pr.subaccountId}/pipelines/${piplineExists.id}`) 
+    if (piplineExists) {
+        return redirect(`/subaccount/${pr.subaccountId}/pipelines/${piplineExists.id}`)
     }
 
-    try{
+    let createdPipelineId: string | null = null
+    try {
         const pipeline = await db.pipeline.create({
-            data:{
+            data: {
                 name: 'First Pipeline',
                 subAccountId: pr.subaccountId
             }
         })
-        return redirect(`/subaccount/${pr.subaccountId}/pipelines/${pipeline.id}`)
+        createdPipelineId = pipeline.id
+    } catch (e) {
+        console.error('Failed to create default pipeline:', e)
     }
-    catch(e){
-        console.log(e)
+
+    if (createdPipelineId) {
+        return redirect(`/subaccount/${pr.subaccountId}/pipelines/${createdPipelineId}`)
     }
+
+    return (
+        <div className="mx-auto max-w-2xl p-6 text-sm text-muted-foreground">
+            Unable to initialize a default pipeline for this subaccount.
+        </div>
+    )
 
 
 }

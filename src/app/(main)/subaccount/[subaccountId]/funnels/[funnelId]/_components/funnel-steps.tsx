@@ -173,7 +173,7 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
               <CardHeader>
                 <p className="text-sm text-muted-foreground">Page name</p>
                 <CardTitle>{clickedPage?.name}</CardTitle>
-                <CardDescription className="flex flex-col gap-4">
+                <div className="mt-4 flex flex-col gap-4">
                   <div className="border-2 rounded-lg sm:w-80 w-full  overflow-clip">
                     <Link
                       href={`/subaccount/${subaccountId}/funnels/${funnelId}/editor/${clickedPage?.id}`}
@@ -190,13 +190,14 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
 
                     <Link
                       target="_blank"
-                      href={`${process.env.NEXT_PUBLIC_SCHEME}${funnel.subDomainName}.${process.env.NEXT_PUBLIC_DOMAIN}/${clickedPage?.pathName}`}
+                      href={`${(process.env.NEXT_PUBLIC_SCHEME || 'http://').trim()}${funnel.subDomainName}.${(process.env.NEXT_PUBLIC_DOMAIN || 'localhost:3000').trim()}/${clickedPage?.pathName}`}
                       className="group flex items-center justify-start p-2 gap-2 hover:text-primary transition-colors duration-200"
                     >
                       <ExternalLink size={15} />
                       <div className="w-64 overflow-hidden overflow-ellipsis ">
-                        {process.env.NEXT_PUBLIC_SCHEME}
-                        {funnel.subDomainName}.{process.env.NEXT_PUBLIC_DOMAIN}/
+                        {(process.env.NEXT_PUBLIC_SCHEME || 'http://').trim()}
+                        {funnel.subDomainName}.
+                        {(process.env.NEXT_PUBLIC_DOMAIN || 'localhost:3000').trim()}/
                         {clickedPage?.pathName}
                       </div>
                     </Link>
@@ -208,7 +209,7 @@ const FunnelSteps = ({ funnel, funnelId, pages, subaccountId }: Props) => {
                     funnelId={funnelId}
                     order={clickedPage?.order || 0}
                   />
-                </CardDescription>
+                </div>
               </CardHeader>
             </Card>
           ) : (

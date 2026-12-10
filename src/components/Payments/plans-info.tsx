@@ -353,7 +353,11 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                                             <span className="text-xs text-muted-foreground">/ {plan.period}</span>
                                         </div>
                                         <p className="mt-1 text-xs text-muted-foreground">
-                                            Billed every {plan.interval} {plan.period}
+                                            {plan.interval === 1
+                                                ? plan.period === "monthly"
+                                                    ? "Billed monthly"
+                                                    : `Billed ${plan.period}`
+                                                : `Billed every ${plan.interval} ${plan.period}`}
                                         </p>
                                     </div>
 

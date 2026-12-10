@@ -13,8 +13,13 @@ export async function getCurrentUserAgency() {
 
   const userData = await db.user.findUnique({
     where: { email },
-    select: { agencyId: true },
+    select: { id: true, agencyId: true, role: true },
   })
 
-  return { email, agencyId: userData?.agencyId ?? null }
+  return {
+    id: userData?.id ?? null,
+    email,
+    agencyId: userData?.agencyId ?? null,
+    role: userData?.role ?? null,
+  }
 }

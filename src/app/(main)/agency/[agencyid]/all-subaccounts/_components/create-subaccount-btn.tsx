@@ -29,7 +29,9 @@ const CreateSubaccountButton = ({ className, user }: Props) => {
 
   if (!agencyDetails) return null
 
-  const subscriptionPrice = Number(agencyDetails.Subscription?.price || 0)
+  const subscriptionPrice = agencyDetails.Subscription?.active
+    ? Number(agencyDetails.Subscription?.price || 0)
+    : 0
   const currentSubAccountsCount = agencyDetails.SubAccount.length
 
   return (

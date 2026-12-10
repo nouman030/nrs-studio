@@ -167,6 +167,17 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
                   )}
                 </Droppable>
 
+                <div className="border-t border-border bg-background/70 p-2.5">
+                  <button
+                    type="button"
+                    onClick={handleCreateTicket}
+                    className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-background hover:text-foreground"
+                  >
+                    <PlusCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    Add ticket
+                  </button>
+                </div>
+
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>Lane Options</DropdownMenuLabel>
                   <DropdownMenuSeparator />

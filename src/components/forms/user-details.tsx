@@ -74,7 +74,7 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
       if (response) setAuthUserData(response)
     }
     fetchDetails()
-  }, [data])
+  }, [data?.user?.id])
 
   const userDataSchema = z.object({
     name: z.string().min(1, { message: 'Full name is required.' }),
@@ -125,7 +125,7 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
         role: userData.role || 'SUBACCOUNT_USER',
       })
     }
-  }, [userData, data, form])
+  }, [userData?.id, data?.user?.id, form])
 
   const onChangePermission = async (
     subAccountId: string,
@@ -174,34 +174,45 @@ const UserDetails = ({ id, type, subAccounts, userData }: Props) => {
   const onSubmit = async (values: z.infer<typeof userDataSchema>) => {
     if (!id) return
     if (userData || data?.user) {
-      const updatedUser = await updateUser(values)
-      const authorizedSubaccounts =
-        authUserData?.Agency?.SubAccount.filter((subacc) =>
-          authUserData.Permissions.find(
-            (p) => p.subAccountId === subacc.id && p.access
-          )
-        ) || []
+      try {
+        const updatedUser = await updateUser(values)
+        const authorizedSubaccounts =
+          authUserData?.Agency?.SubAccount.filter((subacc) =>
+            authUserData.Permissions.find(
+              (p) => p.subAccountId === subacc.id && p.access
+            )
+          ) || []
 
-      for (const subaccount of authorizedSubaccounts) {
-        await seveActivityLogsNotification({
-          agencyId: undefined,
-          description: `Updated ${values.name} profile`,
-          subaccountId: subaccount.id,
-        })
-      }
+        for (const subaccount of authorizedSubaccounts) {
+          await seveActivityLogsNotification({
+            agencyId: undefined,
+            description: `Updated ${values.name} profile`,
+            subaccountId: subaccount.id,
+          })
+        }
 
-      if (updatedUser) {
-        toast({
-          title: 'Profile saved',
-          description: 'User information has been updated.',
-        })
-        setClose()
-        router.refresh()
-      } else {
+        if (updatedUser) {
+          toast({
+            title: 'Profile saved',
+            description: 'User information has been updated.',
+          })
+          setClose()
+          router.refresh()
+        } else {
+          toast({
+            variant: 'destructive',
+            title: 'Update failed',
+            description: 'Could not update user information.',
+          })
+        }
+      } catch (error) {
         toast({
           variant: 'destructive',
           title: 'Update failed',
-          description: 'Could not update user information.',
+          description:
+            error instanceof Error
+              ? error.message
+              : 'Could not update user information.',
         })
       }
     }

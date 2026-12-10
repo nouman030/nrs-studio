@@ -22,44 +22,55 @@ const SubaccountLayout = async ({ children, params }: Props) => {
   if (!agencyId) return <Unauthorized />
   const user = await currentUser()
   if (!user) {
-    return redirect('/')
+    return redirect('/agency/sign-in')
   }
 
   let notifications: any = []
   let subaccountName = 'Client workspace'
 
-  if (!user.privateMetadata.role) {
+  const allPermissions = await getAuthUserDetails()
+  if (!allPermissions || allPermissions.agencyId !== agencyId) {
     return <Unauthorized />
-  } else {
-    const allPermissions = await getAuthUserDetails()
-    const hasPermission = allPermissions?.Permissions.find(
-      (permissions) =>
-        permissions.access && permissions.subAccountId === Pr.subaccountId
-    )
-    if (!hasPermission) {
-      return <Unauthorized />
-    }
+  }
 
-    const activeSubaccount = allPermissions?.Agency?.SubAccount.find(
-      (s) => s.id === Pr.subaccountId
-    )
-    if (activeSubaccount?.name) {
-      subaccountName = activeSubaccount.name
-    }
+  const effectiveRole = (allPermissions.role || user.privateMetadata?.role) as Role | undefined
+  if (!effectiveRole) {
+    return <Unauthorized />
+  }
 
-    const allNotifications = await getNotificationAndUser(agencyId)
+  const activeSubaccount = allPermissions.Agency?.SubAccount.find(
+    (s) => s.id === Pr.subaccountId
+  )
+  if (!activeSubaccount) {
+    return <Unauthorized />
+  }
 
-    if (
-      user.privateMetadata.role === 'AGENCY_ADMIN' ||
-      user.privateMetadata.role === 'AGENCY_OWNER'
-    ) {
-      notifications = allNotifications
-    } else {
-      const filteredNoti = allNotifications?.filter(
-        (item) => item.subAccountId === Pr.subaccountId
+  const isAgencyAdmin =
+    effectiveRole === 'AGENCY_ADMIN' || effectiveRole === 'AGENCY_OWNER'
+  const hasPermission =
+    isAgencyAdmin ||
+    Boolean(
+      allPermissions.Permissions.find(
+        (permissions) =>
+          permissions.access && permissions.subAccountId === Pr.subaccountId
       )
-      if (filteredNoti) notifications = filteredNoti
-    }
+    )
+
+  if (!hasPermission) {
+    return <Unauthorized />
+  }
+
+  subaccountName = activeSubaccount.name || 'Client workspace'
+
+  const allNotifications = await getNotificationAndUser(agencyId)
+
+  if (isAgencyAdmin) {
+    notifications = allNotifications
+  } else {
+    const filteredNoti = allNotifications?.filter(
+      (item) => item.subAccountId === Pr.subaccountId
+    )
+    if (filteredNoti) notifications = filteredNoti
   }
 
   return (
@@ -69,7 +80,7 @@ const SubaccountLayout = async ({ children, params }: Props) => {
       <div className="md:pl-[280px]">
         <InfoBar
           notifications={notifications}
-          role={user.privateMetadata.role as Role}
+          role={effectiveRole}
           subAccountId={Pr.subaccountId}
           workspaceLabel={`Subaccount · ${subaccountName}`}
         />

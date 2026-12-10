@@ -1,0 +1,25 @@
+UNAUTH_PROBES: [{"method":"GET","path":"/agency","status":307,"location":"/agency/sign-in","body":"/agency/sign-in"},{"method":"GET","path":"/subaccount","status":307,"location":"/agency/sign-in","body":"/agency/sign-in"},{"method":"GET","path":"/api/invitations?agencyId=0e75802c-e3c4-43e4-9e46-5dcfc271648b","status":401,"location":null,"body":"{\"error\":\"Unauthorized\"}"},{"method":"DELETE","path":"/api/invitations?id=fake","status":401,"location":null,"body":"{\"error\":\"Unauthorized\"}"},{"method":"POST","path":"/api/razorpay/subscribe","status":401,"location":null,"body":"{\"error\":\"Unauthorized\"}"},{"method":"DELETE","path":"/api/razorpay/verify-payment","status":401,"location":null,"body":"{\"error\":\"Unauthorized\"}"},{"method":"POST","path":"/api/razorpay/cancel-subscription","status":401,"location":null,"body":"{\"error\":\"Unauthorized\"}"},{"method":"POST","path":"/api/razorpay/verify-payment","status":401,"location":null,"body":"{\"error\":\"Unauthorized\"}"},{"method":"POST","path":"/api/razorpay/webhook","status":400,"location":null,"body":"{\"error\":\"Missing webhook secret or signature\"}"}]
+PLANS_PUBLIC: {"status":200,"plans":[{"name":"Basic","amt":4999},{"name":"Unlimited Saas","amt":19999}]}
+AUTH_ESTABLISHED: true path= /agency/0e75802c-e3c4-43e4-9e46-5dcfc271648b
+AUTH_API_CHECKS: {"ownInvStatus":200,"foreignInvStatus":403}
+IDOR_FOREIGN_AGENCY: {"redirectedToOwn":true,"path":"/agency/0e75802c-e3c4-43e4-9e46-5dcfc271648b"}
+IDOR_FOREIGN_SUBACCOUNT: {"h1":"Unauthorized access"}
+SUBACCOUNT_CREATED_E2E: {"subCreated":false,"subId":"53b558f9-97c4-4d43-a9b1-49d7261195cf"}
+PIPELINE_1CLICK_TICKET_E2E: {"addBtnLabel":null,"ticketVisible":false}
+file:///C:/Users/nouman/.gemini/antigravity/brain/e42d834b-cfec-4f37-8ded-f2a8be7e5b2f/scratch/final4-e2e.mjs:60
+    if (m.error) d.reject(new Error(`${m.error.message} (${m.error.code})`))
+                          ^
+
+Error: Invalid URL: invalid port number (-32000)
+    at WebSocket.<anonymous> (file:///C:/Users/nouman/.gemini/antigravity/brain/e42d834b-cfec-4f37-8ded-f2a8be7e5b2f/scratch/final4-e2e.mjs:60:27)
+    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:869:20)
+    at WebSocket.dispatchEvent (node:internal/event_target:810:26)
+    at fireEvent (node:internal/deps/undici/undici:14494:14)
+    at #onMessage (node:internal/deps/undici/undici:15834:9)
+    at Object.onMessage (node:internal/deps/undici/undici:15541:76)
+    at websocketMessageReceived (node:internal/deps/undici/undici:14498:15)
+    at ByteParser.run (node:internal/deps/undici/undici:15217:19)
+    at ByteParser._write (node:internal/deps/undici/undici:15084:14)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+
+Node.js v24.22.1

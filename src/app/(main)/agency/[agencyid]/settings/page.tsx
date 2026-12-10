@@ -13,7 +13,7 @@ const SettingsPage = async ({ params }: PageProps) => {
   const { agencyid } = await params
 
   const authUser = await currentUser()
-  if (!authUser) return redirect('/sign-in')
+  if (!authUser) return redirect('/agency/sign-in')
 
   const userDetails = await db.user.findUnique({
     where: {
@@ -21,9 +21,9 @@ const SettingsPage = async ({ params }: PageProps) => {
     },
   })
 
-  if (!userDetails) return redirect('/sign-in')
+  if (!userDetails) return redirect('/agency/sign-in')
 
-  if (!agencyid || typeof agencyid !== 'string') {
+  if (!agencyid || typeof agencyid !== 'string' || userDetails.agencyId !== agencyid) {
     return redirect('/agency')
   }
 

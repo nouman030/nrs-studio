@@ -19,8 +19,8 @@ const PipelinePage = async ({params}: Props) => {
 
     const pr = await params
 
-    const pipelineDetails= await getPipeLineDetails(pr.pipelineId)
-    if(!pipelineDetails){
+    const pipelineDetails = await getPipeLineDetails(pr.pipelineId)
+    if (!pipelineDetails || pipelineDetails.subAccountId !== pr.subaccountId) {
         return redirect(`/subaccount/${pr.subaccountId}/pipelines`)
     }
 

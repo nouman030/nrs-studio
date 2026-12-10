@@ -1,0 +1,51 @@
+=== git_diff_check rc=0 ===
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/_components/AdvanceAgancy-Dashbord.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/_components/agency-dashboard.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/all-subaccounts/_components/create-subaccount-btn.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/all-subaccounts/_components/delete-button.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/all-subaccounts/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/billing/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/launchpad/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/settings/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/agency/[agencyid]/team/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/[funnelId]/_components/funnel-steps.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/[funnelId]/editor/[funnelPageId]/_components/funnel-editor-sidebar/index.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/[funnelId]/editor/[funnelPageId]/_components/funnel-editor-sidebar/tabs/settings-tab.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/[funnelId]/editor/[funnelPageId]/_components/funnel-editor/funnel-editor-components/checkout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/[funnelId]/editor/[funnelPageId]/_components/funnel-editor/funnel-editor-components/contact-form-component.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/[funnelId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/funnels/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/launchpad/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/pipelines/[pipelineId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/pipelines/_components/pipeline-lane.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/pipelines/_components/pipeline-view.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/[subaccountId]/pipelines/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/(main)/subaccount/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/[domain]/[path]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/[domain]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/Payments/plans-info.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/forms/agency-details.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/forms/subaccount-details.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/forms/ticket-form.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/forms/user-details.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/global/custom-modal.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/global/infobar.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/invitations/invitations-list.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/sidebar/menu-option.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/site/navigation/index.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/alert-dialog.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/command.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/dialog.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/select.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/switch.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/queries.ts', LF will be replaced by CRLF the next time Git touches it
+
+=== tsc rc=0 ===
+
+=== next_lint rc=0 ===
+✔ No ESLint warnings or errors
+

@@ -28,7 +28,9 @@ const Funnels = async ({ params }: { params: Promise<{ subaccountId: string }> }
 
   if (!subaccountDetails) return null
 
-  const subscriptionPrice = Number(subaccountDetails.Agency?.Subscription?.price || 0)
+  const subscriptionPrice = subaccountDetails.Agency?.Subscription?.active
+    ? Number(subaccountDetails.Agency?.Subscription?.price || 0)
+    : 0
   const currentFunnelsCount = funnels.length
 
   return (

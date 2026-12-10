@@ -13,8 +13,8 @@ interface Invitation {
   email: string
   role: string
   status: "PENDING" | "ACCEPTED" | "EXPIRED" | "REVOKED"
-  createdAt: string
-  expiresAt: string | null
+  createdAt?: string | null
+  expiresAt?: string | null
 }
 
 interface InvitationsListProps {
@@ -158,8 +158,14 @@ const InvitationsList: React.FC<InvitationsListProps> = ({ agencyId }) => {
                 <div className="min-w-0 space-y-1">
                   <div className="truncate text-sm font-medium text-foreground">{invitation.email}</div>
                   <div className="text-xs text-muted-foreground">
-                    {formatRole(invitation.role)} · Sent{" "}
-                    <span className="font-mono tabular-data">{formatDate(invitation.createdAt)}</span>
+                    {formatRole(invitation.role)}
+                    {invitation.createdAt ? (
+                      <>
+                        {" "}
+                        · Sent{" "}
+                        <span className="font-mono tabular-data">{formatDate(invitation.createdAt)}</span>
+                      </>
+                    ) : null}
                     {invitation.expiresAt ? (
                       <>
                         {" "}

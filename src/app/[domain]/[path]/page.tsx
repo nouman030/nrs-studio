@@ -12,9 +12,9 @@ export async function generateMetadata({
   params: Promise<{ domain: string; path: string }>
 }): Promise<Metadata> {
   const pr = await params
-  const domainData = await getDomainContent(pr.domain.slice(0, -1))
+  const domainData = await getDomainContent(pr.domain.replace(/\.$/, ''))
 
-  if (!domainData) {
+  if (!domainData || !domainData.published) {
     return {
       title: 'Not Found',
     }
@@ -38,13 +38,13 @@ const Page = async ({
   params: Promise<{ domain: string; path: string }>
 }) => {
   const pr = await params
-  const domainData = await getDomainContent(pr.domain.slice(0, -1))
+  const domainData = await getDomainContent(pr.domain.replace(/\.$/, ''))
   const pageData = domainData?.FunnelPages.find(
     (page) => page.pathName === pr.path
   )
 
  
-  if (!pageData || !domainData) return notFound()
+  if (!pageData || !domainData || !domainData.published) return notFound()
 
   return (
     <EditorProvider

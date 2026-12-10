@@ -57,7 +57,9 @@ const TeamPage = async ({ params }: Props) => {
         }
     })
 
-    const subPrice = Number(agencyDetails.Subscription?.price || 0)
+    const subPrice = agencyDetails.Subscription?.active
+        ? Number(agencyDetails.Subscription?.price || 0)
+        : 0
     const seatLimit = subPrice >= 199 ? 'Unlimited' : subPrice >= 49 ? '10 seats' : '2 seats'
 
     return (

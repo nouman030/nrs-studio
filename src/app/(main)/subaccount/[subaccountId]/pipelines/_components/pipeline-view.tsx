@@ -38,6 +38,13 @@ const PipelineView = ({
 
   useEffect(() => {
     setAllLanes(lanes)
+    const nextTickets: TicketandTags[] = []
+    lanes.forEach((item) => {
+      item.Tickets.forEach((t) => {
+        nextTickets.push(t)
+      })
+    })
+    setAllTickets(nextTickets)
   }, [lanes])
 
   const ticketsFromAllLanes: TicketandTags[] = []
@@ -190,7 +197,7 @@ const PipelineView = ({
                   setAllTickets={setAllTickets}
                   subaccountId={subaccountId}
                   pipelineId={pipelineId}
-                  tickets={lane.Tickets}
+                  tickets={allTickets.filter((t) => t.laneId === lane.id)}
                   laneDetails={lane}
                   index={index}
                 />

@@ -86,7 +86,7 @@ const SettingsTab = (props: Props) => {
   return (
     <Accordion
       type="multiple"
-      className="w-full"
+      className="w-full min-w-0"
       defaultValue={['Typography', 'Dimensions', 'Decorations', 'Flexbox']}
     >
       <AccordionItem
@@ -130,7 +130,7 @@ const SettingsTab = (props: Props) => {
               }
               value={state.editor.selectedElement.styles.textAlign}
             >
-              <TabsList className="flex items-center flex-row justify-between border-[1px] rounded-md bg-transparent h-fit gap-4">
+              <TabsList className="flex w-full items-center flex-row justify-between border-[1px] rounded-md bg-transparent h-fit gap-1">
                 <TabsTrigger
                   value="left"
                   className="w-10 h-10 p-0 data-[state=active]:bg-muted"
@@ -174,8 +174,8 @@ const SettingsTab = (props: Props) => {
               value={state.editor.selectedElement.styles.color}
             />
           </div>
-          <div className="flex gap-4">
-            <div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="min-w-0">
               <Label className="text-muted-foreground">Weight</Label>
               <Select
                 onValueChange={(e) =>
@@ -187,7 +187,7 @@ const SettingsTab = (props: Props) => {
                   })
                 }
               >
-                <SelectTrigger className="w-[180px]">
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select a weight" />
                 </SelectTrigger>
                 <SelectContent>
@@ -200,7 +200,7 @@ const SettingsTab = (props: Props) => {
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="min-w-0">
               <Label className="text-muted-foreground">Size</Label>
               <Input
                 placeholder="px"
@@ -470,7 +470,7 @@ const SettingsTab = (props: Props) => {
               }
               value={state.editor.selectedElement.styles.backgroundSize?.toString()}
             >
-              <TabsList className="flex items-center flex-row justify-between border-[1px] rounded-md bg-transparent h-fit gap-4">
+              <TabsList className="flex w-full items-center flex-row justify-between border-[1px] rounded-md bg-transparent h-fit gap-1">
                 <TabsTrigger
                   value="cover"
                   className="w-10 h-10 p-0 data-[state=active]:bg-muted"
@@ -512,34 +512,34 @@ const SettingsTab = (props: Props) => {
             }
             value={state.editor.selectedElement.styles.justifyContent}
           >
-            <TabsList className="flex items-center flex-row justify-between border-[1px] rounded-md bg-transparent h-fit gap-4">
+            <TabsList className="flex w-full items-center flex-row justify-between border-[1px] rounded-md bg-transparent h-fit gap-1">
               <TabsTrigger
                 value="space-between"
-                className="w-10 h-10 p-0 data-[state=active]:bg-muted"
+                className="w-9 h-9 p-0 data-[state=active]:bg-muted"
               >
                 <AlignHorizontalSpaceBetween size={18} />
               </TabsTrigger>
               <TabsTrigger
                 value="space-evenly"
-                className="w-10 h-10 p-0 data-[state=active]:bg-muted"
+                className="w-9 h-9 p-0 data-[state=active]:bg-muted"
               >
                 <AlignHorizontalSpaceAround size={18} />
               </TabsTrigger>
               <TabsTrigger
                 value="center"
-                className="w-10 h-10 p-0 data-[state=active]:bg-muted"
+                className="w-9 h-9 p-0 data-[state=active]:bg-muted"
               >
                 <AlignHorizontalJustifyCenterIcon size={18} />
               </TabsTrigger>
               <TabsTrigger
                 value="start"
-                className="w-10 h-10 p-0 data-[state=active]:bg-muted "
+                className="w-9 h-9 p-0 data-[state=active]:bg-muted "
               >
                 <AlignHorizontalJustifyStart size={18} />
               </TabsTrigger>
               <TabsTrigger
                 value="end"
-                className="w-10 h-10 p-0 data-[state=active]:bg-muted "
+                className="w-9 h-9 p-0 data-[state=active]:bg-muted "
               >
                 <AlignHorizontalJustifyEndIcon size={18} />
               </TabsTrigger>

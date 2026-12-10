@@ -39,21 +39,11 @@ const FunnelEditorSidebar = ({ subaccountId }: Props) => {
             showX={false}
             side="right"
             className={clsx(
-              'fixed right-0 mt-[97px] w-16 z-[80] shadow-lg border-l border-border/50 p-0 focus:border-none transition-all overflow-hidden bg-background/95 backdrop-blur-sm',
-              { hidden: state.editor.previewMode }
+              '!fixed !right-0 !top-[97px] !mt-0 !h-[calc(100vh-97px)] !w-[384px] !max-w-none !p-0 !z-[40] border-l border-border/50 bg-background/95 backdrop-blur-sm shadow-lg overflow-hidden transition-all',
+              state.editor.previewMode ? '!hidden' : '!flex flex-row'
             )}
           >
-            <TabList />
-          </SheetContent>
-          <SheetContent
-            showX={false}
-            side="right"
-            className={clsx(
-              'fixed right-16 mt-[97px] w-80 z-[40] shadow-lg border-l border-border/50 p-0 bg-background/95 backdrop-blur-sm h-[calc(100vh-97px)] transition-all overflow-hidden',
-              { hidden: state.editor.previewMode }
-            )}
-          >
-            <div className="grid gap-4 h-full pb-36 overflow-y-auto overflow-x-hidden">
+            <div className="grid flex-1 min-w-0 content-start gap-4 h-full pb-36 overflow-y-auto overflow-x-hidden">
               <TabsContent value="Settings" className="mt-0">
                 <SheetHeader className="text-left p-6 border-b border-border/50">
                   <SheetTitle className="text-xl font-semibold">Styles</SheetTitle>
@@ -79,6 +69,9 @@ const FunnelEditorSidebar = ({ subaccountId }: Props) => {
               <TabsContent value="Layers" className="mt-0">
                 <LayersTab />
               </TabsContent>
+            </div>
+            <div className="w-16 shrink-0 border-l border-border/50 p-0 bg-background/95">
+              <TabList />
             </div>
           </SheetContent>
         </Tabs>

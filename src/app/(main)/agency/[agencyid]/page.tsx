@@ -28,9 +28,13 @@ export default async function AgencyPage({ params }: AgencyProps) {
     return <div className="p-6">Agency not found</div>
   }
 
+  const isActivePaidPlan =
+    Boolean(agencyDetails.Subscription?.active) &&
+    Number(agencyDetails.Subscription?.price || 0) > 0
+
   return (
     <>
-    {Number(agencyDetails.Subscription?.price || 0) > 0 ? (
+    {isActivePaidPlan ? (
       <ProAgencyDashboard agencyDetails={agencyDetails} user={user} />
     ) : (
       <AgencyDashboard agencyDetails={agencyDetails} user={user} />

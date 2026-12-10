@@ -6,6 +6,25 @@ import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+// Prevent @radix-ui/react-select BubbleSelect from throwing in DOM runtimes
+// where HTMLSelectElement.prototype does not expose an own 'value' descriptor.
+if (
+  typeof window !== "undefined" &&
+  typeof window.HTMLSelectElement !== "undefined" &&
+  !Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value")
+) {
+  const selectValueStore = new WeakMap<object, string>()
+  Object.defineProperty(window.HTMLSelectElement.prototype, "value", {
+    configurable: true,
+    get() {
+      return selectValueStore.get(this) ?? (this as HTMLSelectElement).getAttribute?.("value") ?? ""
+    },
+    set(nextValue: string) {
+      selectValueStore.set(this, String(nextValue ?? ""))
+    },
+  })
+}
+
 const Select = SelectPrimitive.Root
 
 const SelectGroup = SelectPrimitive.Group

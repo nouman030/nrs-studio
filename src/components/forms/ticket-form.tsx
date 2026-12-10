@@ -103,7 +103,8 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
 
       const fetchData = async () => {
         const response = await searchContacts(
-          defaultData.ticket?.Customer?.name || ''
+          defaultData.ticket?.Customer?.name || '',
+          subaccountId
         )
         setContactList(response)
       }
@@ -119,8 +120,8 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
           ...values,
           laneId,
           id: defaultData.ticket?.id,
-          assignedUserId: assignedTo,
-          ...(contact ? { customerId: contact } : {}),
+          assignedUserId: assignedTo || null,
+          customerId: contact || null,
         },
         tags
       )
@@ -281,7 +282,7 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
                         setSearch(val)
                         if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
                         saveTimerRef.current = setTimeout(async () => {
-                          const response = await searchContacts(val)
+                          const response = await searchContacts(val, subaccountId)
                           setContactList(response)
                         }, 450)
                       }}

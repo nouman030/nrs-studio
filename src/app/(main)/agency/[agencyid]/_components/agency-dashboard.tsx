@@ -131,7 +131,7 @@ export default function AgencyDashboard({
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-semibold tracking-tight">
-              {agencyDetails.Subscription
+              {agencyDetails.Subscription?.active
                 ? `₹${agencyDetails.Subscription.price}`
                 : 'Free'}
             </div>

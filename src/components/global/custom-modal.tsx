@@ -22,7 +22,7 @@ const CustomModal = ({ title, subheading, children, defaultOpen }: Props) => {
 
   return (
     <Dialog open={isOpen || defaultOpen} onOpenChange={setClose}>
-      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto bg-card p-6 overscroll-contain">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-2xl bg-card p-6">
         <DialogHeader className="border-b border-border pb-4 text-left">
           <DialogTitle className="text-xl font-semibold tracking-tight">
             {title}
@@ -33,7 +33,9 @@ const CustomModal = ({ title, subheading, children, defaultOpen }: Props) => {
             </DialogDescription>
           )}
         </DialogHeader>
-        <div className="pt-2">{children}</div>
+        <div className="max-h-[72vh] overflow-y-auto overscroll-contain pt-2 pr-1">
+          {children}
+        </div>
       </DialogContent>
     </Dialog>
   )

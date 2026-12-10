@@ -5,12 +5,28 @@ import { getRazorpay } from '@/lib/razorpay/client'
 
 // Only plans configured on the server can be subscribed to.
 const allowedPlanIds = [
-  process.env.RAZORPAY_PLAN_199,
-  process.env.RAZORPAY_PLAN_49,
+  process.env.RAZORPAY_PLAN_199 || 'plan_PwNt8gRjS5XuhW',
+  process.env.RAZORPAY_PLAN_49 || 'plan_PwIBp5z4YxevI3',
 ].filter(Boolean) as string[]
 
 export async function POST(request: Request) {
   try {
+    const userData = await getCurrentUserAgency()
+
+    if (!userData) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    if (
+      !userData.agencyId ||
+      (userData.role !== 'AGENCY_OWNER' && userData.role !== 'AGENCY_ADMIN')
+    ) {
+      return NextResponse.json(
+        { error: 'You do not have access to this agency' },
+        { status: 403 }
+      )
+    }
+
     const { plan_id, agencyId, customerId } = await request.json()
 
     if (!plan_id || !agencyId || !customerId) {
@@ -20,14 +36,8 @@ export async function POST(request: Request) {
       )
     }
 
-    const userData = await getCurrentUserAgency()
-
-    if (!userData) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // A user may only subscribe their own agency.
-    if (!userData.agencyId || userData.agencyId !== agencyId) {
+    // Only owning agency admins/owners may manage billing subscriptions.
+    if (userData.agencyId !== agencyId) {
       return NextResponse.json(
         { error: 'You do not have access to this agency' },
         { status: 403 }

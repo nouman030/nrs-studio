@@ -1,0 +1,19 @@
+
+   ____  _                              
+  / __ \| |                             
+ | |  | | |__  ___  ___ _   _ _ __ __ _ 
+ | |  | | '_ \/ __|/ __| | | | '__/ _` |
+ | |__| | |_) \__ \ (__| |_| | | | (_| |
+  \____/|_.__/|___/\___|\__,_|_|  \__,_|
+                   
+  Headless Browser v0.2.8
+  CDP server: ws://127.0.0.1:9232/devtools/browser
+
+[2m2026-12-10T06:53:01.418574Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+[2m2026-12-10T06:53:01.419073Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: The prop "afterSignInUrl" is deprecated and should be replaced with the new "fallbackRedirectUrl" or "forceRedirectUrl" props instead. Learn more: https://clerk.com/docs/guides/custom-redirects#redirect-url-props
+[2m2026-12-10T06:53:03.163376Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: The "signInFallbackRedirectUrl" prop ("http://localhost:3014/agency") has priority over the legacy "afterSignInUrl" (or "redirectUrl") ("http://localhost:3014/"), which will be completely ignored in this case. "afterSignInUrl" (or "redirectUrl" prop) should be replaced with the new "fallbackRedirectUrl" or "forceRedirectUrl" props instead. Learn more: https://clerk.com/docs/guides/custom-redirects#redirect-url-props
+[2m2026-12-10T06:53:08.069748Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: The prop "redirectUrl" is deprecated and should be replaced with the new "fallbackRedirectUrl" or "forceRedirectUrl" props instead. Learn more: https://clerk.com/docs/guides/custom-redirects#redirect-url-props
+[2m2026-12-10T06:53:20.867930Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+[2m2026-12-10T06:53:20.868411Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: The prop "afterSignInUrl" is deprecated and should be replaced with the new "fallbackRedirectUrl" or "forceRedirectUrl" props instead. Learn more: https://clerk.com/docs/guides/custom-redirects#redirect-url-props
+[2m2026-12-10T06:53:43.285261Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview
+[2m2026-12-10T06:53:43.285778Z[0m [33m WARN[0m [2mobscura::console[0m[2m:[0m Clerk: The prop "afterSignInUrl" is deprecated and should be replaced with the new "fallbackRedirectUrl" or "forceRedirectUrl" props instead. Learn more: https://clerk.com/docs/guides/custom-redirects#redirect-url-props

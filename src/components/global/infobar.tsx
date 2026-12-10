@@ -148,7 +148,16 @@ const InfoBar = ({
         </Sheet>
 
         <ModeToggle />
-        <UserButton />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center">
+          <UserButton
+            appearance={{
+              elements: {
+                rootBox: 'flex items-center justify-center',
+                avatarBox: 'h-9 w-9',
+              },
+            }}
+          />
+        </div>
       </div>
     </header>
   )

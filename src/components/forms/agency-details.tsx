@@ -72,7 +72,7 @@ const FormSchema = z.object({
   country: z
     .string()
     .min(2, { message: 'Country must be at least 2 characters.' }),
-  agencyLogo: z.string().url({ message: 'Please upload a valid agency logo.' }),
+  agencyLogo: z.string().optional().default(''),
 })
 
 const AgencyDetails = ({ data }: Props) => {
@@ -127,7 +127,7 @@ const AgencyDetails = ({ data }: Props) => {
         id: data?.id ? data.id : v4(),
         customerId: data?.customerId ? data.customerId : v4(),
         address: values.address,
-        agencyLogo: values.agencyLogo,
+        agencyLogo: values.agencyLogo?.trim() || '/assets/nrs.svg',
         city: values.city,
         companyPhone: values.companyPhone,
         country: values.country,
@@ -142,7 +142,10 @@ const AgencyDetails = ({ data }: Props) => {
         goal: data?.goal || 5,
       }
 
-      await upsertAgency(agencyData)
+      const savedAgency = await upsertAgency(agencyData)
+      if (!savedAgency) {
+        throw new Error('Could not save agency details.')
+      }
 
       toast({
         title: data?.id ? 'Agency updated' : 'Agency created',
@@ -151,6 +154,9 @@ const AgencyDetails = ({ data }: Props) => {
           : 'Your agency workspace is ready.',
       })
 
+      if (!data?.id) {
+        router.push(`/agency/${savedAgency.id}`)
+      }
       router.refresh()
     } catch {
       toast({

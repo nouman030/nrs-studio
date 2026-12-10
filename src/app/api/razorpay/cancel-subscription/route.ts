@@ -5,6 +5,19 @@ import { getRazorpay } from '@/lib/razorpay/client'
 
 export async function POST(request: Request) {
   try {
+    const userData = await getCurrentUserAgency()
+
+    if (!userData) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    if (
+      !userData.agencyId ||
+      (userData.role !== 'AGENCY_OWNER' && userData.role !== 'AGENCY_ADMIN')
+    ) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
     const { subscriptionId } = await request.json()
 
     if (!subscriptionId) {
@@ -12,16 +25,6 @@ export async function POST(request: Request) {
         { error: 'Subscription ID is required' },
         { status: 400 }
       )
-    }
-
-    const userData = await getCurrentUserAgency()
-
-    if (!userData) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    if (!userData.agencyId) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     // Only the owning agency may cancel this subscription.

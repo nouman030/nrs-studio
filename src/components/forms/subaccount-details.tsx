@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/card'
 import FileUpload from '../global/file-upload'
 import { useToast } from '@/hooks/use-toast'
-import { seveActivityLogsNotification, upsertSubAccount } from '@/lib/queries'
+import { upsertSubAccount } from '@/lib/queries'
 import Loading from '../global/loading'
 import { useModal } from '@/providers/modal-provider'
 import type { SubAccount } from '@prisma/client'
@@ -41,7 +41,7 @@ const formSchema = z.object({
     .string()
     .min(5, { message: 'Address must be at least 5 characters.' }),
   city: z.string().min(2, { message: 'City must be at least 2 characters.' }),
-  subAccountLogo: z.string().url({ message: 'Please upload a valid logo.' }),
+  subAccountLogo: z.string().optional().default(''),
   zipCode: z
     .string()
     .min(5, { message: 'Postal code must be at least 5 characters.' }),
@@ -63,7 +63,6 @@ interface SubAccountDetailsProps {
 function SubAccountDetails({
   details = {},
   agencyDetails,
-  userName,
   subscriptionPrice = 0,
   currentSubAccountsCount = 0,
 }: SubAccountDetailsProps) {
@@ -92,7 +91,7 @@ function SubAccountDetails({
       const response = await upsertSubAccount({
         id: details?.id ? details.id : v4(),
         address: values.address,
-        subAccountLogo: values.subAccountLogo,
+        subAccountLogo: values.subAccountLogo?.trim() || '/assets/nrs.svg',
         city: values.city,
         companyPhone: values.companyPhone,
         country: values.country,
@@ -111,23 +110,13 @@ function SubAccountDetails({
         throw new Error('Could not save subaccount details.')
       }
 
-      const targetAgencyId = response.agencyId || agencyDetails
-      const targetSubaccountId = response.id || details?.id
-      if (targetAgencyId && targetSubaccountId) {
-        await seveActivityLogsNotification({
-          agencyId: targetAgencyId,
-          description: `${userName} | ${details?.id ? 'updated' : 'created'} subaccount | ${response.name}`,
-          subaccountId: targetSubaccountId,
-        })
-      }
-
       toast({
         title: details?.id ? 'Subaccount updated' : 'Subaccount created',
         description: `${response.name} was saved successfully.`,
       })
 
-      setClose()
       router.refresh()
+      setClose()
     } catch (error) {
       toast({
         variant: 'destructive',

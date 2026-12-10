@@ -5,8 +5,7 @@ import { toast } from '@/hooks/use-toast'
 import { EditorBtns } from '@/lib/constants'
 import {
   getFunnel,
-  seveActivityLogsNotification,
-  upsertContact,
+  submitPublicFunnelLead,
 } from '@/lib/queries'
 
 import { ContactUserFormSchema } from '@/lib/types'
@@ -52,8 +51,10 @@ const ContactFormComponent = (props: Props) => {
         (page) => page.order === pageDetails.order + 1
       )
       if (!nextPage) return
+      const scheme = (process.env.NEXT_PUBLIC_SCHEME || 'http://').trim()
+      const domain = (process.env.NEXT_PUBLIC_DOMAIN || 'localhost:3000').trim()
       router.replace(
-        `${process.env.NEXT_PUBLIC_SCHEME}${funnelPages.subDomainName}.${process.env.NEXT_PUBLIC_DOMAIN}/${nextPage.pathName}`
+        `${scheme}${funnelPages.subDomainName}.${domain}/${nextPage.pathName}`
       )
     }
   }
@@ -71,26 +72,25 @@ const ContactFormComponent = (props: Props) => {
     if (!state.editor.liveMode) return
 
     try {
-      const response = await upsertContact({
-        ...values,
+      await submitPublicFunnelLead({
+        name: values.name,
+        email: values.email,
         subAccountId: subaccountId,
-      })
-      //WIP Call trigger endpoint
-      await seveActivityLogsNotification({
-        agencyId: undefined,
-        description: `A New contact signed up | ${response?.name}`,
-        subaccountId: subaccountId,
+        funnelId,
       })
       toast({
         title: 'Success',
-        description: 'Successfully Saved your info',
+        description: 'Successfully saved your information.',
       })
       await goToNextPage()
     } catch (error) {
       toast({
         variant: 'destructive',
         title: 'Failed',
-        description: 'Could not save your information',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'Could not save your information.',
       })
     }
   }

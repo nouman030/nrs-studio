@@ -115,7 +115,7 @@ const BillingPage = async ({ params, searchParams }: Props) => {
     const user = await currentUser()
 
     if (!user) {
-        return redirect("/sign-in")
+        return redirect("/agency/sign-in")
     }
 
     const agencyDetails = await db.agency.findUnique({
@@ -128,7 +128,7 @@ const BillingPage = async ({ params, searchParams }: Props) => {
     })
 
     if (!agencyDetails) {
-        return redirect("/")
+        return redirect("/agency")
     }
 
     const customerId = agencyDetails.customerId

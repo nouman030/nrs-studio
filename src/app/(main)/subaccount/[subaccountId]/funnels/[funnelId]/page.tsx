@@ -31,7 +31,7 @@ const FunnelPage = async ({ params }: Props) => {
         defaultValue="steps"
         className="w-full"
       >
-        <TabsList className="grid  grid-cols-2 w-[50%] bg-transparent ">
+        <TabsList className="grid w-full grid-cols-2 bg-transparent sm:w-[320px]">
           <TabsTrigger value="steps">Steps</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>

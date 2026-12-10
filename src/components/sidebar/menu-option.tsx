@@ -79,7 +79,11 @@ const MenuOptions = ({
           agencyDetails={user?.Agency?.id as string}
           userId={user?.id as string}
           userName={user?.name || 'Owner'}
-          subscriptionPrice={Number(user?.Agency?.Subscription?.price || 0)}
+          subscriptionPrice={
+            user?.Agency?.Subscription?.active
+              ? Number(user?.Agency?.Subscription?.price || 0)
+              : 0
+          }
           currentSubAccountsCount={user?.Agency?.SubAccount?.length || 0}
         />
       </CustomModal>
@@ -240,7 +244,7 @@ const MenuOptions = ({
                         <CommandItem
                           key={option.id}
                           value={option.name}
-                          className="p-0 aria-selected:bg-transparent"
+                          className="p-0 aria-selected:bg-transparent data-[selected=true]:bg-transparent data-[selected=true]:text-inherit"
                         >
                           <Link
                             href={option.link}

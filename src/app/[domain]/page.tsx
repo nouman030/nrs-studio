@@ -9,9 +9,9 @@ import { Metadata } from 'next'
 
 export async function generateMetadata({ params }: { params: Promise<{ domain: string }> }): Promise<Metadata> {
   const pr = await params
-  const domainData = await getDomainContent(pr.domain.slice(0, -1))
+  const domainData = await getDomainContent(pr.domain.replace(/\.$/, ''))
   
-  if (!domainData) {
+  if (!domainData || !domainData.published) {
     return {
       title: 'Not Found',
     }
@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ domain: s
 const Page = async ({ params }: { params: Promise<{ domain: string }> }) => {
 
   const pr = await params
-  const domainData = await getDomainContent(pr.domain.slice(0, -1))
-  if (!domainData) return notFound()
+  const domainData = await getDomainContent(pr.domain.replace(/\.$/, ''))
+  if (!domainData || !domainData.published) return notFound()
 
   const pageData = domainData.FunnelPages.find((page) => !page.pathName)
 

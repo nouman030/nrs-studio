@@ -111,11 +111,14 @@ const LaunchpadPage = async ({ params }: Props) => {
             <h1 className="heading-2 text-foreground">Workspace setup checklist</h1>
           </div>
         </div>
-        <Badge variant={completedCount === checklist.length ? 'success' : 'secondary'}>
+        <Badge
+          variant={completedCount === checklist.length ? 'success' : 'secondary'}
+          className="gap-1.5"
+        >
           <span className="font-mono tabular-data">
             {completedCount}/{checklist.length}
-          </span>{' '}
-          completed
+          </span>
+          <span>completed</span>
         </Badge>
       </div>
 

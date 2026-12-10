@@ -4,25 +4,35 @@ import { getCurrentUserAgency } from '@/lib/auth-user'
 import { getRazorpay } from '@/lib/razorpay/client'
 
 /**
- * Looks up the signed-in user's agency and returns the subscription only if it
- * belongs to that agency. Prevents one agency from touching another's billing.
+ * Verifies the caller is an authenticated agency owner/admin before parsing
+ * request parameters or querying subscriptions.
  */
-async function getOwnedSubscription(dbSubscriptionId: string) {
+async function requireAgencyBillingAdmin() {
   const userData = await getCurrentUserAgency()
 
-  if (!userData) return { error: 'unauthorized' as const }
-  if (!userData.agencyId) return { error: 'forbidden' as const }
+  if (!userData) {
+    return {
+      errorResponse: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }),
+    }
+  }
+  if (
+    !userData.agencyId ||
+    (userData.role !== 'AGENCY_OWNER' && userData.role !== 'AGENCY_ADMIN')
+  ) {
+    return {
+      errorResponse: NextResponse.json({ error: 'Forbidden' }, { status: 403 }),
+    }
+  }
 
-  const subscription = await db.subscription.findFirst({
-    where: { id: dbSubscriptionId, agencyId: userData.agencyId },
-  })
-
-  if (!subscription) return { error: 'not_found' as const }
-
-  return { subscription }
+  return { agencyId: userData.agencyId }
 }
 
 export async function POST(request: Request) {
+  const authResult = await requireAgencyBillingAdmin()
+  if ('errorResponse' in authResult) {
+    return authResult.errorResponse
+  }
+
   let body: {
     paymentId?: string
     subscriptionId?: string
@@ -45,19 +55,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    const owned = await getOwnedSubscription(dbSubscriptionId)
+    const dbSubscription = await db.subscription.findFirst({
+      where: { id: dbSubscriptionId, agencyId: authResult.agencyId },
+    })
 
-    if ('error' in owned) {
-      const status =
-        owned.error === 'unauthorized'
-          ? 401
-          : owned.error === 'forbidden'
-            ? 403
-            : 404
-      return NextResponse.json({ error: 'Subscription not found' }, { status })
+    if (!dbSubscription) {
+      return NextResponse.json(
+        { error: 'Subscription not found' },
+        { status: 404 }
+      )
     }
-
-    const { subscription: dbSubscription } = owned
 
     // The Razorpay subscription must match the one we stored for this agency.
     if (dbSubscription.subscritiptionId !== subscriptionId) {
@@ -129,6 +136,11 @@ export async function POST(request: Request) {
 
 // Clean up a pending subscription that was cancelled before payment.
 export async function DELETE(request: Request) {
+  const authResult = await requireAgencyBillingAdmin()
+  if ('errorResponse' in authResult) {
+    return authResult.errorResponse
+  }
+
   const { searchParams } = new URL(request.url)
   const dbSubscriptionId = searchParams.get('dbSubscriptionId')
 
@@ -140,12 +152,21 @@ export async function DELETE(request: Request) {
   }
 
   try {
-    const owned = await getOwnedSubscription(dbSubscriptionId)
+    const subscription = await db.subscription.findFirst({
+      where: { id: dbSubscriptionId, agencyId: authResult.agencyId },
+    })
 
-    if ('error' in owned) {
+    if (!subscription) {
       return NextResponse.json(
         { error: 'Subscription not found' },
-        { status: owned.error === 'unauthorized' ? 401 : 404 }
+        { status: 404 }
+      )
+    }
+
+    if (subscription.active) {
+      return NextResponse.json(
+        { error: 'Cannot clean up an active subscription' },
+        { status: 400 }
       )
     }
 

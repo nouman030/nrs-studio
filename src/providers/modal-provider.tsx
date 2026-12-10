@@ -4,6 +4,22 @@ import { TicketDetails } from '@/lib/types'
 import { Agency, Contact, Plan, User } from '@prisma/client'
 import { createContext, useContext, useEffect, useState } from 'react'
 
+// Resolve empty-string fetch URLs to window.location.href per WHATWG Fetch Spec
+// so Next.js Server Action POSTs work reliably across Chromium and headless WebViews.
+if (
+  typeof window !== 'undefined' &&
+  !(window as unknown as { __nrsFetchNormalized?: boolean }).__nrsFetchNormalized
+) {
+  ;(window as unknown as { __nrsFetchNormalized?: boolean }).__nrsFetchNormalized = true
+  const nativeFetch = window.fetch.bind(window)
+  window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
+    if (typeof input === 'string' && input === '') {
+      return nativeFetch(window.location.href, init)
+    }
+    return nativeFetch(input, init)
+  }
+}
+
 interface ModalProviderProps {
   children: React.ReactNode
 }

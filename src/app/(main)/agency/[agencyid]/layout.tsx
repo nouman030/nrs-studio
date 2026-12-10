@@ -1,7 +1,9 @@
 import BlurPage from '@/components/global/blur-page'
 import InfoBar from '@/components/global/infobar'
 import Sidebar from '@/components/sidebar'
+import Unauthorized from '@/components/unauthorized'
 import {
+  getAuthUserDetails,
   getNotificationAndUser,
   verifyAndAcceptInvitation,
 } from '@/lib/queries'
@@ -15,16 +17,32 @@ type Props = {
 }
 
 const layout = async ({ children, params }: Props) => {
-  const agencyId = await verifyAndAcceptInvitation()
   const user = await currentUser()
   const pr = await params
 
   if (!user) {
-    return redirect('/')
+    return redirect('/agency/sign-in')
   }
 
+  const agencyId = await verifyAndAcceptInvitation()
   if (!agencyId) {
     return redirect('/agency')
+  }
+
+  const authUser = await getAuthUserDetails()
+  if (!authUser) {
+    return redirect('/agency')
+  }
+
+  if (
+    authUser.role !== 'AGENCY_OWNER' &&
+    authUser.role !== 'AGENCY_ADMIN'
+  ) {
+    return <Unauthorized />
+  }
+
+  if (agencyId !== pr.agencyid) {
+    return redirect(`/agency/${agencyId}`)
   }
 
   let allNoti: any = []
@@ -37,7 +55,7 @@ const layout = async ({ children, params }: Props) => {
       <div className="md:pl-[280px]">
         <InfoBar
           notifications={allNoti}
-          role={allNoti.User?.role}
+          role={authUser.role}
           workspaceLabel="Agency console"
         />
         <BlurPage>{children}</BlurPage>

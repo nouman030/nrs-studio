@@ -1,14 +1,3 @@
-import { AlertDescription } from '@/components/ui/alert'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -25,7 +14,7 @@ import Link from 'next/link'
 import React from 'react'
 import DeleteButton from './_components/delete-button'
 import CreateSubaccountButton from './_components/create-subaccount-btn'
-import { Building2, Trash2 } from 'lucide-react'
+import { Building2 } from 'lucide-react'
 
 type Props = {
   params: Promise<{ agencyid: string }>
@@ -57,7 +46,10 @@ const AllSubaccountsPage = async ({ params }: Props) => {
       </div>
 
       <div className="rounded-lg border border-border bg-card shadow-sheet">
-        <Command className="bg-transparent">
+        <Command
+          key={subaccounts.map((s: SubAccount) => s.id).join(',') || 'empty'}
+          className="bg-transparent"
+        >
           <div className="border-b border-border px-2 py-1">
             <CommandInput placeholder="Search client subaccounts..." />
           </div>
@@ -102,35 +94,10 @@ const AllSubaccountsPage = async ({ params }: Props) => {
                             Open workspace
                           </Link>
                         </Button>
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="border-destructive/30 text-destructive hover:bg-destructive hover:text-destructive-foreground"
-                            >
-                              <Trash2 className="h-4 w-4" aria-hidden="true" />
-                              Delete
-                            </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>
-                                Delete {subaccount.name}?
-                              </AlertDialogTitle>
-                              <AlertDescription>
-                                This action cannot be undone. All funnels, pipelines, contacts,
-                                and media inside this subaccount will be permanently deleted.
-                              </AlertDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction asChild>
-                                <DeleteButton subaccountId={subaccount.id} />
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
+                        <DeleteButton
+                          subaccountId={subaccount.id}
+                          subaccountName={subaccount.name}
+                        />
                       </div>
                     </CommandItem>
                   ))}

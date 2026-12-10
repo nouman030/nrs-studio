@@ -72,7 +72,7 @@ const Navigation = () => {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <SignedOut>
             <Button
               variant="ghost"
@@ -98,11 +98,20 @@ const Navigation = () => {
             <Button
               size="default"
               asChild
-              className="hidden sm:inline-flex"
+              className="hidden shrink-0 sm:inline-flex"
             >
               <Link href="/agency">Open workspace</Link>
             </Button>
-            <UserButton />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center">
+              <UserButton
+                appearance={{
+                  elements: {
+                    rootBox: 'flex items-center justify-center',
+                    avatarBox: 'h-9 w-9',
+                  },
+                }}
+              />
+            </div>
           </SignedIn>
 
           <ModeToggle />

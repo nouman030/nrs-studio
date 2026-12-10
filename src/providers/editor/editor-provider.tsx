@@ -118,14 +118,20 @@ const deleteAnElement = (
         throw Error(
             'You sent the wrong action type to the Delete Element editor State'
         )
-    return editorArray.filter((item) => {
+    return editorArray.reduce<EditorElement[]>((acc, item) => {
         if (item.id === action.payload.elementDetails.id) {
-            return false
-        } else if (item.content && Array.isArray(item.content)) {
-            item.content = deleteAnElement(item.content, action)
+            return acc
         }
-        return true
-    })
+        if (item.content && Array.isArray(item.content)) {
+            acc.push({
+                ...item,
+                content: deleteAnElement(item.content, action),
+            })
+            return acc
+        }
+        acc.push(item)
+        return acc
+    }, [])
 }
 
 const editorReducer = (
