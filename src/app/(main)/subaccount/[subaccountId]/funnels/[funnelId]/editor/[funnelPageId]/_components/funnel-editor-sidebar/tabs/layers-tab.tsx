@@ -47,15 +47,9 @@ const ElementItem = ({ element, depth }: ElementProps) => {
     <div className="flex flex-col">
       <div
         className={cn(
-<<<<<<< HEAD
           'group flex items-center gap-2 py-2 px-4 hover:bg-muted rounded-sm cursor-pointer transition-colors',
           {
             'bg-primary/10 text-primary font-medium': state.editor.selectedElement?.id === element.id,
-=======
-          'group flex items-center gap-2 py-2 px-4 hover:bg-accent/40 rounded-sm cursor-pointer transition-colors',
-          {
-            'bg-accent/60': state.editor.selectedElement?.id === element.id,
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           }
         )}
         style={{ paddingLeft: `${depth * 12 + 12}px` }}

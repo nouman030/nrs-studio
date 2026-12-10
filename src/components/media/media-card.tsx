@@ -35,7 +35,6 @@ const MediaCard = ({ file }: Props) => {
   return (
     <AlertDialog>
       <DropdownMenu>
-<<<<<<< HEAD
         <article className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/40">
           <div className="relative h-44 w-full border-b border-border bg-background">
             <Image
@@ -65,28 +64,6 @@ const MediaCard = ({ file }: Props) => {
                 <MoreHorizontal className="h-4 w-4" />
               </button>
             </DropdownMenuTrigger>
-=======
-        <article className="border w-full rounded-lg dark:bg-slate-900 bg-gray-950">
-          <div className="relative w-full h-40">
-            <Image
-              src={file.link}
-              alt="preview image"
-             fill
-              className="object-contain rounded-lg items-center object-top"
-            />
-          </div>
-          <p className="opacity-0 h-0 w-0">{file.name}</p>
-          <div className="p-4 relative">
-            <p className="text-muted-foreground">
-              {file.createdAt.toDateString()}
-            </p>
-            <p>{file.name}</p>
-            <div className="absolute top-4 right-4 p-[1px] cursor-pointer ">
-              <DropdownMenuTrigger>
-                <MoreHorizontal />
-              </DropdownMenuTrigger>
-            </div>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           </div>
 
           <DropdownMenuContent>

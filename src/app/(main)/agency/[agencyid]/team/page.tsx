@@ -5,27 +5,17 @@ import { Plus } from 'lucide-react'
 import { currentUser } from '@clerk/nextjs/server'
 import { columns } from './columns'
 import SendInvitation from '@/components/forms/send-invitation'
-<<<<<<< HEAD
 import InvitationsList from '@/components/invitations/invitations-list'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 
 type Props = {
     params: Promise<{ agencyid: string }>
-=======
-
-type Props = {
-    params: { agencyid: string }
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 const TeamPage = async ({ params }: Props) => {
     const authUser = await currentUser()
-<<<<<<< HEAD
     if (!authUser) return redirect('/agency/sign-in')
-=======
-    if (!authUser) return null
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
     const { agencyid } = await params
 
@@ -40,15 +30,11 @@ const TeamPage = async ({ params }: Props) => {
     })
 
     if (!agencyDetails) {
-<<<<<<< HEAD
         return (
             <div className="mx-auto max-w-4xl p-6 text-sm text-muted-foreground">
                 Agency record was not found.
             </div>
         )
-=======
-        return <div>Agency not found</div>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     }
 
     const teamMembers = await db.user.findMany({
@@ -71,7 +57,6 @@ const TeamPage = async ({ params }: Props) => {
         }
     })
 
-<<<<<<< HEAD
     const subPrice = Number(agencyDetails.Subscription?.price || 0)
     const seatLimit = subPrice >= 199 ? 'Unlimited' : subPrice >= 49 ? '10 seats' : '2 seats'
 
@@ -127,22 +112,6 @@ const TeamPage = async ({ params }: Props) => {
 
             <InvitationsList agencyId={agencyDetails.id} />
         </div>
-=======
-    return (
-        <DataTable 
-            actionButtonText={<><Plus size={15}/></>}
-            modalChildren={
-                <SendInvitation 
-                    agencyId={agencyDetails.id}
-                    teamMembersCount={teamMembers.length}
-                    subscriptionPrice={Number(agencyDetails.Subscription?.price || 0)}
-                />
-            }
-            filterValue='name'
-            columns={columns}
-            data={teamMembers}
-        />
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     )
 }
 

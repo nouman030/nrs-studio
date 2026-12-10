@@ -7,11 +7,7 @@ import BlurPage from '@/components/global/blur-page'
 import FunnelsDataTable from './data-table'
 import FunnelForm from '@/components/forms/funnel-form'
 
-<<<<<<< HEAD
 const Funnels = async ({ params }: { params: Promise<{ subaccountId: string }> }) => {
-=======
-const Funnels = async ({ params }: { params: { subaccountId: string } }) => {
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   const pr = await params
   const funnels = await getFunnels(pr.subaccountId)
   if (!funnels) return null
@@ -37,7 +33,6 @@ const Funnels = async ({ params }: { params: { subaccountId: string } }) => {
 
   return (
     <BlurPage>
-<<<<<<< HEAD
       <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
         <div className="border-b border-border pb-6">
           <h1 className="heading-2 text-foreground">Funnels and landing pages</h1>
@@ -46,9 +41,6 @@ const Funnels = async ({ params }: { params: { subaccountId: string } }) => {
           </p>
         </div>
         <FunnelsDataTable
-=======
-      <FunnelsDataTable
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         actionButtonText={
           <>
             <Plus size={15} />
@@ -67,10 +59,7 @@ const Funnels = async ({ params }: { params: { subaccountId: string } }) => {
         columns={columns}
         data={funnels}
       />
-<<<<<<< HEAD
       </div>
-=======
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </BlurPage>
   )
 }

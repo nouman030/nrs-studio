@@ -1,17 +1,10 @@
 'use client'
-<<<<<<< HEAD
 
-=======
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 import React, { useEffect, useState } from 'react'
 import { z } from 'zod'
 import {
   Form,
   FormControl,
-<<<<<<< HEAD
-=======
-  FormDescription,
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   FormField,
   FormItem,
   FormLabel,
@@ -50,24 +43,14 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
   subscriptionPrice,
   currentFunnelsCount,
   agencyId,
-<<<<<<< HEAD
   mode = 'create',
-=======
-  mode = 'create'
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }) => {
   const { setClose } = useModal()
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
-<<<<<<< HEAD
 
   const form = useForm<z.infer<typeof CreateFunnelFormSchema>>({
     mode: 'onBlur',
-=======
-  
-  const form = useForm<z.infer<typeof CreateFunnelFormSchema>>({
-    mode: 'onChange',
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     resolver: zodResolver(CreateFunnelFormSchema),
     defaultValues: {
       name: defaultData?.name || '',
@@ -86,7 +69,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
         subDomainName: defaultData.subDomainName || '',
       })
     }
-<<<<<<< HEAD
   }, [defaultData, form])
 
   const isSubmitting = form.formState.isSubmitting
@@ -94,15 +76,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
   const getFunnelLimit = () => {
     if (subscriptionPrice >= 100) return Infinity
     if (subscriptionPrice > 0) return 5
-=======
-  }, [defaultData])
-
-  const isLoading = form.formState.isLoading
-
-  const getFunnelLimit = () => {
-    if (subscriptionPrice >= 50) return Infinity
-    if (subscriptionPrice > 0 && subscriptionPrice < 50) return 5
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     return 1
   }
 
@@ -111,7 +84,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
 
   if (isUpgradeRequired && mode === 'create') {
     return (
-<<<<<<< HEAD
       <Card className="w-full border-brass/40 bg-card">
         <CardHeader>
           <div className="flex items-center gap-2 text-brass">
@@ -137,34 +109,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
           <Button asChild className="w-full">
             <Link href={`/agency/${agencyId}/billing`} onClick={() => setClose()}>
               Upgrade plan in billing
-=======
-      <Card className="w-full border-2 border-destructive/20">
-        <CardHeader>
-          <div className="flex items-center gap-2 text-destructive">
-            <Lock className="h-5 w-5" />
-            <CardTitle>Funnel Limit Reached</CardTitle>
-          </div>
-          <CardDescription className="text-destructive/80">
-            {subscriptionPrice >= 50 
-              ? "You've reached the maximum number of funnels allowed."
-              : subscriptionPrice > 0 && subscriptionPrice < 50
-              ? "Your current plan allows up to 5 funnels. To add more, please upgrade your agency plan."
-              : "Your free plan allows up to 1 funnel. To add more, please upgrade your agency plan."}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="rounded-lg bg-destructive/10 p-4">
-            <p className="text-sm text-destructive">
-              Current funnels: {currentFunnelsCount}/{funnelLimit === Infinity ? '∞' : funnelLimit}
-            </p>
-            <p className="text-sm text-destructive mt-1">
-              Current plan: {subscriptionPrice === 0 ? 'Free' : `₹${subscriptionPrice}/month`}
-            </p>
-          </div>
-          <Button asChild className="w-full bg-destructive hover:bg-destructive/90">
-            <Link href={`/agency/${agencyId}/billing`}>
-              Upgrade Now
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </Link>
           </Button>
         </CardContent>
@@ -176,11 +120,7 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
     try {
       setError(null)
       if (!subAccountId) {
-<<<<<<< HEAD
         setError('Subaccount ID is required.')
-=======
-        setError('Subaccount ID is required')
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         return
       }
 
@@ -191,11 +131,7 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
       )
 
       if (!response) {
-<<<<<<< HEAD
         throw new Error('Failed to save funnel.')
-=======
-        throw new Error('Failed to save funnel')
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       }
 
       await seveActivityLogsNotification({
@@ -205,19 +141,13 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
       })
 
       toast({
-<<<<<<< HEAD
         title: mode === 'create' ? 'Funnel created' : 'Funnel updated',
         description: `${response.name} has been saved.`,
-=======
-        title: 'Success',
-        description: `${mode === 'create' ? 'Created' : 'Updated'} funnel details`,
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       })
 
       setClose()
       router.refresh()
     } catch (err) {
-<<<<<<< HEAD
       const message =
         err instanceof Error ? err.message : 'Failed to save funnel details.'
       setError(message)
@@ -225,19 +155,11 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
         variant: 'destructive',
         title: 'Save failed',
         description: message,
-=======
-      setError(err instanceof Error ? err.message : 'An unexpected error occurred')
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: err instanceof Error ? err.message : 'Failed to save funnel details',
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       })
     }
   }
 
   return (
-<<<<<<< HEAD
     <Card className="w-full">
       <CardHeader className="border-b border-border pb-4">
         <CardTitle>{mode === 'create' ? 'Create funnel' : 'Update funnel settings'}</CardTitle>
@@ -253,34 +175,15 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
                 role="alert"
                 className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
               >
-=======
-    <Card className="flex-1">
-      <CardHeader>
-        <CardTitle>{mode === 'create' ? 'Create' : 'Update'} Funnel Details</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
-          >
-            {error && (
-              <div className="text-destructive text-sm mb-4">
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 {error}
               </div>
             )}
             <FormField
-<<<<<<< HEAD
               disabled={isSubmitting}
-=======
-              disabled={isLoading}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-<<<<<<< HEAD
                   <FormLabel>Funnel name</FormLabel>
                   <FormControl>
                     <Input placeholder="Lead capture funnel" {...field} />
@@ -299,12 +202,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
                   <FormControl>
                     <Textarea
                       placeholder="Short overview of this funnel goal."
-=======
-                  <FormLabel>Funnel Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Name"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       {...field}
                     />
                   </FormControl>
@@ -313,7 +210,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
               )}
             />
             <FormField
-<<<<<<< HEAD
               disabled={isSubmitting}
               control={form.control}
               name="subDomainName"
@@ -322,47 +218,13 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
                   <FormLabel>Subdomain slug</FormLabel>
                   <FormControl>
                     <Input placeholder="client-offer" {...field} />
-=======
-              disabled={isLoading}
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Funnel Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Tell us a little bit more about this funnel."
-                      {...field}
-                    />
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
             <FormField
-<<<<<<< HEAD
               disabled={isSubmitting}
-=======
-              disabled={isLoading}
-              control={form.control}
-              name="subDomainName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Sub domain</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Sub domain for funnel"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              disabled={isLoading}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
               control={form.control}
               name="favicon"
               render={({ field }) => (
@@ -379,7 +241,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
                 </FormItem>
               )}
             />
-<<<<<<< HEAD
             <Button className="mt-2 w-fit" disabled={isSubmitting} type="submit">
               {isSubmitting ? (
                 <>
@@ -391,14 +252,6 @@ const FunnelForm: React.FC<CreateFunnelProps> = ({
               ) : (
                 'Save changes'
               )}
-=======
-            <Button
-              className="w-20 mt-4"
-              disabled={isLoading}
-              type="submit"
-            >
-              {form.formState.isSubmitting ? <Loading /> : mode === 'create' ? 'Create' : 'Update'}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </Button>
           </form>
         </Form>

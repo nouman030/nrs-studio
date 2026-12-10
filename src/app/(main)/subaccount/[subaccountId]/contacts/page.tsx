@@ -9,11 +9,7 @@ import React from 'react'
 import CraeteContactButton from './_components/create-contact-btn'
 
 type Props = {
-<<<<<<< HEAD
     params: Promise<{ subaccountId: string }>
-=======
-    params : {subaccountId : string}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 const ContactPage = async ({params}: Props) => {
@@ -43,7 +39,6 @@ const ContactPage = async ({params}: Props) => {
         },
       })) as SubAccountWithContacts
 
-<<<<<<< HEAD
       const allContacts = contacts?.Contact || []
       const formatTotal = (Tickets: Ticket[]) => {
         if (!Tickets || !Tickets.length) return '₹0.00'
@@ -131,65 +126,6 @@ const ContactPage = async ({params}: Props) => {
         </div>
       </div>
     </BlurPage>
-=======
-      const allContacts = contacts.Contact
-      const formatTotal = (Tickets : Ticket[]) =>{
-        if(!Tickets || !Tickets.length) return '₹0.00'
-        const amt = new Intl.NumberFormat(undefined, {
-            style: 'currency',
-            currency: 'INR',
-          })
-          const laneAmt = Tickets.reduce(
-            (sum, ticket) => sum + (Number(ticket?.value) || 0),
-            0
-          )
-      
-          return amt.format(laneAmt)
-      }
-    
-  return (
-  <BlurPage >
-     <h1 className="text-4xl p-4">Contacts</h1>
-     <CraeteContactButton subaccountId={pr.subaccountId} />
-     <Table>
-      <TableHeader>
-      <TableRow>
-            <TableHead className="w-[200px]">Name</TableHead>
-            <TableHead className="w-[300px]">Email</TableHead>
-            <TableHead className="w-[200px]">Active</TableHead>
-            <TableHead>Created Date</TableHead>
-            <TableHead className="text-right">Total Value</TableHead>
-          </TableRow>
-      </TableHeader>
-      <TableBody className="font-medium truncate">
-      {allContacts.map((contact) => (
-            <TableRow key={contact.id}>
-              <TableCell>
-                <Avatar>
-                  <AvatarImage alt="@shadcn" />
-                  <AvatarFallback className="bg-primary text-white">
-                    {contact.name.slice(0, 2).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-              </TableCell>
-              <TableCell>{contact.email}</TableCell>
-              <TableCell>
-                {formatTotal(contact.Ticket) === '₹0.00' ? (
-                  <Badge variant={'destructive'}>Inactive</Badge>
-                ) : (
-                  <Badge className="bg-emerald-700">Active</Badge>
-                )}
-              </TableCell>
-              <TableCell>{format(contact.createdAt, 'MM/dd/yyyy')}</TableCell>
-              <TableCell className="text-right">
-                {formatTotal(contact.Ticket)}
-              </TableCell>
-            </TableRow>
-          ))}
-      </TableBody>
-     </Table>
-  </BlurPage>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   )
 }
 

@@ -4,11 +4,7 @@ import ProSubaccountDashboard from "./_components/Advnace-Subaccount-Dashbord"
 import SubaccountDashboard from "./_components/subaccount-dashboard"
 
 type SubaccountProps = {
-<<<<<<< HEAD
   params: Promise<{ subaccountId: string }>
-=======
-  params: { subaccountId: string }
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 export default async function SubaccountPage({ params }: SubaccountProps) {

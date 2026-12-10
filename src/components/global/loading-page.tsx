@@ -1,5 +1,4 @@
 import React from 'react'
-<<<<<<< HEAD
 import { Skeleton } from '@/components/ui/skeleton'
 
 const LoadingPage = () => {
@@ -36,14 +35,6 @@ const LoadingPage = () => {
         <Skeleton className="h-12 w-full" />
         <Skeleton className="h-12 w-full" />
       </div>
-=======
-import Loading from './loading'
-
-const LoadingPage = () => {
-  return (
-    <div className="h-full w-full flex justify-center items-center">
-      <Loading></Loading>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </div>
   )
 }

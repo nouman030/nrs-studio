@@ -37,16 +37,10 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
   const { setOpen } = useModal()
   const router = useRouter()
 
-<<<<<<< HEAD
   const amt = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0,
-=======
-  const amt = new Intl.NumberFormat(undefined, {
-    style: 'currency',
-    currency: 'INR',
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   })
 
   const laneAmt = useMemo(() => {
@@ -56,12 +50,8 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
     )
   }, [tickets])
 
-<<<<<<< HEAD
   const dotColors = ['bg-primary', 'bg-accent', 'bg-emerald-600', 'bg-muted-foreground']
   const dotColorClass = dotColors[index % dotColors.length]
-=======
-  const randomColor = `#${Math.random().toString(16).slice(2, 8)}`
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
   const addNewTicket = (ticket: TicketWithTags[0]) => {
     setAllTickets([...allTickets, ticket])
@@ -120,7 +110,6 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
         >
           <AlertDialog>
             <DropdownMenu>
-<<<<<<< HEAD
               <div className="relative flex h-[620px] w-[310px] flex-shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card">
                 <div
                   {...provided.dragHandleProps}
@@ -147,31 +136,6 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </DropdownMenuTrigger>
-=======
-              <div className="bg-slate-200/30 dark:bg-background/20 h-[600px] w-[300px] px-4 relative rounded-lg overflow-visible flex-shrink-0">
-                <div
-                  {...provided.dragHandleProps}
-                  className="h-14 backdrop-blur-lg dark:bg-background/40 bg-slate-200/60 absolute top-0 left-0 right-0 z-10"
-                >
-                  <div className="h-full flex items-center p-4 justify-between cursor-grab border-b-[1px]">
-                    <div className="flex items-center w-full gap-2">
-                      <div
-                        className={cn('w-4 h-4 rounded-full')}
-                        style={{ background: randomColor }}
-                      />
-                      <span className="font-bold text-sm">
-                        {laneDetails.name}
-                      </span>
-                    </div>
-                    <div className="flex items-center flex-row">
-                      <Badge className="bg-white text-black">
-                        {amt.format(laneAmt)}
-                      </Badge>
-                      <DropdownMenuTrigger>
-                        <MoreVertical className="text-muted-foreground cursor-pointer" />
-                      </DropdownMenuTrigger>
-                    </div>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   </div>
                 </div>
 
@@ -181,19 +145,11 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
                   type="ticket"
                 >
                   {(provided) => (
-<<<<<<< HEAD
                     <div className="flex-1 overflow-y-auto px-3 py-3">
                       <div
                         {...provided.droppableProps}
                         ref={provided.innerRef}
                         className="min-h-[120px] space-y-3"
-=======
-                    <div className="max-h-[700px]  pt-12">
-                      <div
-                        {...provided.droppableProps}
-                        ref={provided.innerRef}
-                        className="mt-2"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       >
                         {tickets.map((ticket, index) => (
                           <PipelineTicket
@@ -211,19 +167,11 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
                   )}
                 </Droppable>
 
-<<<<<<< HEAD
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>Lane Options</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <AlertDialogTrigger asChild>
                     <DropdownMenuItem className="flex items-center gap-2 text-destructive focus:text-destructive">
-=======
-                <DropdownMenuContent>
-                  <DropdownMenuLabel>Options</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <AlertDialogTrigger>
-                    <DropdownMenuItem className="flex items-center gap-2">
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Trash size={15} />
                       Delete
                     </DropdownMenuItem>
@@ -248,19 +196,11 @@ const PipelineLane: React.FC<PipelaneLaneProps> = ({
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>
-<<<<<<< HEAD
                     Delete lane "{laneDetails.name}"?
                   </AlertDialogTitle>
                   <AlertDialogDescription>
                     This action cannot be undone. This will permanently delete the lane
                     and all tickets inside it.
-=======
-                    Are you absolutely sure?
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
-                    This action cannot be undone. This will permanently delete
-                    your account and remove your data from our servers.
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter className="flex items-center">

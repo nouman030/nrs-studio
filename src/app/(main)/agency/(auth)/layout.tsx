@@ -1,5 +1,4 @@
 import React from 'react'
-<<<<<<< HEAD
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -83,19 +82,8 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
           </Link>
         </div>
       </main>
-=======
-
-const layout = ({children}:{children:React.ReactNode}) => {
-  return (
-    <div className='h-full flex items-center justify-center'>
-     {children}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </div>
   )
 }
 
-<<<<<<< HEAD
 export default AuthLayout
-=======
-export default layout
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150

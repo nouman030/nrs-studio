@@ -81,11 +81,7 @@ const Checkout = (props: Props) => {
             open: true,
             className: 'z-[100000]',
             variant: 'destructive',
-<<<<<<< HEAD
             title: 'Payment setup error',
-=======
-            title: 'Oppse!',
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             //@ts-ignore
             description: error.message,
           })

@@ -161,7 +161,6 @@ const PipelineView = ({
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-<<<<<<< HEAD
       <div className="mx-auto max-w-[1600px] space-y-6 p-4 sm:p-6 lg:p-8 use-automation-zoom-in">
         <div className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -173,19 +172,6 @@ const PipelineView = ({
           </Button>
         </div>
 
-=======
-      <div className="bg-white/60 dark:bg-background/60 rounded-xl p-4 use-automation-zoom-in">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl">{pipelineDetails?.name}</h1>
-          <Button
-            className="flex items-center gap-4"
-            onClick={handleAddLane}
-          >
-            <Plus size={15} />
-            Create Lane
-          </Button>
-        </div>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         <Droppable
           droppableId="lanes"
           type="lane"
@@ -193,11 +179,7 @@ const PipelineView = ({
         >
           {(provided) => (
             <div
-<<<<<<< HEAD
               className="flex items-start gap-4 overflow-x-auto pb-4"
-=======
-              className="flex items-center  overflow-auto mt-4"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
               {...provided.droppableProps}
               ref={provided.innerRef}
             >
@@ -217,7 +199,6 @@ const PipelineView = ({
             </div>
           )}
         </Droppable>
-<<<<<<< HEAD
 
         {allLanes.length === 0 && (
           <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border bg-card py-16 text-center">
@@ -229,16 +210,6 @@ const PipelineView = ({
               <p className="text-xs text-muted-foreground">
                 Create stages like New Lead, Discovery, and Closed to track active client deals.
               </p>
-=======
-        {allLanes.length == 0 && (
-          <div className="flex items-center justify-center w-full flex-col">
-            <div className="opacity-100">
-              <Flag
-                width="100%"
-                height="100%"
-                className="text-muted-foreground"
-              />
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </div>
           </div>
         )}

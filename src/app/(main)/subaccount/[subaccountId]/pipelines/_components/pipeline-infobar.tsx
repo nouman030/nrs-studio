@@ -59,18 +59,10 @@ function PipelineInfobar({pipelineId, subAccountId, pipelines}: Props) {
                                         <div
                                             key={pipeline.id}
                                             className={cn(
-<<<<<<< HEAD
                                                 "relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2.5 py-2 text-sm outline-none transition-colors hover:bg-muted",
                                                 value === pipeline.id
                                                     ? "bg-primary font-medium text-primary-foreground hover:bg-primary"
                                                     : "text-foreground"
-=======
-                                                "relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected='true']:bg-primary data-[selected=true]:text-accent-white data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-                                                {
-                                                    "bg-primary text-accent-white": value === pipeline.id,
-                                                    "text-gray-900 dark:text-gray-100": value !== pipeline.id
-                                                }
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                                             )}
                                             onClick={() => {
                                                 setValue(pipeline.id)

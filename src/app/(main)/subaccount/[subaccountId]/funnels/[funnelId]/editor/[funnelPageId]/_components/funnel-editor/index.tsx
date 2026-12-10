@@ -67,18 +67,11 @@ const FunnelEditor = ({ funnelPageId, liveMode }: Props) => {
         <Button
           variant={'ghost'}
           size={'icon'}
-<<<<<<< HEAD
           className="fixed top-4 left-4 z-[100] h-9 w-9 rounded-full border border-border bg-card text-foreground shadow-sm hover:bg-muted"
           onClick={handleUnpreview}
           aria-label="Exit preview mode"
         >
           <EyeOff className="h-4 w-4" />
-=======
-          className="w-8 h-8 bg-slate-600/90 hover:bg-slate-600 p-[2px] fixed top-4 left-4 z-[100] rounded-full shadow-md transition-all"
-          onClick={handleUnpreview}
-        >
-          <EyeOff className="w-4 h-4 text-white" />
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         </Button>
       )}
       {Array.isArray(state.editor.elements) &&

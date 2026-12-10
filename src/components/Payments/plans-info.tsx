@@ -8,11 +8,7 @@ import { Check, Shield, Users, Zap, Clock, Award, CreditCard, GitBranch, Buildin
 import { Badge } from "@/components/ui/badge"
 import { toast } from "@/hooks/use-toast"
 import Loading from "@/components/global/loading"
-<<<<<<< HEAD
 import { Layers } from "lucide-react"
-=======
-import { Funnel } from "recharts"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
 declare global {
     interface Window {
@@ -143,15 +139,9 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
             const options = {
                 key,
                 subscription_id: subscriptionId,
-<<<<<<< HEAD
                 name: "NRS Studio",
                 description: "Agency Subscription",
                 theme: { color: "#1E3A8A" },
-=======
-                name: "Agency Platform",
-                description: "Subscription Payment",
-                theme: { color: "#6366F1" },
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 handler: async (response: any) => {
                     const paymentId = response.razorpay_payment_id
 
@@ -246,27 +236,15 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
     const getPlanFeatures = (planName: string) => {
         if (planName === "Free") {
             return [
-<<<<<<< HEAD
                 { icon: <LayoutDashboard className="h-4 w-4 text-primary" />, text: "Agency Overview Ledger" },
                 { icon: <Users className="h-4 w-4 text-primary" />, text: "Up to 2 Team Members" },
                 { icon: <Building2 className="h-4 w-4 text-primary" />, text: "3 Sub Accounts" },
                 { icon: <GitBranch className="h-4 w-4 text-primary" />, text: "Unlimited Pipelines" },
-=======
-                { icon: <LayoutDashboard className="h-4 w-4 text-primary" />, text: "Basic Agency Dashboard" },
-                { icon: <Users className="h-4 w-4 text-primary" />, text: "Up to 5 Team Members" },
-                { icon: <Funnel className="h-4 w-4 text-primary" dataKey="funnel" />, text: "1 Free Funnel" },
-                { icon: <Building2 className="h-4 w-4 text-primary" />, text: "3 Free Sub Accounts" },
-                { icon: <GitBranch className="h-4 w-4 text-primary" />, text: "Free Unlimited Pipelines" },
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             ]
         } else if (planName === "Basic") {
             return [
                 { icon: <LayoutDashboard className="h-4 w-4 text-primary" />, text: "Advanced Agency Dashboard" },
-<<<<<<< HEAD
                 { icon: <Layers className="h-4 w-4 text-primary" />, text: "5 Funnels" },
-=======
-                { icon: <Funnel className="h-4 w-4 text-primary" dataKey="funnel" />, text: "5 Funnels" },
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 { icon: <Building2 className="h-4 w-4 text-primary" />, text: "10 Sub Accounts" },
                 { icon: <CreditCard className="h-4 w-4 text-primary" />, text: "Automated Billing" },
                 { icon: <Users className="h-4 w-4 text-primary" />, text: "Up to 10 Team Members" },
@@ -276,11 +254,7 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                 { icon: <LayoutDashboard className="h-4 w-4 text-primary" />, text: "Advanced Agency Dashboard" },
                 { icon: <Users className="h-4 w-4 text-primary" />, text: "Unlimited Team Members" },
                 { icon: <Building2 className="h-4 w-4 text-primary" />, text: "Unlimited Sub Accounts" },
-<<<<<<< HEAD
                 { icon: <Layers className="h-4 w-4 text-primary" />, text: "Unlimited Funnels" },
-=======
-                { icon: <Funnel className="h-4 w-4 text-primary" dataKey="funnel" />, text: "Unlimited Funnels" },
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 { icon: <CreditCard className="h-4 w-4 text-primary" />, text: "Automated Billing" },
                 { icon: <GitBranch className="h-4 w-4 text-primary" />, text: "Unlimited Pipelines" },
             ]
@@ -297,7 +271,6 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
     }
 
     return (
-<<<<<<< HEAD
         <div className="mx-auto max-w-6xl space-y-8">
             {/* Load Razorpay script */}
             <Script src="https://checkout.razorpay.com/v1/checkout.js" onLoad={handleRazorpayLoad} strategy="lazyOnload" />
@@ -340,57 +313,6 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                     </div>
                     <CardFooter className="border-t border-border pt-4">
                         <Button className="w-full" variant="outline" disabled>
-=======
-        <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            {/* Load Razorpay script */}
-            <Script src="https://checkout.razorpay.com/v1/checkout.js" onLoad={handleRazorpayLoad} strategy="lazyOnload" />
-
-            <div className="text-center mb-8 pt-6">
-                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl mb-3">Choose Your Subscription Plan</h1>
-                <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
-                    Select the plan that best fits your agency's needs. All plans include our core features with different levels
-                    of access and support.
-                </p>
-            </div>
-
-            <div className="px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pb-8">
-                {/* Free Plan Card */}
-                <Card className="flex flex-col min-h-[480px] sm:min-h-[520px] overflow-hidden transition-all duration-300 hover:shadow-lg dark:bg-slate-800/50 backdrop-blur-sm border-slate-700">
-                    <CardHeader className="relative flex-none pb-4">
-                        <div className="flex justify-between items-center">
-                            <CardTitle className="text-lg sm:text-xl bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">Free</CardTitle>
-                            <Badge variant="secondary" className="ml-2 dark:bg-slate-700 text-xs sm:text-sm">
-                                Current Plan
-                            </Badge>
-                        </div>
-                        <CardDescription className="pt-1 text-slate-500 dark:text-slate-400 text-sm">
-                            Perfect for getting started
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4 flex-grow">
-                        <div className="flex items-baseline">
-                            <span className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">₹0</span>
-                            <span className="text-muted-foreground ml-1 text-xs sm:text-sm">/ month</span>
-                        </div>
-
-                        <div className="space-y-2">
-                            {getPlanFeatures("Free").map((feature, index) => (
-                                <div key={index} className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
-                                    <div className="p-1 rounded-full bg-primary/10 dark:bg-primary/20">
-                                        {feature.icon}
-                                    </div>
-                                    <span className="text-xs sm:text-sm">{feature.text}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </CardContent>
-                    <CardFooter className="flex-none pt-4">
-                        <Button
-                            className="w-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm"
-                            variant="outline"
-                            disabled
-                        >
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                             Current Plan
                         </Button>
                     </CardFooter>
@@ -402,7 +324,6 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                     const features = getPlanFeatures(plan.item.name)
 
                     return (
-<<<<<<< HEAD
                         <Card
                             key={plan.id}
                             className={`flex flex-col justify-between bg-background ${
@@ -452,80 +373,16 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                                 <Button
                                     onClick={() => subscribe(plan.id)}
                                     className="w-full"
-=======
-                        <Card 
-                            key={plan.id} 
-                            className={`flex flex-col min-h-[480px] sm:min-h-[520px] overflow-hidden transition-all duration-300 hover:shadow-xl dark:bg-slate-800/50 backdrop-blur-sm border-slate-700
-                                ${isPopular ? "lg:-mt-2 lg:mb-2 border-primary shadow-lg lg:scale-[1.02] z-10" : ""}`}
-                        >
-                            {isPopular && (
-                                <div className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground text-center py-1.5 text-xs sm:text-sm font-medium">
-                                    MOST POPULAR
-                                </div>
-                            )}
-                            <CardHeader className="relative flex-none pb-4">
-                                <div className="flex justify-between items-center">
-                                    <CardTitle className="text-lg sm:text-xl bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                                        {plan.item.name}
-                                    </CardTitle>
-                                    {isPopular && (
-                                        <Badge variant="outline" className="ml-2 border-primary text-xs sm:text-sm">
-                                            Recommended
-                                        </Badge>
-                                    )}
-                                </div>
-                                <CardDescription className="pt-1 text-slate-500 dark:text-slate-400 text-sm">
-                                    Perfect for {plan.item.name === "Basic" ? "small agencies" : "growing agencies"}
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent className="space-y-4 flex-grow">
-                                <div className="flex items-baseline">
-                                    <span className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                                        ₹{plan.item.amount / 100}
-                                    </span>
-                                    <span className="text-muted-foreground ml-1 text-xs sm:text-sm">/ {plan.period}</span>
-                                </div>
-
-                                <p className="text-xs text-muted-foreground">
-                                    Billed every {plan.interval} {plan.period}(s)
-                                </p>
-
-                                <div className="space-y-2">
-                                    {features.map((feature, index) => (
-                                        <div key={index} className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
-                                            <div className="p-1 rounded-full bg-primary/10 dark:bg-primary/20">
-                                                {feature.icon}
-                                            </div>
-                                            <span className="text-xs sm:text-sm">{feature.text}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </CardContent>
-                            <CardFooter className="flex-none pt-4">
-                                <Button
-                                    onClick={() => subscribe(plan.id)}
-                                    className={`w-full relative transition-all duration-300 text-sm
-                                        ${isPopular ? "bg-primary hover:bg-primary/90" : "bg-primary/10 hover:bg-primary/20"}`}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                                     variant={isPopular ? "default" : "outline"}
                                     disabled={loading === plan.id || isProcessing}
                                 >
                                     {loading === plan.id ? (
-<<<<<<< HEAD
                                         <div className="flex items-center justify-center gap-2">
                                             <Loading />
                                             <span>Processing...</span>
                                         </div>
                                     ) : (
                                         "Subscribe now"
-=======
-                                        <div className="flex items-center justify-center">
-                                            <Loading />
-                                            <span className="ml-2 text-sm">Processing...</span>
-                                        </div>
-                                    ) : (
-                                        "Subscribe Now"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                                     )}
                                 </Button>
                             </CardFooter>
@@ -535,7 +392,6 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
             </div>
 
             {message && (
-<<<<<<< HEAD
                 <div className="mx-auto max-w-xl rounded-md border border-border bg-background p-3 text-center text-sm text-foreground">
                     {message}
                 </div>
@@ -545,19 +401,6 @@ export default function RazorpaySubscription({ agencyId, customerId }: Props) {
                 Plan limits update automatically once Razorpay confirms the mandate. Billing inquiries are handled via{" "}
                 <span className="font-medium text-foreground">NRS Studio billing support</span>.
             </p>
-=======
-                <div className="max-w-xl mx-auto mt-4">
-                    <div className="p-3 bg-blue-50 border border-blue-200 text-blue-700 rounded-md text-sm">{message}</div>
-                </div>
-            )}
-
-            <div className="mt-6 text-center text-sm text-muted-foreground pb-6">
-                <p>
-                    Need help choosing the right plan? Contact our sales team at{" "}
-                    <span className="font-medium">support@agency.com</span>
-                </p>
-            </div>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         </div>
     )
 }

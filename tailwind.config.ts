@@ -9,16 +9,11 @@ export default withUt({
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
-<<<<<<< HEAD
     './node_modules/@tremor/**/*.{js,ts,jsx,tsx}',
-=======
-    './node_modules/@tremor/**/*.{js,ts,jsx,tsx}', // Tremor module
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   ],
   theme: {
     container: {
       center: true,
-<<<<<<< HEAD
       padding: '1.5rem',
       screens: {
         '2xl': '1360px',
@@ -32,21 +27,12 @@ export default withUt({
       transitionTimingFunction: {
         atelier: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
-=======
-      padding: '2rem',
-      screens: {
-        '2xl': '1400px',
-      },
-    },
-    extend: {
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
       colors: {
         tremor: {
           brand: {
             faint: colors.blue[50],
             muted: colors.blue[200],
             subtle: colors.blue[400],
-<<<<<<< HEAD
             DEFAULT: colors.blue[700],
             emphasis: colors.blue[900],
             inverted: colors.white,
@@ -68,35 +54,11 @@ export default withUt({
             DEFAULT: '#5C554C',
             emphasis: '#292524',
             strong: '#1A1715',
-=======
-            DEFAULT: colors.blue[500],
-            emphasis: colors.blue[700],
-            inverted: colors.white,
-          },
-          background: {
-            muted: colors.gray[50],
-            subtle: colors.gray[100],
-            DEFAULT: colors.white,
-            emphasis: colors.gray[700],
-          },
-          border: {
-            DEFAULT: colors.gray[200],
-          },
-          ring: {
-            DEFAULT: colors.gray[200],
-          },
-          content: {
-            subtle: colors.gray[400],
-            DEFAULT: colors.gray[500],
-            emphasis: colors.gray[700],
-            strong: colors.gray[900],
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             inverted: colors.white,
           },
         },
         'dark-tremor': {
           brand: {
-<<<<<<< HEAD
             faint: '#172554',
             muted: '#1E3A8A',
             subtle: '#3B82F6',
@@ -124,54 +86,6 @@ export default withUt({
             inverted: '#121110',
           },
         },
-=======
-            faint: '#0B1229',
-            muted: colors.blue[950],
-            subtle: colors.blue[800],
-            DEFAULT: colors.blue[500],
-            emphasis: colors.blue[400],
-            inverted: colors.blue[950],
-          },
-          background: {
-            muted: '#131A2B',
-            subtle: colors.gray[800],
-            DEFAULT: colors.gray[900],
-            emphasis: colors.gray[300],
-          },
-          border: {
-            DEFAULT: colors.gray[700],
-          },
-          ring: {
-            DEFAULT: colors.gray[800],
-          },
-          content: {
-            subtle: colors.gray[600],
-            DEFAULT: colors.gray[500],
-            emphasis: colors.gray[200],
-            strong: colors.gray[50],
-            inverted: colors.gray[950],
-          },
-        },
-        boxShadow: {
-          // light
-          'tremor-input': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-          'tremor-card':
-            '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
-          'tremor-dropdown':
-            '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-          // dark
-          'dark-tremor-input': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-          'dark-tremor-card':
-            '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
-          'dark-tremor-dropdown':
-            '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-        },
-        borderRadius: {
-          'tremor-small': '0.375rem',
-          'tremor-default': '0.5rem',
-          'tremor-full': '9999px',
-        },
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -197,7 +111,6 @@ export default withUt({
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
         },
-<<<<<<< HEAD
         brass: {
           DEFAULT: 'hsl(var(--brass))',
           foreground: 'hsl(var(--brass-foreground))',
@@ -206,8 +119,6 @@ export default withUt({
           DEFAULT: 'hsl(var(--success))',
           foreground: 'hsl(var(--success-foreground))',
         },
-=======
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         popover: {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
@@ -217,7 +128,6 @@ export default withUt({
           foreground: 'hsl(var(--card-foreground))',
         },
       },
-<<<<<<< HEAD
       boxShadow: {
         'tremor-input': '0 1px 2px 0 rgb(26 23 21 / 0.05)',
         'tremor-card': '0 1px 3px 0 rgb(26 23 21 / 0.06), 0 1px 2px -1px rgb(26 23 21 / 0.04)',
@@ -232,9 +142,6 @@ export default withUt({
         'tremor-small': '0.375rem',
         'tremor-default': '0.5rem',
         'tremor-full': '9999px',
-=======
-      borderRadius: {
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
@@ -249,7 +156,6 @@ export default withUt({
           to: { height: '0' },
         },
         'automation-zoom-in': {
-<<<<<<< HEAD
           '0%': { opacity: '0', transform: 'translateY(8px) scale(0.985)' },
           '100%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
         },
@@ -292,47 +198,3 @@ export default withUt({
   ],
   plugins: [animate],
 })
-=======
-          '0%': { transform: 'translateY(-30px) scale(0.2)' },
-          '100%': { transform: 'transform: translateY(0px) scale(1)' },
-        },
-      },
-      animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
-        'automation-zoom-in': 'automation-zoom-in 0.5s',
-      },
-    },
-    safelist: [
-      {
-        pattern:
-          /^(bg-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
-        variants: ['hover', 'ui-selected'],
-      },
-      {
-        pattern:
-          /^(text-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
-        variants: ['hover', 'ui-selected'],
-      },
-      {
-        pattern:
-          /^(border-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
-        variants: ['hover', 'ui-selected'],
-      },
-      {
-        pattern:
-          /^(ring-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
-      },
-      {
-        pattern:
-          /^(stroke-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
-      },
-      {
-        pattern:
-          /^(fill-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
-      },
-    ],
-  },
-  plugins: [animate],
-})
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150

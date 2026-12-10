@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 import { Metadata } from 'next'
 
-<<<<<<< HEAD
 export async function generateMetadata({
   params,
 }: {
@@ -15,15 +14,6 @@ export async function generateMetadata({
   const pr = await params
   const domainData = await getDomainContent(pr.domain.slice(0, -1))
 
-=======
-export async function generateMetadata({ 
-  params 
-}: { 
-  params: { domain: string; path: string } 
-}): Promise<Metadata> {
-  const domainData = await getDomainContent(params.domain.slice(0, -1))
-  
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   if (!domainData) {
     return {
       title: 'Not Found',
@@ -31,19 +21,11 @@ export async function generateMetadata({
   }
 
   const pageData = domainData.FunnelPages.find(
-<<<<<<< HEAD
     (page) => page.pathName === pr.path
   )
 
   return {
     title: pageData ? `${domainData.name} | ${pageData.name}` : domainData.name,
-=======
-    (page) => page.pathName === params.path
-  )
-
-  return {
-    title: pageData ? `${domainData.name} - ${pageData.name}` : domainData.name,
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     icons: {
       icon: domainData.favicon || '/favicon.ico',
     },
@@ -53,11 +35,7 @@ export async function generateMetadata({
 const Page = async ({
   params,
 }: {
-<<<<<<< HEAD
   params: Promise<{ domain: string; path: string }>
-=======
-  params: { domain: string; path: string }
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }) => {
   const pr = await params
   const domainData = await getDomainContent(pr.domain.slice(0, -1))

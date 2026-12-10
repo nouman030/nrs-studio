@@ -1,8 +1,5 @@
 'use client'
-<<<<<<< HEAD
 
-=======
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 import {
   getSubAccountTeamMembers,
   seveActivityLogsNotification,
@@ -18,18 +15,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { toast } from '@/hooks/use-toast'
-<<<<<<< HEAD
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
 import {
   Form,
   FormControl,
-=======
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
-import {
-  Form,
-  FormControl,
-  FormDescription,
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   FormField,
   FormItem,
   FormLabel,
@@ -40,13 +29,7 @@ import { Textarea } from '../ui/textarea'
 import {
   Select,
   SelectContent,
-<<<<<<< HEAD
   SelectItem,
-=======
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
@@ -84,14 +67,9 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
   const [assignedTo, setAssignedTo] = useState(
     defaultData.ticket?.Assigned?.id || ''
   )
-<<<<<<< HEAD
 
   const form = useForm<z.infer<typeof TicketFormSchema>>({
     mode: 'onBlur',
-=======
-  const form = useForm<z.infer<typeof TicketFormSchema>>({
-    mode: 'onChange',
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     resolver: zodResolver(TicketFormSchema),
     defaultValues: {
       name: defaultData.ticket?.name || '',
@@ -99,12 +77,8 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
       value: String(defaultData.ticket?.value || 0),
     },
   })
-<<<<<<< HEAD
 
   const isSubmitting = form.formState.isSubmitting
-=======
-  const isLoading = form.formState.isLoading
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
   useEffect(() => {
     if (subaccountId) {
@@ -120,7 +94,6 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
     if (defaultData.ticket) {
       form.reset({
         name: defaultData.ticket.name || '',
-<<<<<<< HEAD
         description: defaultData.ticket.description || '',
         value: String(defaultData.ticket.value || 0),
       })
@@ -131,28 +104,12 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
       const fetchData = async () => {
         const response = await searchContacts(
           defaultData.ticket?.Customer?.name || ''
-=======
-        description: defaultData.ticket?.description || '',
-        value: String(defaultData.ticket?.value || 0),
-      })
-      if (defaultData.ticket.customerId)
-        setContact(defaultData.ticket.customerId)
-
-      const fetchData = async () => {
-        const response = await searchContacts(
-          //@ts-ignore
-          defaultData.ticket?.Customer?.name
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         )
         setContactList(response)
       }
       fetchData()
     }
-<<<<<<< HEAD
   }, [defaultData, form])
-=======
-  }, [defaultData])
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
   const onSubmit = async (values: z.infer<typeof TicketFormSchema>) => {
     if (!laneId) return
@@ -175,7 +132,6 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
       })
 
       toast({
-<<<<<<< HEAD
         title: 'Ticket saved',
         description: `${response?.name || values.name} updated in pipeline.`,
       })
@@ -189,26 +145,10 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
         description: 'Could not save ticket details.',
       })
     }
-=======
-        title: 'Success',
-        description: 'Saved  details',
-      })
-      if (response) getNewTicket(response)
-      router.refresh()
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Oppse!',
-        description: 'Could not save pipeline details',
-      })
-    }
-    setClose()
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   }
 
   return (
     <Card className="w-full">
-<<<<<<< HEAD
       <CardHeader className="border-b border-border pb-4">
         <CardTitle>Ticket details</CardTitle>
         <CardDescription>
@@ -220,24 +160,10 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
             <FormField
               disabled={isSubmitting}
-=======
-      <CardHeader>
-        <CardTitle>Ticket Details</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
-          >
-            <FormField
-              disabled={isLoading}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-<<<<<<< HEAD
                   <FormLabel>Ticket name</FormLabel>
                   <FormControl>
                     <Input placeholder="Monthly retainer proposal" {...field} />
@@ -274,12 +200,6 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
                       placeholder="45000"
                       inputMode="numeric"
                       className="tabular-data"
-=======
-                  <FormLabel>Ticket Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Name"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       {...field}
                     />
                   </FormControl>
@@ -287,7 +207,6 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
                 </FormItem>
               )}
             />
-<<<<<<< HEAD
 
             <div className="space-y-2">
               <p className="text-sm font-medium">Tags</p>
@@ -403,151 +322,6 @@ const TicketForm = ({ getNewTicket, laneId, subaccountId }: Props) => {
               ) : (
                 'Save ticket'
               )}
-=======
-            <FormField
-              disabled={isLoading}
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Description"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              disabled={isLoading}
-              control={form.control}
-              name="value"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Ticket Value</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Value"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <h3>Add tags</h3>
-            <TagCreator
-              subAccountId={subaccountId}
-              getSelectedTags={setTags}
-              defaultTags={defaultData.ticket?.Tags || []}
-            />
-            <FormLabel>Assigned To Team Member</FormLabel>
-            <Select
-              onValueChange={setAssignedTo}
-              defaultValue={assignedTo}
-            >
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={
-                    <div className="flex items-center gap-2">
-                      <Avatar className="w-8 h-8">
-                        <AvatarImage alt="contact" />
-                        <AvatarFallback className="bg-primary text-sm text-white">
-                          <User2 size={14} />
-                        </AvatarFallback>
-                      </Avatar>
-
-                      <span className="text-sm text-muted-foreground">
-                        Not Assigned
-                      </span>
-                    </div>
-                  }
-                />
-              </SelectTrigger>
-              <SelectContent>
-                {allTeamMembers.map((teamMember) => (
-                  <SelectItem
-                    key={teamMember.id}
-                    value={teamMember.id}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Avatar className="w-8 h-8">
-                        <AvatarImage
-                          alt="contact"
-                          src={teamMember.avatarUrl}
-                        />
-                        <AvatarFallback className="bg-primary text-sm text-white">
-                          <User2 size={14} />
-                        </AvatarFallback>
-                      </Avatar>
-
-                      <span className="text-sm text-muted-foreground">
-                        {teamMember.name}
-                      </span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FormLabel>Customer</FormLabel>
-            <Popover>
-      <PopoverTrigger asChild className="w-full">
-        <Button variant="outline" role="combobox" className="justify-between">
-          {contact ? contactList.find((c) => c.id === contact)?.name : "Select Customer..."}
-          <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-[400px] p-0">
-        <Command>
-          <CommandInput
-            placeholder="Search..."
-            className="h-9"
-            value={search}
-            onChangeCapture={async (value) => {
-              //@ts-ignore
-              setSearch(value.target.value)
-              if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
-              saveTimerRef.current = setTimeout(async () => {
-                const response = await searchContacts(
-                  //@ts-ignore
-                  value.target.value,
-                )
-                setContactList(response)
-                setSearch("")
-              }, 1000)
-            }}
-          />
-          <CommandList>
-            <CommandEmpty>No Customer found.</CommandEmpty>
-            <CommandGroup>
-              {contactList &&
-                contactList.map((c) => (
-                  <CommandItem
-                    key={c.id}
-                    value={c.id}
-                    onSelect={(currentValue) => {
-                      setContact(currentValue === contact ? "" : currentValue)
-                    }}
-                  >
-                    {c.name}
-                    <CheckIcon className={cn("ml-auto h-4 w-4", contact === c.id ? "opacity-100" : "opacity-0")} />
-                  </CommandItem>
-                ))}
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
-            <Button
-              className="w-20 mt-4"
-              disabled={isLoading}
-              type="submit"
-            >
-              {form.formState.isSubmitting ? <Loading /> : 'Save'}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
             </Button>
           </form>
         </Form>

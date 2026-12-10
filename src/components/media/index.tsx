@@ -15,7 +15,6 @@ import { FolderSearch } from 'lucide-react'
 type Props = {
   data: getMediaFiles
   subaccountId: string
-<<<<<<< HEAD
   compact?: boolean
 }
 
@@ -71,33 +70,11 @@ const MediaComponent = ({ data, subaccountId, compact = false }: Props) => {
                 <CommandItem
                   key={file.id}
                   className="h-auto w-full p-0 !bg-transparent !font-normal !text-foreground data-[selected=true]:!bg-transparent"
-=======
-}
-
-const MediaComponent = ({ data, subaccountId }: Props) => {
-  return (
-    <div className="flex flex-col gap-4 h-full w-full">
-      <div className="flex justify-between items-center">
-        <h1 className="text-4xl">Media Bucket</h1>
-        <MediaUploadButton subaccountId={subaccountId} />
-      </div>
-      <Command className="bg-transparent">
-        <CommandInput placeholder="Search for file name..." />
-        <CommandList className="pb-40 max-h-full ">
-          <CommandEmpty>No Media Files</CommandEmpty>
-          <CommandGroup heading="Media Files">
-            <div className="flex flex-wrap gap-4 pt-4">
-              {data?.Media.map((file) => (
-                <CommandItem
-                  key={file.id}
-                  className="p-0 max-w-[300px] w-full rounded-lg !bg-transparent !font-medium !text-white"
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 >
                   <MediaCard file={file} />
                 </CommandItem>
               ))}
               {!data?.Media.length && (
-<<<<<<< HEAD
                 <div className="col-span-full flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border py-16 text-center">
                   <div className="flex h-12 w-12 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
                     <FolderSearch className="h-5 w-5" />
@@ -108,16 +85,6 @@ const MediaComponent = ({ data, subaccountId }: Props) => {
                       Upload images to insert them across funnel pages and sections.
                     </p>
                   </div>
-=======
-                <div className="flex items-center justify-center w-full flex-col">
-                  <FolderSearch
-                    size={200}
-                    className="dark:text-muted text-slate-300"
-                  />
-                  <p className="text-muted-foreground ">
-                    Empty! no files to show.
-                  </p>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                 </div>
               )}
             </div>

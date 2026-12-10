@@ -7,14 +7,9 @@ import FunnelEditorNavigation from '../(main)/subaccount/[subaccountId]/funnels/
 import FunnelEditor from '../(main)/subaccount/[subaccountId]/funnels/[funnelId]/editor/[funnelPageId]/_components/funnel-editor'
 import { Metadata } from 'next'
 
-<<<<<<< HEAD
 export async function generateMetadata({ params }: { params: Promise<{ domain: string }> }): Promise<Metadata> {
   const pr = await params
   const domainData = await getDomainContent(pr.domain.slice(0, -1))
-=======
-export async function generateMetadata({ params }: { params: { domain: string } }): Promise<Metadata> {
-  const domainData = await getDomainContent(params.domain.slice(0, -1))
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   
   if (!domainData) {
     return {
@@ -32,11 +27,7 @@ export async function generateMetadata({ params }: { params: { domain: string } 
   }
 }
 
-<<<<<<< HEAD
 const Page = async ({ params }: { params: Promise<{ domain: string }> }) => {
-=======
-const Page = async ({ params }: { params: { domain: string } }) => {
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 
   const pr = await params
   const domainData = await getDomainContent(pr.domain.slice(0, -1))

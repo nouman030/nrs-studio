@@ -1,39 +1,22 @@
 import AgencyDetails from '@/components/forms/agency-details'
-<<<<<<< HEAD
 import { ModeToggle } from '@/components/global/mode-toggle'
 import { getAuthUserDetails, verifyAndAcceptInvitation } from '@/lib/queries'
 import { currentUser } from '@clerk/nextjs/server'
 import { Plan } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
-=======
-import { getAuthUserDetails, verifyAndAcceptInvitation } from '@/lib/queries'
-import { currentUser } from '@clerk/nextjs/server'
-import { Plan } from '@prisma/client'
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 import { redirect } from 'next/navigation'
 import React from 'react'
 
 const Page = async ({
   searchParams,
 }: {
-<<<<<<< HEAD
   searchParams: Promise<{ plan?: Plan; state?: string; code?: string }>
 }) => {
   const agencyId = await verifyAndAcceptInvitation()
   const pr = await searchParams
   const user = await getAuthUserDetails()
 
-=======
-  searchParams: { plan: Plan; state: string; code: string }
-}) => {
-  const agencyId = await verifyAndAcceptInvitation()
-  
-
-  //get the users details
-  const pr = await searchParams;
-  const user = await getAuthUserDetails()
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
   if (agencyId) {
     if (user?.role === 'SUBACCOUNT_GUEST' || user?.role === 'SUBACCOUNT_USER') {
       return redirect('/subaccount')
@@ -41,7 +24,6 @@ const Page = async ({
       if (pr.plan) {
         return redirect(`/agency/${agencyId}/billing?plan=${pr.plan}`)
       }
-<<<<<<< HEAD
       if (pr.state) {
         const statePath = pr.state.split('___')[0]
         const stateAgencyId = pr.state.split('___')[1]
@@ -51,22 +33,10 @@ const Page = async ({
         )
       }
       return redirect(`/agency/${agencyId}`)
-=======
-      const state = await pr.state
-      if (state) {
-        const statePath = state.split('___')[0]
-        const stateAgencyId = state.split('___')[1]
-        if (!stateAgencyId) return <div>Not authorized</div>
-        return redirect(
-          `/agency/${stateAgencyId}/${statePath}?code=${searchParams.code}`
-        )
-      } else return redirect(`/agency/${agencyId}`)
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     } else {
       return <div>Not authorized</div>
     }
   }
-<<<<<<< HEAD
 
   const authUser = await currentUser()
 
@@ -96,17 +66,6 @@ const Page = async ({
           data={{ companyEmail: authUser?.emailAddresses[0]?.emailAddress }}
         />
       </main>
-=======
-  const authUser = await currentUser()
-  return (
-    <div className="flex justify-center items-center mt-4">
-      <div className="max-w-[850px] border-[1px] p-4 rounded-xl">
-        <h1 className="text-4xl"> Create An Agency</h1>
-        <AgencyDetails
-          data={{ companyEmail: authUser?.emailAddresses[0].emailAddress }}
-        />
-      </div>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </div>
   )
 }

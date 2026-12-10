@@ -96,11 +96,7 @@ export const columns: ColumnDef<UsersWithAgencySubAccountPermissionsSidebarOptio
           return (
             <div className="flex flex-col items-start">
               <div className="flex flex-col gap-2">
-<<<<<<< HEAD
                 <Badge variant="secondary" className="whitespace-nowrap">
-=======
-                <Badge className="bg-slate-600 whitespace-nowrap">
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   Agency - {row?.original?.Agency?.name}
                 </Badge>
               </div>
@@ -131,7 +127,6 @@ export const columns: ColumnDef<UsersWithAgencySubAccountPermissionsSidebarOptio
       header: 'Role',
       cell: ({ row }) => {
         const role: Role = row.getValue('role')
-<<<<<<< HEAD
         const variant =
           role === 'AGENCY_OWNER'
             ? 'default'
@@ -144,18 +139,6 @@ export const columns: ColumnDef<UsersWithAgencySubAccountPermissionsSidebarOptio
         return (
           <Badge variant={variant}>
             {role.replace(/_/g, ' ')}
-=======
-        return (
-          <Badge
-            className={clsx({
-              'bg-emerald-500': role === 'AGENCY_OWNER',
-              'bg-orange-400': role === 'AGENCY_ADMIN',
-              'bg-primary': role === 'SUBACCOUNT_USER',
-              'bg-muted': role === 'SUBACCOUNT_GUEST',
-            })}
-          >
-            {role}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           </Badge>
         )
       },
@@ -198,7 +181,6 @@ const CellActions: React.FC<CellActionsProps> = ({ rowData }) => {
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem
             className="flex gap-2"
-<<<<<<< HEAD
             onClick={() => {
               navigator.clipboard.writeText(rowData?.email)
               toast({
@@ -206,9 +188,6 @@ const CellActions: React.FC<CellActionsProps> = ({ rowData }) => {
                 description: rowData?.email,
               })
             }}
-=======
-            onClick={() => navigator.clipboard.writeText(rowData?.email)}
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           >
             <Copy size={15} /> Copy Email
           </DropdownMenuItem>

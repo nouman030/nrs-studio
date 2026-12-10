@@ -79,14 +79,9 @@ export default function RemoveSubscription({ subscriptionId }: Props) {
           <AlertDialogAction 
             onClick={handleCancelSubscription}
             disabled={isLoading}
-<<<<<<< HEAD
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             Cancel subscription
-=======
-          >
-            Continue
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

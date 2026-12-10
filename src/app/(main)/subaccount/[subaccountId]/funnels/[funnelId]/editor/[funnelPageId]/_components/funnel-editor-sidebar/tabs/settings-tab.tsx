@@ -43,11 +43,7 @@ const SettingsTab = (props: Props) => {
 
   const handleOnChanges = (e: any) => {
     const styleSettings = e.target.id
-<<<<<<< HEAD
     const value = e.target.value
-=======
-    let value = e.target.value
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     const styleObject = {
       [styleSettings]: value,
     }
@@ -68,11 +64,7 @@ const SettingsTab = (props: Props) => {
 
   const handleChangeCustomValues = (e: any) => {
     const settingProperty = e.target.id
-<<<<<<< HEAD
     const value = e.target.value
-=======
-    let value = e.target.value
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     const styleObject = {
       [settingProperty]: value,
     }

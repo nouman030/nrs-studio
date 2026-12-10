@@ -7,11 +7,7 @@ import { currentUser } from '@clerk/nextjs/server'
 import React from 'react'
 
 type Props = {
-<<<<<<< HEAD
   params: Promise<{ subaccountId: string }>
-=======
-  params: { subaccountId: string }
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
 }
 
 const SubaccountSettingPage = async ({ params }: Props) => {
@@ -40,7 +36,6 @@ const SubaccountSettingPage = async ({ params }: Props) => {
 
   return (
     <BlurPage>
-<<<<<<< HEAD
       <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8">
       <div className="border-b border-border pb-5">
         <h1 className="heading-2 text-foreground">Subaccount settings</h1>
@@ -49,9 +44,6 @@ const SubaccountSettingPage = async ({ params }: Props) => {
         </p>
       </div>
       <div className="flex lg:!flex-row flex-col gap-6">
-=======
-      <div className="flex lg:!flex-row flex-col gap-4">
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
         <SubAccountDetails
           agencyDetails={agencyDetails?.id}
           details={subAccount}
@@ -65,10 +57,7 @@ const SubaccountSettingPage = async ({ params }: Props) => {
           userData={userDetails}
         />
       </div>
-<<<<<<< HEAD
       </div>
-=======
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
     </BlurPage>
   )
 }

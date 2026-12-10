@@ -177,11 +177,7 @@ export default function SubaccountDashboard({ subaccountDetails }: SubaccountDas
                     Create your first funnel to start collecting leads
                   </p>
                   <Button className="mt-4" asChild>
-<<<<<<< HEAD
                     <Link href={`/subaccount/${subaccountDetails.id}/funnels`}>
-=======
-                    <Link href={`/subaccount/${subaccountDetails.id}/funnels/create`}>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                       <Plus className="mr-2 h-4 w-4" />
                       Create Funnel
                     </Link>
@@ -223,11 +219,7 @@ export default function SubaccountDashboard({ subaccountDetails }: SubaccountDas
                 <h3 className="text-lg font-medium">No contacts yet</h3>
                 <p className="text-sm text-muted-foreground mt-1">Add your first contact to get started</p>
                 <Button className="mt-4" asChild>
-<<<<<<< HEAD
                   <Link href={`/subaccount/${subaccountDetails.id}/contacts`}>
-=======
-                  <Link href={`/subaccount/${subaccountDetails.id}/contacts/create`}>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                     <Plus className="mr-2 h-4 w-4" />
                     Add Contact
                   </Link>
@@ -268,11 +260,7 @@ export default function SubaccountDashboard({ subaccountDetails }: SubaccountDas
                                   <div className="flex justify-between items-center">
                                     <p className="font-medium text-sm">{ticket.name}</p>
                                     {ticket.value && (
-<<<<<<< HEAD
                                       <Badge variant="success" className="font-mono tabular-data">₹{Number(ticket.value).toLocaleString("en-IN")}</Badge>
-=======
-                                      <Badge className="bg-green-500">₹{Number(ticket.value).toLocaleString()}</Badge>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                                     )}
                                   </div>
                                   <div className="flex gap-1 mt-1">
@@ -305,11 +293,7 @@ export default function SubaccountDashboard({ subaccountDetails }: SubaccountDas
               <h3 className="text-lg font-medium">No pipelines yet</h3>
               <p className="text-sm text-muted-foreground mt-1">Create your first pipeline to track sales</p>
               <Button className="mt-4" asChild>
-<<<<<<< HEAD
                 <Link href={`/subaccount/${subaccountDetails.id}/pipelines`}>
-=======
-                <Link href={`/subaccount/${subaccountDetails.id}/pipelines/create`}>
->>>>>>> 635948fda6091e0f792c777efe740a88801ec150
                   <Plus className="mr-2 h-4 w-4" />
                   Create Pipeline
                 </Link>
