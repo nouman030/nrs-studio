@@ -2,12 +2,7 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { getCurrentUserAgency } from '@/lib/auth-user'
 import { getRazorpay } from '@/lib/razorpay/client'
-
-// Only plans configured on the server can be subscribed to.
-const allowedPlanIds = [
-  process.env.RAZORPAY_PLAN_199 || 'plan_PwNt8gRjS5XuhW',
-  process.env.RAZORPAY_PLAN_49 || 'plan_PwIBp5z4YxevI3',
-].filter(Boolean) as string[]
+import { getPlanIds } from '@/lib/razorpay/plans'
 
 export async function POST(request: Request) {
   try {
@@ -41,6 +36,18 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: 'You do not have access to this agency' },
         { status: 403 }
+      )
+    }
+
+    let allowedPlanIds: string[]
+    try {
+      const { plan199, plan49 } = getPlanIds()
+      allowedPlanIds = [plan199, plan49]
+    } catch (configError) {
+      console.error(configError)
+      return NextResponse.json(
+        { error: 'Payment plans are not configured' },
+        { status: 500 }
       )
     }
 
@@ -143,10 +150,19 @@ export async function POST(request: Request) {
       razorpay_key: process.env.RAZORPAY_KEY_ID,
       dbSubscriptionId: dbSubscription.id,
     })
-  } catch (error) {
-    console.error('Subscription creation error:', error)
+  } catch (error: any) {
+    // Razorpay SDK errors carry a readable description. Log it and return it
+    // so the cause (wrong plan ID, wrong mode, etc.) is visible.
+    const razorpayError = error?.error
+    console.error('Subscription creation error:', razorpayError ?? error)
+
+    const description = razorpayError?.description
     return NextResponse.json(
-      { error: 'Subscription creation failed' },
+      {
+        error: description
+          ? `Razorpay: ${description}`
+          : 'Subscription creation failed',
+      },
       { status: 500 }
     )
   }
