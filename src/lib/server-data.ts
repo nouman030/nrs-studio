@@ -4,6 +4,7 @@ import { currentUser } from '@clerk/nextjs/server'
 import { Role } from '@prisma/client'
 import { db, withDbRetry } from './db'
 import { getRazorpay } from './razorpay/client'
+import { getPlanIds } from './razorpay/plans'
 
 const ADMIN_ROLES: Role[] = ['AGENCY_OWNER', 'AGENCY_ADMIN']
 
@@ -171,22 +172,20 @@ export const getRequestAgencyBilling = cache(async (agencyId: string) =>
   )
 )
 
-const plan199Id = process.env.RAZORPAY_PLAN_199 || 'plan_PwNt8gRjS5XuhW'
-const plan49Id = process.env.RAZORPAY_PLAN_49 || 'plan_PwIBp5z4YxevI3'
-
 /**
  * Fetches Razorpay subscription plans in parallel and caches them for 1 hour
  * so the Billing page renders pricing tiers immediately on SSR.
  */
 export const getCachedRazorpayPlans = unstable_cache(
   async () => {
+    const { plan199, plan49 } = getPlanIds()
     const razorpay = getRazorpay()
-    const [plan199, plan49] = await Promise.all([
-      razorpay.plans.fetch(plan199Id),
-      razorpay.plans.fetch(plan49Id),
+    const [plan199Data, plan49Data] = await Promise.all([
+      razorpay.plans.fetch(plan199),
+      razorpay.plans.fetch(plan49),
     ])
 
-    return [plan199, plan49].sort(
+    return [plan199Data, plan49Data].sort(
       (a: { item?: { amount?: string | number } }, b: { item?: { amount?: string | number } }) =>
         Number(a?.item?.amount || 0) - Number(b?.item?.amount || 0)
     )
