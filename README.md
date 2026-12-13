@@ -79,3 +79,4 @@ prisma/             # Prisma schema
 ## Deployment
 
 The app is built for Vercel. Add every variable from `.env.example` to the project's Environment Variables, set `NEXT_PUBLIC_URL` to your production domain, and point the Razorpay webhook at the production URL.
+
